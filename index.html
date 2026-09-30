@@ -1087,7 +1087,183 @@ const wikipediaAPI = new WikipediaFilosofoAPI();
 // ═══════════════════════════════════════════════════════════
 // 🧠 FALLBACK INTELIGENTE FILOSÓFICO CON REHUMANIZACIÓN
 // ═══════════════════════════════════════════════════════════
+// ============================================
+// 🧹 FALLBACK INTELIGENTE — Dedup + Filtro + Relevancia (Filosofía)
+// ============================================
+
+// Deduplicar frases
+function deduplicarFrases(frases) {
+    const vistos = new Set();
+    return frases.filter(f => {
+        const clave = (f || '').toLowerCase().trim().replace(/[^a-záéíóúñ\s]/g, '');
+        if (vistos.has(clave) || clave.length < 10) return false;
+        vistos.add(clave);
+        return true;
+    });
+}
+
+// Deduplicar libros
+function deduplicarLibros(libros) {
+    const vistos = new Set();
+    return libros.filter(l => {
+        const clave = (l.titulo || '').toLowerCase().trim();
+        if (vistos.has(clave) || clave === '') return false;
+        vistos.add(clave);
+        return true;
+    });
+}
+
+// Deduplicar filósofos
+function deduplicarFilosofos(filosofos) {
+    const vistos = new Set();
+    return filosofos.filter(f => {
+        const clave = (f.nombre || '').toLowerCase().trim();
+        if (vistos.has(clave) || clave === '') return false;
+        vistos.add(clave);
+        return true;
+    });
+}
+
+// Deduplicar artículos
+function deduplicarArticulos(articulos) {
+    const vistos = new Set();
+    return articulos.filter(a => {
+        const clave = (a.titulo || '').toLowerCase().trim();
+        if (vistos.has(clave) || clave === '') return false;
+        vistos.add(clave);
+        return true;
+    });
+}
+
+// Filtrar basura en todas las fuentes
+function filtrarBasuraFilosofia(datos) {
+    const limpio = { ...datos };
+    
+    if (limpio.frases) {
+        limpio.frases = limpio.frases.filter(f => 
+            f && typeof f === 'string' && f.trim().length >= 15
+        );
+    }
+    if (limpio.libros) {
+        limpio.libros = limpio.libros.filter(l => 
+            l.titulo && l.titulo.trim() !== '' && l.autores && l.autores.trim() !== ''
+        );
+    }
+    if (limpio.filosofos) {
+        limpio.filosofos = limpio.filosofos.filter(f => 
+            f.nombre && f.nombre.trim() !== ''
+        );
+    }
+    if (limpio.articulos) {
+        limpio.articulos = limpio.articulos.filter(a => 
+            a.titulo && a.titulo.trim() !== ''
+        );
+    }
+    
+    return limpio;
+}
+
+// Calcular relevancia filosófica
+function calcularRelevanciaFilosofia(datos) {
+    let score = 0;
+    let maxScore = 0;
+    
+    // Filósofos (25 pts)
+    maxScore += 25;
+    const numFilosofos = (datos.filosofos || []).length;
+    if (numFilosofos >= 5) score += 25;
+    else if (numFilosofos >= 3) score += 18;
+    else if (numFilosofos >= 1) score += 10;
+    
+    // Frases (25 pts)
+    maxScore += 25;
+    const numFrases = (datos.frases || []).length;
+    if (numFrases >= 5) score += 25;
+    else if (numFrases >= 3) score += 18;
+    else if (numFrases >= 1) score += 10;
+    
+    // Libros (20 pts)
+    maxScore += 20;
+    const numLibros = (datos.libros || []).length;
+    if (numLibros >= 4) score += 20;
+    else if (numLibros >= 2) score += 15;
+    else if (numLibros >= 1) score += 10;
+    
+    // Artículos (15 pts)
+    maxScore += 15;
+    const numArticulos = (datos.articulos || []).length;
+    if (numArticulos >= 4) score += 15;
+    else if (numArticulos >= 2) score += 10;
+    else if (numArticulos >= 1) score += 5;
+    
+    // Biografía (15 pts)
+    maxScore += 15;
+    if (datos.bio && datos.bio.extracto) score += 15;
+    
+    return Math.round((score / maxScore) * 100);
+}
+
+// Resumen extendido filosófico
+function generarResumenExtendidoFilosofia(datos) {
+    let resumen = '';
+    
+    resumen += `📊 ANÁLISIS EXTENDIDO FILOSÓFICO\n\n`;
+    
+    if (datos.filosofos && datos.filosofos.length > 0) {
+        resumen += `🏛️ FILÓSOFOS:\n`;
+        resumen += `  • Total: ${datos.filosofos.length}\n`;
+        const escuelas = [...new Set(datos.filosofos.map(f => f.escuela).filter(Boolean))];
+        if (escuelas.length > 0) resumen += `  • Escuelas: ${escuelas.slice(0, 5).join(', ')}\n`;
+        resumen += `\n`;
+    }
+    
+    if (datos.frases && datos.frases.length > 0) {
+        resumen += `💭 FRASES:\n`;
+        resumen += `  • Total: ${datos.frases.length}\n\n`;
+    }
+    
+    if (datos.libros && datos.libros.length > 0) {
+        resumen += `📚 LIBROS:\n`;
+        resumen += `  • Total: ${datos.libros.length}\n`;
+        const autores = [...new Set(datos.libros.map(l => l.autores).filter(Boolean))];
+        if (autores.length > 0) resumen += `  • Autores: ${autores.slice(0, 5).join(', ')}\n`;
+        resumen += `\n`;
+    }
+    
+    if (datos.articulos && datos.articulos.length > 0) {
+        resumen += `📖 ARTÍCULOS:\n`;
+        resumen += `  • Total: ${datos.articulos.length}\n\n`;
+    }
+    
+    const relevancia = calcularRelevanciaFilosofia(datos);
+    resumen += `📈 ÍNDICE DE RELEVANCIA: ${relevancia}%\n`;
+    if (relevancia > 70) resumen += `  ✅ Análisis profundo\n`;
+    else if (relevancia > 50) resumen += `  📈 Análisis moderado\n`;
+    else if (relevancia > 30) resumen += `  📊 Análisis básico\n`;
+    else resumen += `  ⚠️ Datos escasos\n`;
+    
+    return resumen;
+}
+
+// ============================================
+// 🔬 FALLBACK FILOSÓFICO
+// ============================================
+
 async function generarFallbackFilosofico(prompt, datos = {}) {
+    // 🔥 APLICAR FALLBACK INTELIGENTE
+    console.log('🧹 Aplicando fallback inteligente a Filosofía...');
+    
+    // Deduplicar cada fuente
+    if (datos.frases) datos.frases = deduplicarFrases(datos.frases);
+    if (datos.libros) datos.libros = deduplicarLibros(datos.libros);
+    if (datos.filosofos) datos.filosofos = deduplicarFilosofos(datos.filosofos);
+    if (datos.articulos) datos.articulos = deduplicarArticulos(datos.articulos);
+    
+    // Filtrar basura
+    datos = filtrarBasuraFilosofia(datos);
+    
+    console.log(`✅ Tras dedup + filtro: ${datos.filosofos?.length || 0} filósofos, ${datos.frases?.length || 0} frases, ${datos.libros?.length || 0} libros`);
+    
     const { filosofos = [], frases = [], libros = [], articulos = [], bio = null } = datos;
     const fuentesActivas = [];
     if (filosofos.length) fuentesActivas.push(`${filosofos.length} filósofos`);
@@ -1146,6 +1322,8 @@ async function generarFallbackFilosofico(prompt, datos = {}) {
     if (bio) analisis += `🌐 Biografía: ${bio.nombre}\n`;
     analisis += `🔌 Fuentes activas: ${fuentesActivas.length}\n`;
     analisis += `🤖 IA probadas: ${IA_PROVEEDORES.length} proveedores · ${IA_PROVEEDORES.reduce((a, p) => a + p.modelos.length, 0)} modelos\n`;
+    analisis += `─────────────────────────────────────\n`;
+    analisis += generarResumenExtendidoFilosofia({ filosofos, frases, libros, articulos, bio });
     analisis += `─────────────────────────────────────\n`;
     analisis += `⚠️ MODO FALLBACK IA INTELIGENTE FILOSÓFICO\n`;
     analisis += `Los proveedores de IA no respondieron. Este análisis fue compuesto con ${filosofos.length + frases.length + libros.length + articulos.length} datos reales `;
