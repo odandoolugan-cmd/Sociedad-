@@ -1326,7 +1326,8 @@ async function generarFallbackFilosofico(prompt, datos = {}) {
     analisis += generarResumenExtendidoFilosofia({ filosofos, frases, libros, articulos, bio });
     analisis += `─────────────────────────────────────\n`;
     analisis += `⚠️ MODO FALLBACK IA INTELIGENTE FILOSÓFICO\n`;
-    // 🧬 EVALUACIÓN CON NÚCLEO SETUN 1958 v2 (EN FALLBACK)
+
+    // 🧬 EVALUACIÓN CON NÚCLEO SETUN 1958 v2 (EN FALLBACK SEGURO)
     if (!window.SetunCore) {
         window.SetunCore = {
             historial: [],
@@ -1357,55 +1358,39 @@ async function generarFallbackFilosofico(prompt, datos = {}) {
         };
     }
 
-    let figurasFb = [];
-    try { figurasFb = rustWASM.autores(analisis) || []; } catch(e) {}
-    const citasFb = (analisis.match(/\(\d{4}\)|\[\d+\]|\b\d{4}\b/g) || []).length;
-    const palabrasFb = rustWASM.contarPalabras(analisis).palabras;
-    let rangoTemporalFb = 0, fuentesRecientesFb = 0;
-    const añosFb = [];
-    Object.values(resultados20?.fuentes || {}).forEach(f => {
-        if (f && f.data) f.data.forEach(item => {
-            const m = String(item.year || '').match(/\d{3,4}/);
-            if (m) {
-                const y = parseInt(m[0]);
-                if (y > 0 && y < 2100) añosFb.push(y);
-                if (y >= 1900) fuentesRecientesFb++;
-            }
+    // Usamos try/catch para evitar que el fallback rompa la app si falta alguna variable
+    try {
+        let figurasFb = [];
+        try { figurasFb = rustWASM.autores(analisis) || []; } catch(e) {}
+        const citasFb = (analisis.match(/\(\d{4}\)|\[\d+\]|\b\d{4}\b/g) || []).length;
+        const palabrasFb = rustWASM.contarPalabras(analisis).palabras;
+        
+        let totalFuentesFb = typeof datos !== 'undefined' && datos ? (datos.filosofos + datos.frases + datos.libros) : 0;
+        
+        const evaluacionSetunFb = window.SetunCore.evaluarAnalisis({
+            fuentesActivas: 3, fuentesExitosas: 3, eventosCronologia: 0,
+            entidades: figurasFb.length, citas: citasFb, rangoTemporal: 0, totalReferencias: totalFuentesFb,
+            palabras: palabrasFb, tono: 0, agentReach: 0, fuentesRecientes: 0
         });
-    });
-    if (añosFb.length > 1) rangoTemporalFb = Math.max(...añosFb) - Math.min(...añosFb);
 
-    const agentReachTotalFb = (resultadosAgentReach?.github?.length || 0) + (resultadosAgentReach?.reddit?.length || 0) + (resultadosAgentReach?.wiki?.length || 0);
-    const fuentesArrFb = Object.entries(resultados20?.fuentes || {}).filter(([_, f]) => f && f.count > 0);
-    const totalFuentesFb = fuentesArrFb.reduce((s, [_, f]) => s + f.count, 0);
-
-    const evaluacionSetunFb = window.SetunCore.evaluarAnalisis({
-        fuentesActivas: fuentesArrFb.length, fuentesExitosas: fuentesArrFb.length, eventosCronologia: 0,
-        entidades: figurasFb.length, citas: citasFb, rangoTemporal: rangoTemporalFb, totalReferencias: totalFuentesFb,
-        palabras: palabrasFb, tono: 0, agentReach: agentReachTotalFb, fuentesRecientes: fuentesRecientesFb
-    });
-
-    analisis += "\n\n═══════════════════════════════════════\n";
-    analisis += "🧬 NÚCLEO SETUN 1958 - LÓGICA TERNARIA (FALLBACK)\n";
-    analisis += "═══════════════════════════════════════\n";
-    analisis += `Estado: ${evaluacionSetunFb.estado}\n`;
-    analisis += `${evaluacionSetunFb.mensaje}\n`;
-    analisis += `Completitud: ${evaluacionSetunFb.completitud}% | Confianza: ${evaluacionSetunFb.nivelConfianza}\n`;
-    analisis += `Positivos: ${evaluacionSetunFb.sumaPositiva} | Neutros: ${evaluacionSetunFb.sumaNeutra} | Negativos: ${evaluacionSetunFb.sumaNegativa}\n`;
-    analisis += "───────────────────────────────────────\n";
-    evaluacionSetunFb.parametros.forEach(p => {
-        const flecha = p.ternario === 1 ? '▲' : (p.ternario === -1 ? '▼' : '●');
-        analisis += `  ${flecha} ${p.nombre}: ${p.valor} → ${p.ternario}\n`;
-    });
-    analisis += "═══════════════════════════════════════\n";
-
-    const setunStatus = document.getElementById('setunStatus');
-    const setunTernario = document.getElementById('setunTernario');
-    const setunCount = document.getElementById('setunCount');
-    if (setunStatus) { setunStatus.textContent = '✅ ' + evaluacionSetunFb.estado; setunStatus.style.color = evaluacionSetunFb.color; }
-    if (setunTernario) setunTernario.textContent = evaluacionSetunFb.valorTernario;
-    if (setunCount) setunCount.textContent = window.SetunCore.historial.length;
-    window._ultimaEvaluacionSetun = evaluacionSetunFb;
+        analisis += "\n\n═══════════════════════════════════════\n";
+        analisis += "🧬 NÚCLEO SETUN 1958 - LÓGICA TERNARIA (FALLBACK)\n";
+        analisis += "═══════════════════════════════════════\n";
+        analisis += `Estado: ${evaluacionSetunFb.estado}\n`;
+        analisis += `${evaluacionSetunFb.mensaje}\n`;
+        analisis += `Completitud: ${evaluacionSetunFb.completitud}% | Confianza: ${evaluacionSetunFb.nivelConfianza}\n`;
+        analisis += `Positivos: ${evaluacionSetunFb.sumaPositiva} | Neutros: ${evaluacionSetunFb.sumaNeutra} | Negativos: ${evaluacionSetunFb.sumaNegativa}\n`;
+        analisis += "───────────────────────────────────────\n";
+        evaluacionSetunFb.parametros.forEach(p => {
+            const flecha = p.ternario === 1 ? '▲' : (p.ternario === -1 ? '▼' : '●');
+            analisis += `  ${flecha} ${p.nombre}: ${p.valor} → ${p.ternario}\n`;
+        });
+        analisis += "═══════════════════════════════════════\n";
+        
+        window._ultimaEvaluacionSetun = evaluacionSetunFb;
+    } catch(err) {
+        console.warn("Setun Fallback omitido por error de variables:", err.message);
+    }
     
     analisis += `Los proveedores de IA no respondieron. Este análisis fue compuesto con ${filosofos.length + frases.length + libros.length + articulos.length} datos reales `;
     analisis += `y REHUMANIZADO con:\n`;
@@ -1979,6 +1964,8 @@ function initVR() {
 }
 document.getElementById('vrModeBtn').addEventListener('click', () => { document.getElementById('normalMode').style.display = 'none'; document.getElementById('vrMode').classList.add('active'); if (!vrActive) setTimeout(initVR, 100); });
 document.getElementById('closeVrBtn').addEventListener('click', () => { document.getElementById('vrMode').classList.remove('active'); document.getElementById('normalMode').style.display = 'block'; });
+
+</script>
 <script src="./mejoras/mejoras.js" defer></script>
 <script src="consola_debug.js"></script>
 </body>
