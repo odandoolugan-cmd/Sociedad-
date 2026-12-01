@@ -1492,7 +1492,7 @@ async function llamarIAConContexto(prompt, temaBusqueda = '') {
                 };
             }
 
-            const fuentesArr = Object.entries(resultados20?.fuentes || {}).filter(([_, f]) => f && f.count > 0);
+            const fuentesArr = Object.entries(_resultados20?.fuentes || {}).filter(([_, f]) => f && f.count > 0);
             const totalFuentes = fuentesArr.reduce((s, [_, f]) => s + f.count, 0);
 
             let figuras = [];
@@ -1516,7 +1516,7 @@ async function llamarIAConContexto(prompt, temaBusqueda = '') {
 
             let rangoTemporal = 0, fuentesRecientes = 0;
             const años = [];
-            Object.values(resultados20?.fuentes || {}).forEach(f => {
+            Object.values(_resultados20?.fuentes || {}).forEach(f => {
                 if (f && f.data) f.data.forEach(item => {
                     const m = String(item.year || '').match(/\d{3,4}/);
                     if (m) {
@@ -1529,6 +1529,9 @@ async function llamarIAConContexto(prompt, temaBusqueda = '') {
             if (años.length > 1) rangoTemporal = Math.max(...años) - Math.min(...años);
 
             const agentReachTotal = (resultadosAgentReach?.github?.length || 0) + (resultadosAgentReach?.reddit?.length || 0) + (resultadosAgentReach?.wiki?.length || 0);
+
+            // CREAMOS UN RESPALDO SEGURO SI resultados20 NO EXISTE
+            const _resultados20 = typeof resultados20 !== 'undefined' ? resultados20 : { fuentes: {} };
 
             const evaluacionSetun = window.SetunCore.evaluarAnalisis({
                 fuentesActivas: fuentesArr.length, fuentesExitosas: fuentesArr.length, eventosCronologia: 0,
