@@ -1365,7 +1365,10 @@ async function generarFallbackFilosofico(prompt, datos = {}) {
         const citasFb = (analisis.match(/\(\d{4}\)|\[\d+\]|\b\d{4}\b/g) || []).length;
         const palabrasFb = rustWASM.contarPalabras(analisis).palabras;
         
-        let totalFuentesFb = typeof datos !== 'undefined' && datos ? (datos.filosofos + datos.frases + datos.libros) : 0;
+        let totalFuentesFb = 0;
+        if (typeof datos !== 'undefined' && datos) {
+            totalFuentesFb = Number(datos.filosofos || 0) + Number(datos.frases || 0) + Number(datos.libros || 0);
+        }
         
         const evaluacionSetunFb = window.SetunCore.evaluarAnalisis({
             fuentesActivas: 3, fuentesExitosas: 3, eventosCronologia: 0,
