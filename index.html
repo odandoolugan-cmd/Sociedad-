@@ -1516,8 +1516,7 @@ async function llamarIAConContexto(prompt, temaBusqueda = '') {
             const fuentesArr = Object.entries((typeof resultados20 !== 'undefined' && resultados20 ? resultados20.fuentes : {}) || {}).filter(([_, f]) => f && f.count > 0);
             const totalFuentes = fuentesArr.reduce((s, [_, f]) => s + f.count, 0);
 
-            let figuras = [];
-            try { figuras = rustWASM.autores(textoLimpio) || []; } catch(e) {}
+            
             try {
                 if (rustWASM.cargado && typeof rustWASM.wasm.extraer_entidades_nombradas === 'function') {
                     const raw = rustWASM.wasm.extraer_entidades_nombradas(textoLimpio);
