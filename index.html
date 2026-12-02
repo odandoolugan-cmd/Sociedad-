@@ -1549,14 +1549,68 @@ async function llamarIAConContexto(prompt, temaBusqueda = '') {
             });
             if (años.length > 1) rangoTemporal = Math.max(...años) - Math.min(...años);
 
-            const agentReachTotal = (resultadosAgentReach?.github?.length || 0) + (resultadosAgentReach?.reddit?.length || 0) + (resultadosAgentReach?.wiki?.length || 0);
+            const agentReachTotal = (window.resultadosAgentReach?.github?.length || 0) + (window.resultadosAgentReach?.reddit?.length || 0) + (window.resultadosAgentReach?.wiki?.length || 0);
 
-            // CREAMOS UN RESPALDO SEGURO SI resultados20 NO EXISTE
-            const (typeof resultados20 !== 'undefined' ? resultados20 : { fuentes: {} }) = typeof resultados20 !== 'undefined' ? resultados20 : { fuentes: {} };
+            // EVALUACIÓN CON NÚCLEO SETUN 1958 v2 (FLUJO EXITOSO SEGURO)
+            if (!window.SetunCore) {
+                window.SetunCore = {
+                    historial: [],
+                    evaluarAnalisis(p) {
+                        const params = [
+                            { nombre: 'Fuentes activas', valor: p.fuentesActivas, ternario: p.fuentesActivas >= 3 ? 1 : (p.fuentesActivas > 0 ? 0 : -1) },
+                            { nombre: 'Entidades', valor: p.entidades, ternario: p.entidades >= 5 ? 1 : (p.entidades > 0 ? 0 : -1) },
+                            { nombre: 'Citas APA', valor: p.citas, ternario: p.citas >= 3 ? 1 : (p.citas > 0 ? 0 : -1) },
+                            { nombre: 'Rango temporal', valor: p.rangoTemporal, ternario: p.rangoTemporal >= 10 ? 1 : (p.rangoTemporal > 0 ? 0 : -1) },
+                            { nombre: 'Referencias', valor: p.totalReferencias, ternario: p.totalReferencias >= 5 ? 1 : (p.totalReferencias > 0 ? 0 : -1) },
+                            { nombre: 'Palabras', valor: p.palabras, ternario: p.palabras >= 200 ? 1 : (p.palabras > 50 ? 0 : -1) },
+                            { nombre: 'Agent-Reach', valor: p.agentReach, ternario: p.agentReach >= 1 ? 1 : -1 },
+                            { nombre: 'Fuentes recientes', valor: p.fuentesRecientes, ternario: p.fuentesRecientes >= 2 ? 1 : (p.fuentesRecientes > 0 ? 0 : -1) }
+                        ];
+                        const sumaPositiva = params.filter(x => x.ternario === 1).length;
+                        const sumaNegativa = params.filter(x => x.ternario === -1).length;
+                        const sumaNeutra = params.length - sumaPositiva - sumaNegativa;
+                        const valorTernario = sumaPositiva - sumaNegativa;
+                        const completitud = Math.round(((sumaPositiva + sumaNeutra * 0.5) / params.length) * 100);
+                        const nivelConfianza = valorTernario >= 5 ? 'Alta' : (valorTernario >= 2 ? 'Media' : 'Baja');
+                        const estado = valorTernario >= 5 ? '✅ SÓLIDO' : (valorTernario >= 0 ? '⚠️ PARCIAL' : '❌ DÉBIL');
+                        const color = valorTernario >= 5 ? '#22c55e' : (valorTernario >= 0 ? '#f59e0b' : '#ef4444');
+                        const mensaje = `${sumaPositiva} positivos · ${sumaNeutra} neutros · ${sumaNegativa} negativos`;
+                        const ev = { estado, color, mensaje, completitud, nivelConfianza, valorTernario, sumaPositiva, sumaNeutra, sumaNegativa, parametros: params };
+                        this.historial.push(ev);
+                        return ev;
+                    }
+                };
+            }
+
+            let figuras = [];
+            try { figuras = rustWASM.autores(textoLimpio) || []; } catch(e) {}
+            const citas = (textoLimpio.match(/\(\d{4}\)|\[\d+\]|\b\d{4}\b/g) || []).length;
+            const palabras = rustWASM.contarPalabras(textoLimpio).palabras;
+            let tono = 0;
+            let rangoTemporal = 0, fuentesRecientes = 0;
+            const años = [];
+            let totalReferencias = 0, fuentesActivas = 0;
+            
+            // Comprobación segura de resultados20
+            if (typeof resultados20 !== 'undefined' && resultados20 && resultados20.fuentes) {
+                fuentesActivas = Object.keys(resultados20.fuentes).filter(k => resultados20.fuentes[k] && resultados20.fuentes[k].count > 0).length;
+                Object.values(resultados20.fuentes).forEach(f => {
+                    if (f && f.data) f.data.forEach(item => {
+                        const m = String(item.year || '').match(/\d{3,4}/);
+                        if (m) {
+                            const y = parseInt(m[0]);
+                            if (y > 0 && y < 2100) años.push(y);
+                            if (y >= 1900) fuentesRecientes++;
+                        }
+                    });
+                });
+                totalReferencias = Object.values(resultados20.fuentes).reduce((s, f) => s + (f && f.count ? f.count : 0), 0);
+            }
+            if (años.length > 1) rangoTemporal = Math.max(...años) - Math.min(...años);
 
             const evaluacionSetun = window.SetunCore.evaluarAnalisis({
-                fuentesActivas: fuentesArr.length, fuentesExitosas: fuentesArr.length, eventosCronologia: 0,
-                entidades: figuras.length, citas, rangoTemporal, totalReferencias: totalFuentes,
+                fuentesActivas: fuentesActivas, fuentesExitosas: fuentesActivas, eventosCronologia: 0,
+                entidades: figuras.length, citas, rangoTemporal, totalReferencias: totalReferencias,
                 palabras, tono, agentReach: agentReachTotal, fuentesRecientes
             });
 
@@ -1569,6 +1623,16 @@ async function llamarIAConContexto(prompt, temaBusqueda = '') {
                 textoLimpio += `  ${flecha} ${p.nombre}: ${p.valor} → ${p.ternario}\n`;
             });
             textoLimpio += "═══════════════════════════════════════\n";
+
+            const setunStatus = document.getElementById('setunStatus');
+            const setunTernario = document.getElementById('setunTernario');
+            const setunCount = document.getElementById('setunCount');
+            if (setunStatus) { setunStatus.textContent = '✅ ' + evaluacionSetun.estado; setunStatus.style.color = evaluacionSetun.color; }
+            if (setunTernario) setunTernario.textContent = evaluacionSetun.valorTernario;
+            if (setunCount) setunCount.textContent = window.SetunCore.historial.length;
+
+            window._ultimaEvaluacionSetun = evaluacionSetun;
+
 
             const setunStatus = document.getElementById('setunStatus');
             const setunTernario = document.getElementById('setunTernario');
