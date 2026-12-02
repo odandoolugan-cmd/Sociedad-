@@ -745,6 +745,24 @@ async function llamarIAParalelo(messages, maxTokens = 3000) {
         actualizarProveedor(resultado.proveedor, '#c9a53b');
         document.getElementById('multiiaStatus').textContent = `✅ ${resultado.proveedor}`;
         Diagnostico.log(`🏆 GANADOR: ${resultado.proveedor} (${resultado.modelo})`, 'ok');
+        
+        // 🧠 NUEVO FLUJO: CONSENSO, BITNET Y EVOLUCIÓN
+        // Si tienes un array de respuestas exitosas, pásalo aquí. Por ahora usamos el resultado ganador.
+        if (window.ConsensoIA) {
+            // Si el sistema de IA ya acumuló respuestas en 'resultadosIAExitosos', las evaluamos.
+            // Por ahora, tomamos el resultado actual y lo pasamos por BitNet para validarlo.
+            const respuestasCandidatas = [resultado.texto];
+            const textoConsensuado = window.ConsensoIA.procesar(respuestasCandidatas);
+            
+            if (textoConsensuado) {
+                resultado.texto = textoConsensuado;
+                if (window.Autoevolucion) window.Autoevolucion.aprender("consulta_ia", true);
+                Diagnostico.log(`🤝 Consenso BitNet aplicado con éxito`, 'ok');
+            }
+        } else {
+            Diagnostico.log(`⚠️ ConsensoIA no cargado. Usando respuesta directa.`, 'warn');
+        }
+
         return resultado;
     } catch (e) {
         Diagnostico.log(`❌ Todos los ${promesas.length} intentos fallaron`, 'error');
@@ -1495,7 +1513,7 @@ async function llamarIAConContexto(prompt, temaBusqueda = '') {
                 };
             }
 
-            const fuentesArr = Object.entries(_resultados20?.fuentes || {}).filter(([_, f]) => f && f.count > 0);
+            const fuentesArr = Object.entries((typeof resultados20 !== 'undefined' && resultados20 ? resultados20.fuentes : {}) || {}).filter(([_, f]) => f && f.count > 0);
             const totalFuentes = fuentesArr.reduce((s, [_, f]) => s + f.count, 0);
 
             let figuras = [];
@@ -1519,7 +1537,7 @@ async function llamarIAConContexto(prompt, temaBusqueda = '') {
 
             let rangoTemporal = 0, fuentesRecientes = 0;
             const años = [];
-            Object.values(_resultados20?.fuentes || {}).forEach(f => {
+            Object.values((typeof resultados20 !== 'undefined' && resultados20 ? resultados20.fuentes : {}) || {}).forEach(f => {
                 if (f && f.data) f.data.forEach(item => {
                     const m = String(item.year || '').match(/\d{3,4}/);
                     if (m) {
@@ -1534,7 +1552,7 @@ async function llamarIAConContexto(prompt, temaBusqueda = '') {
             const agentReachTotal = (resultadosAgentReach?.github?.length || 0) + (resultadosAgentReach?.reddit?.length || 0) + (resultadosAgentReach?.wiki?.length || 0);
 
             // CREAMOS UN RESPALDO SEGURO SI resultados20 NO EXISTE
-            const _resultados20 = typeof resultados20 !== 'undefined' ? resultados20 : { fuentes: {} };
+            const (typeof resultados20 !== 'undefined' ? resultados20 : { fuentes: {} }) = typeof resultados20 !== 'undefined' ? resultados20 : { fuentes: {} };
 
             const evaluacionSetun = window.SetunCore.evaluarAnalisis({
                 fuentesActivas: fuentesArr.length, fuentesExitosas: fuentesArr.length, eventosCronologia: 0,
@@ -1973,6 +1991,7 @@ document.getElementById('closeVrBtn').addEventListener('click', () => { document
 
 </script>
 <script src="./mejoras/mejoras.js" defer></script>
+<script src="nucleo_maestro.js"></script>
 <script src="consola_debug.js"></script>
 </body>
 </html>
