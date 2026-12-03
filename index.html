@@ -1525,17 +1525,12 @@ async function llamarIAConContexto(prompt, temaBusqueda = '') {
             } catch(e) {}
 
             const citas = (textoLimpio.match(/\(\d{4}\)|\[\d+\]|\b\d{4}\b/g) || []).length;
-            const palabras = rustWASM.contarPalabras(textoLimpio).palabras;
-
-            let tono = 0;
             try {
                 if (rustWASM.cargado && typeof rustWASM.wasm.sentimiento_espanol === 'function') {
                     tono = rustWASM.wasm.sentimiento_espanol(textoLimpio);
                 }
             } catch(e) { tono = 0; }
 
-            let rangoTemporal = 0, fuentesRecientes = 0;
-            const años = [];
             Object.values((typeof resultados20 !== 'undefined' && resultados20 ? resultados20.fuentes : {}) || {}).forEach(f => {
                 if (f && f.data) f.data.forEach(item => {
                     const m = String(item.year || '').match(/\d{3,4}/);
@@ -1581,8 +1576,7 @@ async function llamarIAConContexto(prompt, temaBusqueda = '') {
                 };
             }
 
-            let figuras = [];
-            try { figuras = rustWASM.autores(textoLimpio) || []; } catch(e) {}
+            
             const citas = (textoLimpio.match(/\(\d{4}\)|\[\d+\]|\b\d{4}\b/g) || []).length;
             const palabras = rustWASM.contarPalabras(textoLimpio).palabras;
             let tono = 0;
