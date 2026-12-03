@@ -1614,14 +1614,8 @@ async function llamarIAConContexto(prompt, temaBusqueda = '') {
             });
             textoLimpio += "═══════════════════════════════════════\n";
 
-            const setunStatus = document.getElementById('setunStatus');
-            const setunTernario = document.getElementById('setunTernario');
-            const setunCount = document.getElementById('setunCount');
-            if (setunStatus) { setunStatus.textContent = '✅ ' + evaluacionSetun.estado; setunStatus.style.color = evaluacionSetun.color; }
-            if (setunTernario) setunTernario.textContent = evaluacionSetun.valorTernario;
-            if (setunCount) setunCount.textContent = window.SetunCore.historial.length;
+            // Bloque UI duplicado eliminado
 
-            window._ultimaEvaluacionSetun = evaluacionSetun;
 
 
             const setunStatus = document.getElementById('setunStatus');
