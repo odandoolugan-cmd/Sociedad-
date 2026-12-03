@@ -594,7 +594,6 @@ const FallbackIA = {
             texto = rustWASM.humanizarFinal(texto);
             Diagnostico.log(`🦀 WASM humanización aplicada`, 'ok');
             
-            const palabras = texto.toLowerCase().match(/[a-záéíóúüñ]{5,}/g) || [];
             const frecuencias = {};
             palabras.forEach(p => frecuencias[p] = (frecuencias[p] || 0) + 1);
             const repetidas = Object.entries(frecuencias).filter(([_, c]) => c >= 3).slice(0, 5).map(([p]) => p);
@@ -644,7 +643,6 @@ const FallbackIA = {
             
             const frases = texto.split(/(?<=[.!?])\s+/);
             const frasesMejoradas = frases.map(frase => {
-                const palabras = frase.split(/\s+/);
                 if (palabras.length > 30) {
                     const puntos = [' y ', ' pero ', ' aunque ', ' porque ', ' mientras ', ' cuando ', ' sin embargo '];
                     for (const punto of puntos) {
@@ -1524,7 +1522,6 @@ async function llamarIAConContexto(prompt, temaBusqueda = '') {
                 }
             } catch(e) {}
 
-            const citas = (textoLimpio.match(/\(\d{4}\)|\[\d+\]|\b\d{4}\b/g) || []).length;
             try {
                 if (rustWASM.cargado && typeof rustWASM.wasm.sentimiento_espanol === 'function') {
                     tono = rustWASM.wasm.sentimiento_espanol(textoLimpio);
