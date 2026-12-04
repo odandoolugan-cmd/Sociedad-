@@ -1598,6 +1598,14 @@ async function llamarIAConContexto(prompt, temaBusqueda = '') {
             }
             if (años.length > 1) rangoTemporal = Math.max(...años) - Math.min(...años);
 
+            // Declaramos tono de forma segura ANTES de usarlo
+            let tono = 0;
+            try {
+                if (rustWASM.cargado && typeof rustWASM.wasm.sentimiento_espanol === 'function') {
+                    tono = rustWASM.wasm.sentimiento_espanol(textoLimpio);
+                }
+            } catch(e) { tono = 0; }
+
             const evaluacionSetun = window.SetunCore.evaluarAnalisis({
                 fuentesActivas: fuentesActivas, fuentesExitosas: fuentesActivas, eventosCronologia: 0,
                 entidades: figuras.length, citas, rangoTemporal, totalReferencias: totalReferencias,
