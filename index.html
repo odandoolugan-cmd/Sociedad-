@@ -1576,7 +1576,7 @@ async function llamarIAConContexto(prompt, temaBusqueda = '') {
             
             const citas = (textoLimpio.match(/\(\d{4}\)|\[\d+\]|\b\d{4}\b/g) || []).length;
             const palabras = rustWASM.contarPalabras(textoLimpio).palabras;
-            let tono = 0;
+            // let tono = 0; (eliminado para evitar duplicado)
             let rangoTemporal = 0, fuentesRecientes = 0;
             const años = [];
             let totalReferencias = 0, fuentesActivas = 0;
