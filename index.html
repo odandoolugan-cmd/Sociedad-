@@ -1387,7 +1387,8 @@ async function generarFallbackFilosofico(prompt, datos = {}) {
 
     // Usamos try/catch para evitar que el fallback rompa la app si falta alguna variable
     try {
-        let figurasFb = [];
+        let tonoFb = 0;
+    let figurasFb = [];
         try { figurasFb = rustWASM.autores(analisis) || []; } catch(e) {}
         const citasFb = (analisis.match(/\(\d{4}\)|\[\d+\]|\b\d{4}\b/g) || []).length;
         const palabrasFb = rustWASM.contarPalabras(analisis).palabras;
@@ -1400,7 +1401,7 @@ async function generarFallbackFilosofico(prompt, datos = {}) {
         const evaluacionSetunFb = window.SetunCore.evaluarAnalisis({
             fuentesActivas: 3, fuentesExitosas: 3, eventosCronologia: 0,
             entidades: figurasFb.length, citas: citasFb, rangoTemporal: 0, totalReferencias: totalFuentesFb,
-            palabras: palabrasFb, tono: 0, agentReach: 0, fuentesRecientes: 0
+            palabras: palabrasFb, tono: tonoFb, agentReach: 0, fuentesRecientes: 0
         });
 
         analisis += "\n\n═══════════════════════════════════════\n";
@@ -1522,6 +1523,13 @@ async function llamarIAConContexto(prompt, temaBusqueda = '') {
                 };
             }
 
+            let tono = 0;
+            try {
+                if (rustWASM.cargado && typeof rustWASM.wasm.sentimiento_espanol === 'function') {
+                    tono = rustWASM.wasm.sentimiento_espanol(textoLimpio);
+                }
+            } catch(e) { tono = 0; }
+
             const fuentesArr = Object.entries((typeof resultados20 !== 'undefined' && resultados20 ? resultados20.fuentes : {}) || {}).filter(([_, f]) => f && f.count > 0);
             const totalFuentes = fuentesArr.reduce((s, [_, f]) => s + f.count, 0);
 
@@ -1589,12 +1597,7 @@ async function llamarIAConContexto(prompt, temaBusqueda = '') {
             const palabras = rustWASM.contarPalabras(textoLimpio).palabras;
             
             // TONO SEGURO (declarado antes de usarse en Setun)
-            let tono = 0;
-            try {
-                if (rustWASM.cargado && typeof rustWASM.wasm.sentimiento_espanol === 'function') {
-                    tono = rustWASM.wasm.sentimiento_espanol(textoLimpio);
-                }
-            } catch(e) { tono = 0; }
+            
             
             let rangoTemporal = 0, fuentesRecientes = 0;
             const años = [];
