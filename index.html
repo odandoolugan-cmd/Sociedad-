@@ -591,7 +591,7 @@ const FallbackIA = {
             let texto = textoOriginal;
             Diagnostico.log(`🧠 Rehumanizando texto filosófico (${textoOriginal.length} chars)…`, 'info');
             
-            texto = rustWASM.humanizarFinal(texto);
+            texto = rustWASM.humanizarFinal(String(texto));
             Diagnostico.log(`🦀 WASM humanización aplicada`, 'ok');
             
             const frecuencias = {};
@@ -663,7 +663,7 @@ const FallbackIA = {
             return texto;
         } catch(e) {
             console.error('❌ Error rehumanizando:', e);
-            return rustWASM.humanizarFinal(textoOriginal);
+            return rustWASM.humanizarFinal(String(textoOriginal));
         }
     },
     
