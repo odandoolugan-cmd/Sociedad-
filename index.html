@@ -1094,6 +1094,17 @@ class Core403M {
 }
 const core403M = new Core403M();
 
+// 🔗 CONEXIONES GLOBALES (PRO-SCOUT Y PERIÓDICO IA)
+window.ProScout = {
+    url: 'https://odandoolugan-cmd.github.io/Pro-scout/',
+    variables: ['sociedad', 'filosofia', 'consenso', 'bitnet']
+};
+window.PeriodicoIA = {
+    url: 'https://odandoolugan-cmd.github.io/Periodico-IA/'
+};
+console.log("🔗 Conexiones con Pro-scout y Periódico IA establecidas.");
+
+
 const filosofosAPI = new FilosofosAPI();
 const wikiquoteAPI = new WikiquoteAPI();
 const gutenbergAPI = new GutenbergAPI();
