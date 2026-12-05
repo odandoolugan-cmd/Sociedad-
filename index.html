@@ -591,7 +591,7 @@ const FallbackIA = {
             let texto = textoOriginal;
             Diagnostico.log(`🧠 Rehumanizando texto filosófico (${textoOriginal.length} chars)…`, 'info');
             
-            texto = rustWASM.humanizarFinal(String(texto));
+            texto = rustWASM.humanizarFinal(String(String(texto)));
             Diagnostico.log(`🦀 WASM humanización aplicada`, 'ok');
             
             const frecuencias = {};
@@ -663,7 +663,7 @@ const FallbackIA = {
             return texto;
         } catch(e) {
             console.error('❌ Error rehumanizando:', e);
-            return rustWASM.humanizarFinal(String(textoOriginal));
+            return rustWASM.humanizarFinal(String(String(textoOriginal)));
         }
     },
     
@@ -1523,12 +1523,26 @@ async function llamarIAConContexto(prompt, temaBusqueda = '') {
                 };
             }
 
-            let tono = 0;
+            
+
+            // DECLARACIONES SEGURAS PARA EVITAR ERRORES DE ZONA MUERTA TEMPORAL
+            var años = [];
+            var rangoTemporal = 0;
+            var fuentesRecientes = 0;
+            var tono = 0;
+            var citas = 0;
+            var palabras = 0;
+            var totalReferencias = 0;
+            var figuras = [];
+
             try {
                 if (rustWASM.cargado && typeof rustWASM.wasm.sentimiento_espanol === 'function') {
                     tono = rustWASM.wasm.sentimiento_espanol(textoLimpio);
                 }
-            } catch(e) { tono = 0; }
+                figuras = rustWASM.autores(textoLimpio) || [];
+                citas = (textoLimpio.match(/\(\d{4}\)|\[\d+\]|\b\d{4}\b/g) || []).length;
+                palabras = rustWASM.contarPalabras(textoLimpio).palabras;
+            } catch(e) { console.warn("Error calculando variables Setun:", e); }
 
             const fuentesArr = Object.entries((typeof resultados20 !== 'undefined' && resultados20 ? resultados20.fuentes : {}) || {}).filter(([_, f]) => f && f.count > 0);
             const totalFuentes = fuentesArr.reduce((s, [_, f]) => s + f.count, 0);
@@ -1594,13 +1608,9 @@ async function llamarIAConContexto(prompt, temaBusqueda = '') {
 
             
             const citas = (textoLimpio.match(/\(\d{4}\)|\[\d+\]|\b\d{4}\b/g) || []).length;
-            const palabras = rustWASM.contarPalabras(textoLimpio).palabras;
-            
             // TONO SEGURO (declarado antes de usarse en Setun)
             
             
-            let rangoTemporal = 0, fuentesRecientes = 0;
-            const años = [];
             let totalReferencias = 0, fuentesActivas = 0;
             
             // Comprobación segura de resultados20
