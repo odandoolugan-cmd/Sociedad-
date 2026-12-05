@@ -1576,7 +1576,15 @@ async function llamarIAConContexto(prompt, temaBusqueda = '') {
             
             const citas = (textoLimpio.match(/\(\d{4}\)|\[\d+\]|\b\d{4}\b/g) || []).length;
             const palabras = rustWASM.contarPalabras(textoLimpio).palabras;
-            // let tono = 0; (eliminado para evitar duplicado)
+            
+            // TONO SEGURO (declarado antes de usarse en Setun)
+            let tono = 0;
+            try {
+                if (rustWASM.cargado && typeof rustWASM.wasm.sentimiento_espanol === 'function') {
+                    tono = rustWASM.wasm.sentimiento_espanol(textoLimpio);
+                }
+            } catch(e) { tono = 0; }
+            
             let rangoTemporal = 0, fuentesRecientes = 0;
             const años = [];
             let totalReferencias = 0, fuentesActivas = 0;
@@ -1599,12 +1607,7 @@ async function llamarIAConContexto(prompt, temaBusqueda = '') {
             if (años.length > 1) rangoTemporal = Math.max(...años) - Math.min(...años);
 
             // Declaramos tono de forma segura ANTES de usarlo
-            let tono = 0;
-            try {
-                if (rustWASM.cargado && typeof rustWASM.wasm.sentimiento_espanol === 'function') {
-                    tono = rustWASM.wasm.sentimiento_espanol(textoLimpio);
-                }
-            } catch(e) { tono = 0; }
+            
 
             const evaluacionSetun = window.SetunCore.evaluarAnalisis({
                 fuentesActivas: fuentesActivas, fuentesExitosas: fuentesActivas, eventosCronologia: 0,
