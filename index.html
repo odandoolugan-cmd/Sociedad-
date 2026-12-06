@@ -591,9 +591,10 @@ const FallbackIA = {
             let texto = textoOriginal;
             Diagnostico.log(`🧠 Rehumanizando texto filosófico (${textoOriginal.length} chars)…`, 'info');
             
-            texto = rustWASM.humanizarFinal(String(String(texto)));
+            texto = rustWASM.humanizarFinal(texto);
             Diagnostico.log(`🦀 WASM humanización aplicada`, 'ok');
             
+            var palabras = texto.toLowerCase().match(/[a-záéíóúüñ]{5,}/g) || [];
             const frecuencias = {};
             palabras.forEach(p => frecuencias[p] = (frecuencias[p] || 0) + 1);
             const repetidas = Object.entries(frecuencias).filter(([_, c]) => c >= 3).slice(0, 5).map(([p]) => p);
@@ -643,6 +644,7 @@ const FallbackIA = {
             
             const frases = texto.split(/(?<=[.!?])\s+/);
             const frasesMejoradas = frases.map(frase => {
+                var palabras = frase.split(/\s+/);
                 if (palabras.length > 30) {
                     const puntos = [' y ', ' pero ', ' aunque ', ' porque ', ' mientras ', ' cuando ', ' sin embargo '];
                     for (const punto of puntos) {
@@ -663,7 +665,7 @@ const FallbackIA = {
             return texto;
         } catch(e) {
             console.error('❌ Error rehumanizando:', e);
-            return rustWASM.humanizarFinal(String(String(textoOriginal)));
+            return rustWASM.humanizarFinal(textoOriginal);
         }
     },
     
@@ -743,24 +745,6 @@ async function llamarIAParalelo(messages, maxTokens = 3000) {
         actualizarProveedor(resultado.proveedor, '#c9a53b');
         document.getElementById('multiiaStatus').textContent = `✅ ${resultado.proveedor}`;
         Diagnostico.log(`🏆 GANADOR: ${resultado.proveedor} (${resultado.modelo})`, 'ok');
-        
-        // 🧠 NUEVO FLUJO: CONSENSO, BITNET Y EVOLUCIÓN
-        // Si tienes un array de respuestas exitosas, pásalo aquí. Por ahora usamos el resultado ganador.
-        if (window.ConsensoIA) {
-            // Si el sistema de IA ya acumuló respuestas en 'resultadosIAExitosos', las evaluamos.
-            // Por ahora, tomamos el resultado actual y lo pasamos por BitNet para validarlo.
-            const respuestasCandidatas = [resultado.texto];
-            const textoConsensuado = window.ConsensoIA.procesar(respuestasCandidatas);
-            
-            if (textoConsensuado) {
-                resultado.texto = textoConsensuado;
-                if (window.Autoevolucion) window.Autoevolucion.aprender("consulta_ia", true);
-                Diagnostico.log(`🤝 Consenso BitNet aplicado con éxito`, 'ok');
-            }
-        } else {
-            Diagnostico.log(`⚠️ ConsensoIA no cargado. Usando respuesta directa.`, 'warn');
-        }
-
         return resultado;
     } catch (e) {
         Diagnostico.log(`❌ Todos los ${promesas.length} intentos fallaron`, 'error');
@@ -1094,17 +1078,6 @@ class Core403M {
 }
 const core403M = new Core403M();
 
-// 🔗 CONEXIONES GLOBALES (PRO-SCOUT Y PERIÓDICO IA)
-window.ProScout = {
-    url: 'https://odandoolugan-cmd.github.io/Pro-scout/',
-    variables: ['sociedad', 'filosofia', 'consenso', 'bitnet']
-};
-window.PeriodicoIA = {
-    url: 'https://odandoolugan-cmd.github.io/Periodico-IA/'
-};
-console.log("🔗 Conexiones con Pro-scout y Periódico IA establecidas.");
-
-
 const filosofosAPI = new FilosofosAPI();
 const wikiquoteAPI = new WikiquoteAPI();
 const gutenbergAPI = new GutenbergAPI();
@@ -1353,76 +1326,6 @@ async function generarFallbackFilosofico(prompt, datos = {}) {
     analisis += generarResumenExtendidoFilosofia({ filosofos, frases, libros, articulos, bio });
     analisis += `─────────────────────────────────────\n`;
     analisis += `⚠️ MODO FALLBACK IA INTELIGENTE FILOSÓFICO\n`;
-
-    // 🧬 EVALUACIÓN CON NÚCLEO SETUN 1958 v2 (EN FALLBACK SEGURO)
-    if (!window.SetunCore) {
-        window.SetunCore = {
-            historial: [],
-            evaluarAnalisis(p) {
-                const params = [
-                    { nombre: 'Fuentes activas', valor: p.fuentesActivas, ternario: p.fuentesActivas >= 3 ? 1 : (p.fuentesActivas > 0 ? 0 : -1) },
-                    { nombre: 'Entidades', valor: p.entidades, ternario: p.entidades >= 5 ? 1 : (p.entidades > 0 ? 0 : -1) },
-                    { nombre: 'Citas APA', valor: p.citas, ternario: p.citas >= 3 ? 1 : (p.citas > 0 ? 0 : -1) },
-                    { nombre: 'Rango temporal', valor: p.rangoTemporal, ternario: p.rangoTemporal >= 10 ? 1 : (p.rangoTemporal > 0 ? 0 : -1) },
-                    { nombre: 'Referencias', valor: p.totalReferencias, ternario: p.totalReferencias >= 5 ? 1 : (p.totalReferencias > 0 ? 0 : -1) },
-                    { nombre: 'Palabras', valor: p.palabras, ternario: p.palabras >= 200 ? 1 : (p.palabras > 50 ? 0 : -1) },
-                    { nombre: 'Agent-Reach', valor: p.agentReach, ternario: p.agentReach >= 1 ? 1 : -1 },
-                    { nombre: 'Fuentes recientes', valor: p.fuentesRecientes, ternario: p.fuentesRecientes >= 2 ? 1 : (p.fuentesRecientes > 0 ? 0 : -1) }
-                ];
-                const sumaPositiva = params.filter(x => x.ternario === 1).length;
-                const sumaNegativa = params.filter(x => x.ternario === -1).length;
-                const sumaNeutra = params.length - sumaPositiva - sumaNegativa;
-                const valorTernario = sumaPositiva - sumaNegativa;
-                const completitud = Math.round(((sumaPositiva + sumaNeutra * 0.5) / params.length) * 100);
-                const nivelConfianza = valorTernario >= 5 ? 'Alta' : (valorTernario >= 2 ? 'Media' : 'Baja');
-                const estado = valorTernario >= 5 ? '✅ SÓLIDO' : (valorTernario >= 0 ? '⚠️ PARCIAL' : '❌ DÉBIL');
-                const color = valorTernario >= 5 ? '#22c55e' : (valorTernario >= 0 ? '#f59e0b' : '#ef4444');
-                const mensaje = `${sumaPositiva} positivos · ${sumaNeutra} neutros · ${sumaNegativa} negativos`;
-                const ev = { estado, color, mensaje, completitud, nivelConfianza, valorTernario, sumaPositiva, sumaNeutra, sumaNegativa, parametros: params };
-                this.historial.push(ev);
-                return ev;
-            }
-        };
-    }
-
-    // Usamos try/catch para evitar que el fallback rompa la app si falta alguna variable
-    try {
-        let tonoFb = 0;
-    let figurasFb = [];
-        try { figurasFb = rustWASM.autores(analisis) || []; } catch(e) {}
-        const citasFb = (analisis.match(/\(\d{4}\)|\[\d+\]|\b\d{4}\b/g) || []).length;
-        const palabrasFb = rustWASM.contarPalabras(analisis).palabras;
-        
-        let totalFuentesFb = 0;
-        if (typeof datos !== 'undefined' && datos) {
-            totalFuentesFb = Number(datos.filosofos || 0) + Number(datos.frases || 0) + Number(datos.libros || 0);
-        }
-        
-        const evaluacionSetunFb = window.SetunCore.evaluarAnalisis({
-            fuentesActivas: 3, fuentesExitosas: 3, eventosCronologia: 0,
-            entidades: figurasFb.length, citas: citasFb, rangoTemporal: 0, totalReferencias: totalFuentesFb,
-            palabras: palabrasFb, tono: tonoFb, agentReach: 0, fuentesRecientes: 0
-        });
-
-        analisis += "\n\n═══════════════════════════════════════\n";
-        analisis += "🧬 NÚCLEO SETUN 1958 - LÓGICA TERNARIA (FALLBACK)\n";
-        analisis += "═══════════════════════════════════════\n";
-        analisis += `Estado: ${evaluacionSetunFb.estado}\n`;
-        analisis += `${evaluacionSetunFb.mensaje}\n`;
-        analisis += `Completitud: ${evaluacionSetunFb.completitud}% | Confianza: ${evaluacionSetunFb.nivelConfianza}\n`;
-        analisis += `Positivos: ${evaluacionSetunFb.sumaPositiva} | Neutros: ${evaluacionSetunFb.sumaNeutra} | Negativos: ${evaluacionSetunFb.sumaNegativa}\n`;
-        analisis += "───────────────────────────────────────\n";
-        evaluacionSetunFb.parametros.forEach(p => {
-            const flecha = p.ternario === 1 ? '▲' : (p.ternario === -1 ? '▼' : '●');
-            analisis += `  ${flecha} ${p.nombre}: ${p.valor} → ${p.ternario}\n`;
-        });
-        analisis += "═══════════════════════════════════════\n";
-        
-        window._ultimaEvaluacionSetun = evaluacionSetunFb;
-    } catch(err) {
-        console.warn("Setun Fallback omitido por error de variables:", err.message);
-    }
-    
     analisis += `Los proveedores de IA no respondieron. Este análisis fue compuesto con ${filosofos.length + frases.length + libros.length + articulos.length} datos reales `;
     analisis += `y REHUMANIZADO con:\n`;
     analisis += `  🦀 WASM Rust (reglas locales)\n`;
@@ -1488,11 +1391,12 @@ async function llamarIAConContexto(prompt, temaBusqueda = '') {
             ], maxTokens);
             
 
-            let textoLimpio = rustWASM.cleanText(r.texto);
-            const titulo = temaBusqueda || 'consulta';
+            var textoLimpio = rustWASM.cleanText(r.texto);
+            var titulo = temaBusqueda || 'consulta';
             core403M.registrar(titulo);
             try { rustWASM.cache(`hist_${titulo}_${Date.now()}`, textoLimpio.substring(0, 5000)); } catch(e) {}
 
+            // NÚCLEO SETUN 1958 v2 (FLUJO EXITOSO)
             if (!window.SetunCore) {
                 window.SetunCore = {
                     historial: [],
@@ -1523,97 +1427,25 @@ async function llamarIAConContexto(prompt, temaBusqueda = '') {
                 };
             }
 
-            
-
-            // DECLARACIONES SEGURAS PARA EVITAR ERRORES DE ZONA MUERTA TEMPORAL
-            var años = [];
-            var rangoTemporal = 0;
-            var fuentesRecientes = 0;
-            var tono = 0;
+            var figuras = [];
             var citas = 0;
             var palabras = 0;
+            var tono = 0;
+            var rangoTemporal = 0;
+            var fuentesRecientes = 0;
+            var años = [];
             var totalReferencias = 0;
-            var figuras = [];
+            var fuentesActivas = 0;
 
             try {
-                if (rustWASM.cargado && typeof rustWASM.wasm.sentimiento_espanol === 'function') {
-                    tono = rustWASM.wasm.sentimiento_espanol(textoLimpio);
-                }
                 figuras = rustWASM.autores(textoLimpio) || [];
                 citas = (textoLimpio.match(/\(\d{4}\)|\[\d+\]|\b\d{4}\b/g) || []).length;
                 palabras = rustWASM.contarPalabras(textoLimpio).palabras;
-            } catch(e) { console.warn("Error calculando variables Setun:", e); }
-
-            const fuentesArr = Object.entries((typeof resultados20 !== 'undefined' && resultados20 ? resultados20.fuentes : {}) || {}).filter(([_, f]) => f && f.count > 0);
-            const totalFuentes = fuentesArr.reduce((s, [_, f]) => s + f.count, 0);
-
-            
-            try {
-                if (rustWASM.cargado && typeof rustWASM.wasm.extraer_entidades_nombradas === 'function') {
-                    const raw = rustWASM.wasm.extraer_entidades_nombradas(textoLimpio);
-                    figuras = figuras.concat(JSON.parse(raw)).slice(0, 50);
-                }
-            } catch(e) {}
-
-            try {
                 if (rustWASM.cargado && typeof rustWASM.wasm.sentimiento_espanol === 'function') {
                     tono = rustWASM.wasm.sentimiento_espanol(textoLimpio);
                 }
-            } catch(e) { tono = 0; }
+            } catch(e) {}
 
-            Object.values((typeof resultados20 !== 'undefined' && resultados20 ? resultados20.fuentes : {}) || {}).forEach(f => {
-                if (f && f.data) f.data.forEach(item => {
-                    const m = String(item.year || '').match(/\d{3,4}/);
-                    if (m) {
-                        const y = parseInt(m[0]);
-                        if (y > 0 && y < 2100) años.push(y);
-                        if (y >= 1900) fuentesRecientes++;
-                    }
-                });
-            });
-            if (años.length > 1) rangoTemporal = Math.max(...años) - Math.min(...años);
-
-            const agentReachTotal = (window.resultadosAgentReach?.github?.length || 0) + (window.resultadosAgentReach?.reddit?.length || 0) + (window.resultadosAgentReach?.wiki?.length || 0);
-
-            // EVALUACIÓN CON NÚCLEO SETUN 1958 v2 (FLUJO EXITOSO SEGURO)
-            if (!window.SetunCore) {
-                window.SetunCore = {
-                    historial: [],
-                    evaluarAnalisis(p) {
-                        const params = [
-                            { nombre: 'Fuentes activas', valor: p.fuentesActivas, ternario: p.fuentesActivas >= 3 ? 1 : (p.fuentesActivas > 0 ? 0 : -1) },
-                            { nombre: 'Entidades', valor: p.entidades, ternario: p.entidades >= 5 ? 1 : (p.entidades > 0 ? 0 : -1) },
-                            { nombre: 'Citas APA', valor: p.citas, ternario: p.citas >= 3 ? 1 : (p.citas > 0 ? 0 : -1) },
-                            { nombre: 'Rango temporal', valor: p.rangoTemporal, ternario: p.rangoTemporal >= 10 ? 1 : (p.rangoTemporal > 0 ? 0 : -1) },
-                            { nombre: 'Referencias', valor: p.totalReferencias, ternario: p.totalReferencias >= 5 ? 1 : (p.totalReferencias > 0 ? 0 : -1) },
-                            { nombre: 'Palabras', valor: p.palabras, ternario: p.palabras >= 200 ? 1 : (p.palabras > 50 ? 0 : -1) },
-                            { nombre: 'Agent-Reach', valor: p.agentReach, ternario: p.agentReach >= 1 ? 1 : -1 },
-                            { nombre: 'Fuentes recientes', valor: p.fuentesRecientes, ternario: p.fuentesRecientes >= 2 ? 1 : (p.fuentesRecientes > 0 ? 0 : -1) }
-                        ];
-                        const sumaPositiva = params.filter(x => x.ternario === 1).length;
-                        const sumaNegativa = params.filter(x => x.ternario === -1).length;
-                        const sumaNeutra = params.length - sumaPositiva - sumaNegativa;
-                        const valorTernario = sumaPositiva - sumaNegativa;
-                        const completitud = Math.round(((sumaPositiva + sumaNeutra * 0.5) / params.length) * 100);
-                        const nivelConfianza = valorTernario >= 5 ? 'Alta' : (valorTernario >= 2 ? 'Media' : 'Baja');
-                        const estado = valorTernario >= 5 ? '✅ SÓLIDO' : (valorTernario >= 0 ? '⚠️ PARCIAL' : '❌ DÉBIL');
-                        const color = valorTernario >= 5 ? '#22c55e' : (valorTernario >= 0 ? '#f59e0b' : '#ef4444');
-                        const mensaje = `${sumaPositiva} positivos · ${sumaNeutra} neutros · ${sumaNegativa} negativos`;
-                        const ev = { estado, color, mensaje, completitud, nivelConfianza, valorTernario, sumaPositiva, sumaNeutra, sumaNegativa, parametros: params };
-                        this.historial.push(ev);
-                        return ev;
-                    }
-                };
-            }
-
-            
-            const citas = (textoLimpio.match(/\(\d{4}\)|\[\d+\]|\b\d{4}\b/g) || []).length;
-            // TONO SEGURO (declarado antes de usarse en Setun)
-            
-            
-            let totalReferencias = 0, fuentesActivas = 0;
-            
-            // Comprobación segura de resultados20
             if (typeof resultados20 !== 'undefined' && resultados20 && resultados20.fuentes) {
                 fuentesActivas = Object.keys(resultados20.fuentes).filter(k => resultados20.fuentes[k] && resultados20.fuentes[k].count > 0).length;
                 Object.values(resultados20.fuentes).forEach(f => {
@@ -1630,10 +1462,9 @@ async function llamarIAConContexto(prompt, temaBusqueda = '') {
             }
             if (años.length > 1) rangoTemporal = Math.max(...años) - Math.min(...años);
 
-            // Declaramos tono de forma segura ANTES de usarlo
-            
+            var agentReachTotal = (typeof resultadosAgentReach !== 'undefined' && resultadosAgentReach?.github?.length || 0) + (resultadosAgentReach?.reddit?.length || 0) + (resultadosAgentReach?.wiki?.length || 0);
 
-            const evaluacionSetun = window.SetunCore.evaluarAnalisis({
+            var evaluacionSetun = window.SetunCore.evaluarAnalisis({
                 fuentesActivas: fuentesActivas, fuentesExitosas: fuentesActivas, eventosCronologia: 0,
                 entidades: figuras.length, citas, rangoTemporal, totalReferencias: totalReferencias,
                 palabras, tono, agentReach: agentReachTotal, fuentesRecientes
@@ -1649,18 +1480,8 @@ async function llamarIAConContexto(prompt, temaBusqueda = '') {
             });
             textoLimpio += "═══════════════════════════════════════\n";
 
-            // Bloque UI duplicado eliminado
-
-
-
-            const setunStatus = document.getElementById('setunStatus');
-            const setunTernario = document.getElementById('setunTernario');
-            const setunCount = document.getElementById('setunCount');
-            if (setunStatus) { setunStatus.textContent = '✅ ' + evaluacionSetun.estado; setunStatus.style.color = evaluacionSetun.color; }
-            if (setunTernario) setunTernario.textContent = evaluacionSetun.valorTernario;
-            if (setunCount) setunCount.textContent = window.SetunCore.historial.length;
-
             window._ultimaEvaluacionSetun = evaluacionSetun;
+
             
             return { texto: textoLimpio, fueIA: true, proveedor: r.proveedor, datos };
         } catch (e) {
@@ -2071,10 +1892,6 @@ function initVR() {
 }
 document.getElementById('vrModeBtn').addEventListener('click', () => { document.getElementById('normalMode').style.display = 'none'; document.getElementById('vrMode').classList.add('active'); if (!vrActive) setTimeout(initVR, 100); });
 document.getElementById('closeVrBtn').addEventListener('click', () => { document.getElementById('vrMode').classList.remove('active'); document.getElementById('normalMode').style.display = 'block'; });
-
-</script>
 <script src="./mejoras/mejoras.js" defer></script>
-<script src="nucleo_maestro.js"></script>
-<script src="consola_debug.js"></script>
 </body>
 </html>
