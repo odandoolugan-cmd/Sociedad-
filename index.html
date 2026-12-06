@@ -591,7 +591,7 @@ const FallbackIA = {
             let texto = textoOriginal;
             Diagnostico.log(`🧠 Rehumanizando texto filosófico (${textoOriginal.length} chars)…`, 'info');
             
-            texto = rustWASM.humanizarFinal(texto);
+            texto = rustWASM.cleanText(rustWASM.humanizarFinal(String(texto)));
             Diagnostico.log(`🦀 WASM humanización aplicada`, 'ok');
             
             var palabras = texto.toLowerCase().match(/[a-záéíóúüñ]{5,}/g) || [];
@@ -665,7 +665,7 @@ const FallbackIA = {
             return texto;
         } catch(e) {
             console.error('❌ Error rehumanizando:', e);
-            return rustWASM.humanizarFinal(textoOriginal);
+            return rustWASM.cleanText(rustWASM.humanizarFinal(String(textoOriginal)));
         }
     },
     
@@ -1462,6 +1462,7 @@ async function llamarIAConContexto(prompt, temaBusqueda = '') {
             }
             if (años.length > 1) rangoTemporal = Math.max(...años) - Math.min(...años);
 
+            var resultadosAgentReach = window.resultadosAgentReach || {};
             var agentReachTotal = (typeof resultadosAgentReach !== 'undefined' && resultadosAgentReach?.github?.length || 0) + (resultadosAgentReach?.reddit?.length || 0) + (resultadosAgentReach?.wiki?.length || 0);
 
             var evaluacionSetun = window.SetunCore.evaluarAnalisis({
@@ -1478,7 +1479,28 @@ async function llamarIAConContexto(prompt, temaBusqueda = '') {
                 const flecha = p.ternario === 1 ? '▲' : (p.ternario === -1 ? '▼' : '●');
                 textoLimpio += `  ${flecha} ${p.nombre}: ${p.valor} → ${p.ternario}\n`;
             });
+            
             textoLimpio += "═══════════════════════════════════════\n";
+
+            // PANEL VISUAL DE BITNET Y MATRIZ DE DECISIÓN (Estilo Pro-Scout)
+            const estadoColor = evaluacionSetun.valorTernario >= 5 ? '#22c55e' : (evaluacionSetun.valorTernario >= 0 ? '#f59e0b' : '#ef4444');
+            textoLimpio += `\n🎯 **MATRIZ DE DECISIÓN FILOSÓFICA**\n`;
+            textoLimpio += `Estado del análisis: **${evaluacionSetun.estado}**\n`;
+            textoLimpio += `SETUN CONTEXTUAL: Completitud ${evaluacionSetun.completitud}% | Confianza: ${evaluacionSetun.nivelConfianza}\n`;
+            
+            // Simulando la salida de BitNet
+            const pesoBitNet = (evaluacionSetun.sumaPositiva * 10) - (evaluacionSetun.sumaNegativa * 5);
+            const pesos = evaluacionSetun.parametros.map(p => p.ternario === 1 ? '1.0' : (p.ternario === -1 ? '0.0' : '0.5')).join(', ');
+            textoLimpio += `🧠 BITNET HEBBIANO: Puntaje ${pesoBitNet}/100 (Pesos: [${pesos}])\n`;
+            
+            // Lógica de Decisión
+            let decisionFinal = "ANÁLISIS ESTÁNDAR";
+            if (evaluacionSetun.valorTernario >= 5) decisionFinal = "SABIDURÍA SÓLIDA";
+            else if (evaluacionSetun.sumaNegativa > evaluacionSetun.sumaPositiva) decisionFinal = "REQUIERE MÁS FUENTES";
+            
+            textoLimpio += `🏛️ RESULTADO: **${decisionFinal}**\n`;
+            textoLimpio += "───────────────────────────────────────\n";
+
 
             window._ultimaEvaluacionSetun = evaluacionSetun;
 
@@ -1893,5 +1915,6 @@ function initVR() {
 document.getElementById('vrModeBtn').addEventListener('click', () => { document.getElementById('normalMode').style.display = 'none'; document.getElementById('vrMode').classList.add('active'); if (!vrActive) setTimeout(initVR, 100); });
 document.getElementById('closeVrBtn').addEventListener('click', () => { document.getElementById('vrMode').classList.remove('active'); document.getElementById('normalMode').style.display = 'block'; });
 <script src="./mejoras/mejoras.js" defer></script>
+<script src="consola_debug.js"></script>
 </body>
 </html>
