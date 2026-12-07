@@ -170,6 +170,16 @@
         .loading-spinner-small { display: inline-block; width: 12px; height: 12px; border: 2px solid rgba(255,255,255,0.3); border-top-color: #c9a53b; border-radius: 50%; animation: spin 0.6s linear infinite; margin-right: 6px; vertical-align: middle; }
         @media (max-width: 700px) { .container { padding: 1rem; } .header h1 { font-size: 1.8rem; } .widget-container { grid-template-columns: 1fr; } .connector-metrics { grid-template-columns: 1fr 1fr; } }
     </style>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+      }
+    </script>
+
 </head>
 <body>
 
@@ -1484,8 +1494,8 @@ async function llamarIAConContexto(prompt, temaBusqueda = '') {
 
             // PANEL VISUAL DE BITNET Y MATRIZ DE DECISIÓN (Estilo Pro-Scout)
             const estadoColor = evaluacionSetun.valorTernario >= 5 ? '#22c55e' : (evaluacionSetun.valorTernario >= 0 ? '#f59e0b' : '#ef4444');
-            textoLimpio += `\n🎯 **MATRIZ DE DECISIÓN FILOSÓFICA**\n`;
-            textoLimpio += `Estado del análisis: **${evaluacionSetun.estado}**\n`;
+            textoLimpio += `\n🎯 <strong>MATRIZ DE DECISIÓN FILOSÓFICA</strong>\n`;
+            textoLimpio += `Estado del análisis: <strong>${evaluacionSetun.estado}</strong>\n`;
             textoLimpio += `SETUN CONTEXTUAL: Completitud ${evaluacionSetun.completitud}% | Confianza: ${evaluacionSetun.nivelConfianza}\n`;
             
             // Simulando la salida de BitNet
@@ -1498,7 +1508,7 @@ async function llamarIAConContexto(prompt, temaBusqueda = '') {
             if (evaluacionSetun.valorTernario >= 5) decisionFinal = "SABIDURÍA SÓLIDA";
             else if (evaluacionSetun.sumaNegativa > evaluacionSetun.sumaPositiva) decisionFinal = "REQUIERE MÁS FUENTES";
             
-            textoLimpio += `🏛️ RESULTADO: **${decisionFinal}**\n`;
+            textoLimpio += `🏛️ RESULTADO: <strong>${decisionFinal}</strong>\n`;
             textoLimpio += "───────────────────────────────────────\n";
 
 
