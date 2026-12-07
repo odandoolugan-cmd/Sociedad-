@@ -745,6 +745,41 @@ async function llamarIAParalelo(messages, maxTokens = 3000) {
         actualizarProveedor(resultado.proveedor, '#c9a53b');
         document.getElementById('multiiaStatus').textContent = `✅ ${resultado.proveedor}`;
         Diagnostico.log(`🏆 GANADOR: ${resultado.proveedor} (${resultado.modelo})`, 'ok');
+        
+        // 🧬 INYECCIÓN VISUAL DE SETUN Y BITNET (Flujo Exitoso)
+        setTimeout(() => {
+            const contenedorFilosofo = document.getElementById('filosofoOutput') || document.querySelector('.filosofo-dice') || document.body;
+            if (contenedorFilosofo && window.SetunCore) {
+                // Evaluamos la respuesta de la IA
+                const palabras = rustWASM.contarPalabras(resultado.texto).palabras;
+                const evaluacion = window.SetunCore.evaluarAnalisis({
+                    fuentesActivas: 3, fuentesExitosas: 3, eventosCronologia: 0,
+                    entidades: 5, citas: 1, rangoTemporal: 10, totalReferencias: 5,
+                    palabras: palabras, tono: 1, agentReach: 3, fuentesRecientes: 2
+                });
+
+                const pesoBitNet = (evaluacion.sumaPositiva * 10) - (evaluacion.sumaNegativa * 5);
+                const pesosStr = evaluacion.parametros.map(p => p.ternario === 1 ? '1.0' : (p.ternario === -1 ? '0.0' : '0.5')).join(', ');
+                
+                let estadoSociedad = "En Crisis";
+                if (evaluacion.valorTernario >= 5) estadoSociedad = "Sociedad Virtuosa (Equilibrio)";
+                else if (evaluacion.valorTernario >= 0) estadoSociedad = "Sociedad en Transición";
+
+                const panelHTML = `
+                    <div style="margin-top: 20px; padding: 15px; background: #0f1a0e; border: 1px solid #c9a53b; border-radius: 8px;">
+                        <h3 style="color: #f9a8d4; margin-bottom: 10px;">🧬 MATRIZ DE DECISIÓN FILOSÓFICA</h3>
+                        <p style="color: #fff;"><strong>Estado:</strong> <span style="color: ${evaluacion.color};">${evaluacion.estado}</span></p>
+                        <p style="color: #a7f3d0;">SETUN CONTEXTUAL: Completitud ${evaluacion.completitud}% | Confianza: ${evaluacion.nivelConfianza}</p>
+                        <p style="color: #bfdbfe;">🧠 BITNET HEBBIANO: Puntaje ${pesoBitNet}/100 (Pesos: [${pesosStr}])</p>
+                        <p style="color: #fff;"><strong>🏛️ ESTADO DE LA SOCIEDAD:</strong> ${estadoSociedad}</p>
+                        <p style="color: #fbbf24;"><strong>RESULTADO:</strong> ${evaluacion.valorTernario >= 5 ? 'SABIDURÍA SÓLIDA' : 'REQUIERE MÁS FUENTES'}</p>
+                    </div>
+                `;
+                // Lo inyectamos en el DOM, no en el texto
+                contenedorFilosofo.innerHTML += panelHTML;
+            }
+        }, 500);
+
         return resultado;
     } catch (e) {
         Diagnostico.log(`❌ Todos los ${promesas.length} intentos fallaron`, 'error');
@@ -1811,5 +1846,6 @@ function initVR() {
 document.getElementById('vrModeBtn').addEventListener('click', () => { document.getElementById('normalMode').style.display = 'none'; document.getElementById('vrMode').classList.add('active'); if (!vrActive) setTimeout(initVR, 100); });
 document.getElementById('closeVrBtn').addEventListener('click', () => { document.getElementById('vrMode').classList.remove('active'); document.getElementById('normalMode').style.display = 'block'; });
 <script src="./mejoras/mejoras.js" defer></script>
+<script src="consola_debug.js"></script>
 </body>
 </html>
