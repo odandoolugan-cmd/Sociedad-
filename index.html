@@ -170,16 +170,6 @@
         .loading-spinner-small { display: inline-block; width: 12px; height: 12px; border: 2px solid rgba(255,255,255,0.3); border-top-color: #c9a53b; border-radius: 50%; animation: spin 0.6s linear infinite; margin-right: 6px; vertical-align: middle; }
         @media (max-width: 700px) { .container { padding: 1rem; } .header h1 { font-size: 1.8rem; } .widget-container { grid-template-columns: 1fr; } .connector-metrics { grid-template-columns: 1fr 1fr; } }
     </style>
-
-    <script type="importmap">
-      {
-        "imports": {
-          "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
-          "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
-        }
-      }
-    </script>
-
 </head>
 <body>
 
@@ -601,10 +591,10 @@ const FallbackIA = {
             let texto = textoOriginal;
             Diagnostico.log(`🧠 Rehumanizando texto filosófico (${textoOriginal.length} chars)…`, 'info');
             
-            texto = rustWASM.cleanText(rustWASM.humanizarFinal(String(texto)));
+            texto = rustWASM.humanizarFinal(texto);
             Diagnostico.log(`🦀 WASM humanización aplicada`, 'ok');
             
-            var palabras = texto.toLowerCase().match(/[a-záéíóúüñ]{5,}/g) || [];
+            const palabras = texto.toLowerCase().match(/[a-záéíóúüñ]{5,}/g) || [];
             const frecuencias = {};
             palabras.forEach(p => frecuencias[p] = (frecuencias[p] || 0) + 1);
             const repetidas = Object.entries(frecuencias).filter(([_, c]) => c >= 3).slice(0, 5).map(([p]) => p);
@@ -654,7 +644,7 @@ const FallbackIA = {
             
             const frases = texto.split(/(?<=[.!?])\s+/);
             const frasesMejoradas = frases.map(frase => {
-                var palabras = frase.split(/\s+/);
+                const palabras = frase.split(/\s+/);
                 if (palabras.length > 30) {
                     const puntos = [' y ', ' pero ', ' aunque ', ' porque ', ' mientras ', ' cuando ', ' sin embargo '];
                     for (const punto of puntos) {
@@ -675,7 +665,7 @@ const FallbackIA = {
             return texto;
         } catch(e) {
             console.error('❌ Error rehumanizando:', e);
-            return rustWASM.cleanText(rustWASM.humanizarFinal(String(textoOriginal)));
+            return rustWASM.humanizarFinal(textoOriginal);
         }
     },
     
@@ -1336,19 +1326,14 @@ async function generarFallbackFilosofico(prompt, datos = {}) {
     analisis += generarResumenExtendidoFilosofia({ filosofos, frases, libros, articulos, bio });
     analisis += `─────────────────────────────────────\n`;
     
-    // Usar el Motor de Ensamblaje basado en datos reales
     if (window.MotorSociedadIA) {
-        const datosReales = { 
-            filosofos: 1, 
-            frases: 10, 
-            libros: 5, 
-            biografia: "Aristóteles de Estagira...", 
-            articulos: 8 
-        };
-        analisis += window.MotorSociedadIA.generarRespuesta(datosReales, temaBusqueda || 'Sociedad');
+        analisis += window.MotorSociedadIA.generarRespuesta({
+            filosofos: 1, frases: ["«El hombre es un animal político»", "«La virtud es un hábito»"], 
+            libros: ["La Política", "Ética a Nicómaco"], biografia: "Aristóteles de Estagira", articulos: [1,2,3]
+        }, temaBusqueda || 'Sociedad');
     } else {
-        analisis += `⚠️ MODO FALLBACK IA INTELIGENTE FILOSÓFICO`
-\n`;
+        analisis += `⚠️ MODO FALLBACK IA INTELIGENTE FILOSÓFICO\n`;
+    }
     analisis += `Los proveedores de IA no respondieron. Este análisis fue compuesto con ${filosofos.length + frases.length + libros.length + articulos.length} datos reales `;
     analisis += `y REHUMANIZADO con:\n`;
     analisis += `  🦀 WASM Rust (reglas locales)\n`;
@@ -1413,120 +1398,8 @@ async function llamarIAConContexto(prompt, temaBusqueda = '') {
                 { role: 'user', content: promptCompleto }
             ], maxTokens);
             
-
-            var textoLimpio = rustWASM.cleanText(r.texto);
-            var titulo = temaBusqueda || 'consulta';
-            core403M.registrar(titulo);
-            try { rustWASM.cache(`hist_${titulo}_${Date.now()}`, textoLimpio.substring(0, 5000)); } catch(e) {}
-
-            // NÚCLEO SETUN 1958 v2 (FLUJO EXITOSO)
-            if (!window.SetunCore) {
-                window.SetunCore = {
-                    historial: [],
-                    evaluarAnalisis(p) {
-                        const params = [
-                            { nombre: 'Fuentes activas', valor: p.fuentesActivas, ternario: p.fuentesActivas >= 3 ? 1 : (p.fuentesActivas > 0 ? 0 : -1) },
-                            { nombre: 'Entidades', valor: p.entidades, ternario: p.entidades >= 5 ? 1 : (p.entidades > 0 ? 0 : -1) },
-                            { nombre: 'Citas APA', valor: p.citas, ternario: p.citas >= 3 ? 1 : (p.citas > 0 ? 0 : -1) },
-                            { nombre: 'Rango temporal', valor: p.rangoTemporal, ternario: p.rangoTemporal >= 10 ? 1 : (p.rangoTemporal > 0 ? 0 : -1) },
-                            { nombre: 'Referencias', valor: p.totalReferencias, ternario: p.totalReferencias >= 5 ? 1 : (p.totalReferencias > 0 ? 0 : -1) },
-                            { nombre: 'Palabras', valor: p.palabras, ternario: p.palabras >= 200 ? 1 : (p.palabras > 50 ? 0 : -1) },
-                            { nombre: 'Agent-Reach', valor: p.agentReach, ternario: p.agentReach >= 1 ? 1 : -1 },
-                            { nombre: 'Fuentes recientes', valor: p.fuentesRecientes, ternario: p.fuentesRecientes >= 2 ? 1 : (p.fuentesRecientes > 0 ? 0 : -1) }
-                        ];
-                        const sumaPositiva = params.filter(x => x.ternario === 1).length;
-                        const sumaNegativa = params.filter(x => x.ternario === -1).length;
-                        const sumaNeutra = params.length - sumaPositiva - sumaNegativa;
-                        const valorTernario = sumaPositiva - sumaNegativa;
-                        const completitud = Math.round(((sumaPositiva + sumaNeutra * 0.5) / params.length) * 100);
-                        const nivelConfianza = valorTernario >= 5 ? 'Alta' : (valorTernario >= 2 ? 'Media' : 'Baja');
-                        const estado = valorTernario >= 5 ? '✅ SÓLIDO' : (valorTernario >= 0 ? '⚠️ PARCIAL' : '❌ DÉBIL');
-                        const color = valorTernario >= 5 ? '#22c55e' : (valorTernario >= 0 ? '#f59e0b' : '#ef4444');
-                        const mensaje = `${sumaPositiva} positivos · ${sumaNeutra} neutros · ${sumaNegativa} negativos`;
-                        const ev = { estado, color, mensaje, completitud, nivelConfianza, valorTernario, sumaPositiva, sumaNeutra, sumaNegativa, parametros: params };
-                        this.historial.push(ev);
-                        return ev;
-                    }
-                };
-            }
-
-            var figuras = [];
-            var citas = 0;
-            var palabras = 0;
-            var tono = 0;
-            var rangoTemporal = 0;
-            var fuentesRecientes = 0;
-            var años = [];
-            var totalReferencias = 0;
-            var fuentesActivas = 0;
-
-            try {
-                figuras = rustWASM.autores(textoLimpio) || [];
-                citas = (textoLimpio.match(/\(\d{4}\)|\[\d+\]|\b\d{4}\b/g) || []).length;
-                palabras = rustWASM.contarPalabras(textoLimpio).palabras;
-                if (rustWASM.cargado && typeof rustWASM.wasm.sentimiento_espanol === 'function') {
-                    tono = rustWASM.wasm.sentimiento_espanol(textoLimpio);
-                }
-            } catch(e) {}
-
-            if (typeof resultados20 !== 'undefined' && resultados20 && resultados20.fuentes) {
-                fuentesActivas = Object.keys(resultados20.fuentes).filter(k => resultados20.fuentes[k] && resultados20.fuentes[k].count > 0).length;
-                Object.values(resultados20.fuentes).forEach(f => {
-                    if (f && f.data) f.data.forEach(item => {
-                        const m = String(item.year || '').match(/\d{3,4}/);
-                        if (m) {
-                            const y = parseInt(m[0]);
-                            if (y > 0 && y < 2100) años.push(y);
-                            if (y >= 1900) fuentesRecientes++;
-                        }
-                    });
-                });
-                totalReferencias = Object.values(resultados20.fuentes).reduce((s, f) => s + (f && f.count ? f.count : 0), 0);
-            }
-            if (años.length > 1) rangoTemporal = Math.max(...años) - Math.min(...años);
-
-            var resultadosAgentReach = window.resultadosAgentReach || {};
-            var agentReachTotal = (typeof resultadosAgentReach !== 'undefined' && resultadosAgentReach?.github?.length || 0) + (resultadosAgentReach?.reddit?.length || 0) + (resultadosAgentReach?.wiki?.length || 0);
-
-            var evaluacionSetun = window.SetunCore.evaluarAnalisis({
-                fuentesActivas: fuentesActivas, fuentesExitosas: fuentesActivas, eventosCronologia: 0,
-                entidades: figuras.length, citas, rangoTemporal, totalReferencias: totalReferencias,
-                palabras, tono, agentReach: agentReachTotal, fuentesRecientes
-            });
-
-            textoLimpio += "\n\n═══════════════════════════════════════\n🧬 NÚCLEO SETUN 1958 - LÓGICA TERNARIA\n═══════════════════════════════════════\n";
-            textoLimpio += `Estado: ${evaluacionSetun.estado}\n${evaluacionSetun.mensaje}\n`;
-            textoLimpio += `Completitud: ${evaluacionSetun.completitud}% | Confianza: ${evaluacionSetun.nivelConfianza}\n`;
-            textoLimpio += `Positivos: ${evaluacionSetun.sumaPositiva} | Neutros: ${evaluacionSetun.sumaNeutra} | Negativos: ${evaluacionSetun.sumaNegativa}\n───────────────────────────────────────\n`;
-            evaluacionSetun.parametros.forEach(p => {
-                const flecha = p.ternario === 1 ? '▲' : (p.ternario === -1 ? '▼' : '●');
-                textoLimpio += `  ${flecha} ${p.nombre}: ${p.valor} → ${p.ternario}\n`;
-            });
-            
-            textoLimpio += "═══════════════════════════════════════\n";
-
-            // PANEL VISUAL DE BITNET Y MATRIZ DE DECISIÓN (Estilo Pro-Scout)
-            const estadoColor = evaluacionSetun.valorTernario >= 5 ? '#22c55e' : (evaluacionSetun.valorTernario >= 0 ? '#f59e0b' : '#ef4444');
-            textoLimpio += `\n🎯 <strong>MATRIZ DE DECISIÓN FILOSÓFICA</strong>\n`;
-            textoLimpio += `Estado del análisis: <strong>${evaluacionSetun.estado}</strong>\n`;
-            textoLimpio += `SETUN CONTEXTUAL: Completitud ${evaluacionSetun.completitud}% | Confianza: ${evaluacionSetun.nivelConfianza}\n`;
-            
-            // Simulando la salida de BitNet
-            const pesoBitNet = (evaluacionSetun.sumaPositiva * 10) - (evaluacionSetun.sumaNegativa * 5);
-            const pesos = evaluacionSetun.parametros.map(p => p.ternario === 1 ? '1.0' : (p.ternario === -1 ? '0.0' : '0.5')).join(', ');
-            textoLimpio += `🧠 BITNET HEBBIANO: Puntaje ${pesoBitNet}/100 (Pesos: [${pesos}])\n`;
-            
-            // Lógica de Decisión
-            let decisionFinal = "ANÁLISIS ESTÁNDAR";
-            if (evaluacionSetun.valorTernario >= 5) decisionFinal = "SABIDURÍA SÓLIDA";
-            else if (evaluacionSetun.sumaNegativa > evaluacionSetun.sumaPositiva) decisionFinal = "REQUIERE MÁS FUENTES";
-            
-            textoLimpio += `🏛️ RESULTADO: <strong>${decisionFinal}</strong>\n`;
-            textoLimpio += "───────────────────────────────────────\n";
-
-
-            window._ultimaEvaluacionSetun = evaluacionSetun;
-
+            let textoLimpio = rustWASM.cleanText(r.texto);
+            core403M.registrar(temaBusqueda || 'consulta');
             
             return { texto: textoLimpio, fueIA: true, proveedor: r.proveedor, datos };
         } catch (e) {
@@ -1937,9 +1810,6 @@ function initVR() {
 }
 document.getElementById('vrModeBtn').addEventListener('click', () => { document.getElementById('normalMode').style.display = 'none'; document.getElementById('vrMode').classList.add('active'); if (!vrActive) setTimeout(initVR, 100); });
 document.getElementById('closeVrBtn').addEventListener('click', () => { document.getElementById('vrMode').classList.remove('active'); document.getElementById('normalMode').style.display = 'block'; });
-</script>
 <script src="./mejoras/mejoras.js" defer></script>
-<script src="motor_sociedad.js"></script>
-<script src="consola_debug.js"></script>
 </body>
 </html>
