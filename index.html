@@ -765,18 +765,9 @@ async function llamarIAParalelo(messages, maxTokens = 3000) {
                 if (evaluacion.valorTernario >= 5) estadoSociedad = "Sociedad Virtuosa (Equilibrio)";
                 else if (evaluacion.valorTernario >= 0) estadoSociedad = "Sociedad en Transición";
 
-                const panelHTML = `
-                    <div style="margin-top: 20px; padding: 15px; background: #0f1a0e; border: 1px solid #c9a53b; border-radius: 8px;">
-                        <h3 style="color: #f9a8d4; margin-bottom: 10px;">🧬 MATRIZ DE DECISIÓN FILOSÓFICA</h3>
-                        <p style="color: #fff;"><strong>Estado:</strong> <span style="color: ${evaluacion.color};">${evaluacion.estado}</span></p>
-                        <p style="color: #a7f3d0;">SETUN CONTEXTUAL: Completitud ${evaluacion.completitud}% | Confianza: ${evaluacion.nivelConfianza}</p>
-                        <p style="color: #bfdbfe;">🧠 BITNET HEBBIANO: Puntaje ${pesoBitNet}/100 (Pesos: [${pesosStr}])</p>
-                        <p style="color: #fff;"><strong>🏛️ ESTADO DE LA SOCIEDAD:</strong> ${estadoSociedad}</p>
-                        <p style="color: #fbbf24;"><strong>RESULTADO:</strong> ${evaluacion.valorTernario >= 5 ? 'SABIDURÍA SÓLIDA' : 'REQUIERE MÁS FUENTES'}</p>
-                    </div>
-                `;
+                
                 // Lo inyectamos en el DOM, no en el texto
-                contenedorFilosofo.innerHTML += panelHTML;
+                
             }
         }, 500);
 
