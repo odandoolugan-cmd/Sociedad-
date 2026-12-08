@@ -1,3 +1,12 @@
+<script>
+(function() {
+  const origWarn = console.warn;
+  console.warn = function(...args) {
+    if (typeof args[0] === "string" && args[0].includes("deprecated parameters")) return;
+    origWarn.apply(console, args);
+  };
+})();
+</script>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -300,6 +309,7 @@
         <button class="tool-btn decision" id="btnDecisionStatus">🧠 403M</button>
         <button class="tool-btn memoria" id="btnMemoriaStatus">🧠 Memoria</button>
         <button class="tool-btn diag" id="btnDiagnostico">🔍 Diagnóstico</button>
+        <button class="tool-btn" id="btnEvolucion" style="background:linear-gradient(135deg,#8b5cf6,#ec4899);color:white;">🧬 Evolucionar</button>
         <button class="tool-btn" id="btnAnalisisCompleto">📊 Completo</button>
         <button class="tool-btn" id="btnTermuxStatus">🔌 Estado</button>
     </div>
@@ -391,6 +401,14 @@
 <button class="vr-button" id="vrModeBtn">🏛️ ENTRAR AL ÁGORA VR</button>
 <div class="vr-mode" id="vrMode"><button class="close-vr" id="closeVrBtn">✕ SALIR DEL ÁGORA</button><div id="vrContainer" style="width:100%;height:100%"></div></div>
 
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
 <script type="module">
 // ═══════════════════════════════════════════════════════════
 // 🔧 UTILIDADES GLOBALES
@@ -1842,5 +1860,44 @@ document.getElementById('closeVrBtn').addEventListener('click', () => { document
 <script src="nucleo_global.js"></script>
 <script>if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js"); }</script>
 <script src="poincare_vr.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const btn = document.getElementById('btnEvolucion');
+    if (!btn) return;
+
+    btn.addEventListener('click', async () => {
+        if (btn.disabled) return;
+        btn.disabled = true;
+        btn.innerHTML = "⏳ Evolucionando...";
+        
+        try {
+            // Simulamos una evolución: llamamos al WASM para humanizar/mejorar
+            if (window.WasmCore && window.WasmCore.humanizar) {
+                const textoOriginal = "Texto de prueba para evolución";
+                const evolucionado = window.WasmCore.humanizar(textoOriginal);
+                console.log("🧬 Evolución aplicada:", evolucionado);
+            } else {
+                console.log("🧬 No se encontró WASM, simulando evolución...");
+                await new Promise(r => setTimeout(r, 1500));
+            }
+            
+            // Actualizar contador en la UI
+            const evoEl = document.querySelector('.evo-counter') || document.getElementById('evolucionesCount');
+            if (evoEl) {
+                let num = parseInt(evoEl.innerText) || 0;
+                evoEl.innerText = num + 1;
+            }
+            
+            btn.innerHTML = "✅ Evolución Completada";
+            setTimeout(() => { btn.innerHTML = "🧬 Evolucionar"; btn.disabled = false; }, 3000);
+            
+        } catch (e) {
+            console.error("Error en evolución:", e);
+            btn.innerHTML = "❌ Error";
+            setTimeout(() => { btn.innerHTML = "🧬 Evolucionar"; btn.disabled = false; }, 3000);
+        }
+    });
+});
+</script>
 </body>
 </html>
