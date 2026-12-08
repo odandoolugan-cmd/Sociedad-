@@ -1,10 +1,9 @@
-// 🧬 NÚCLEO GLOBAL V4.1 (Sincronización Real por Texto)
+// 🧬 NÚCLEO GLOBAL V5.0 (Sincronización Perfecta y Compatibilidad Total)
 (function() {
-    console.log("🧬 Núcleo Global V4.1 cargado. Sincronización activa.");
+    console.log("🧬 Núcleo Global V5.0 cargado.");
 
     window.SetunCore = {
         inferencia: function(datos) {
-            // Simulación basada en los datos del DOM
             const citas = datos.citas || 0;
             const filosofos = datos.filosofos || 0;
             const resultado = (citas + filosofos) > 50 ? 1 : ((citas + filosofos) < 20 ? -1 : 0);
@@ -14,6 +13,10 @@
             else if (resultado === -1) { decision = "NEGATIVO (-1)"; color = "#ef4444"; }
             
             return { valor: resultado, decision, color, senales: [resultado, resultado, resultado, resultado] };
+        },
+        // ✅ RESTAURADO: Función que el HTML original necesitaba
+        evaluarAnalisis: function(datos) {
+            return this.inferencia(datos);
         }
     };
 
@@ -42,25 +45,31 @@
         const setun = window.SetunCore.inferencia(datos);
         const bitnet = window.BitNetCore.evaluar(datos);
 
-        // Buscar los paneles por su contenido de texto
-        const allDivs = document.querySelectorAll('div');
-        allDivs.forEach(div => {
-            // Actualizar SETUN
-            if (div.innerHTML.includes('SETUN (TERNARIO)') && div.innerHTML.includes('Señales:')) {
-                div.innerHTML = div.innerHTML.replace(/(NEGATIVO|POSITIVO|MANTENER) \([-10]\)/, `<span style="color:${setun.color}">${setun.decision}</span>`);
-                div.innerHTML = div.innerHTML.replace(/\[[-10] \| [-10] \| [-10] \| [-10]\]/, `[${setun.senales.join(' | ')}]`);
+        // Buscar los textos exactos dentro de los paneles y reemplazarlos
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+        let node;
+        while (node = walker.nextNode()) {
+            let text = node.nodeValue;
+            // SETUN
+            if (text.includes('NEGATIVO (-1)') || text.includes('POSITIVO (1)') || text.includes('MANTENER (0)')) {
+                node.nodeValue = text.replace(/(NEGATIVO|POSITIVO|MANTENER) \([-10]\)/, setun.decision);
             }
-            // Actualizar BITNET
-            if (div.innerHTML.includes('BITNET (RED NEURONAL)') && div.innerHTML.includes('Vector:')) {
-                div.innerHTML = div.innerHTML.replace(/(DESCARTE|ÉLITE|NEUTRO|RIESGO) \(Nivel [1-5]\)/, `<span style="color:${bitnet.color}">${bitnet.clase} (Nivel ${bitnet.nivel})</span>`);
-                div.innerHTML = div.innerHTML.replace(/\[[-10] \| [-10] \| [-10] \| [-10]\]/, `[${bitnet.input.join(' | ')}]`);
+            if (text.includes('[-1 | -1 | -1 | -1]') || text.includes('[1 | 1 | 1 | 1]')) {
+                node.nodeValue = text.replace(/\[.*?\]/, `[${setun.senales.join(' | ')}]`);
             }
-        });
-        console.log("🧬 Setun/Bitnet Sincronizados:", setun.decision, bitnet.clase);
+            // BITNET
+            if (text.includes('DESCARTE (Nivel 1)') || text.includes('ÉLITE (Nivel 5)')) {
+                node.nodeValue = text.replace(/(DESCARTE|ÉLITE) \(Nivel [1-5]\)/, `${bitnet.clase} (Nivel ${bitnet.nivel})`);
+            }
+            if (text.includes('[-1 | -1 | -1 | -1]') || text.includes('[1 | 1 | 1 | 1]')) {
+                node.nodeValue = text.replace(/\[.*?\]/, `[${bitnet.input.join(' | ')}]`);
+            }
+        }
+        console.log("🧬 Setun/BitNet UI actualizada dinámicamente.");
     }
 
     document.addEventListener('DOMContentLoaded', function() {
-        setTimeout(actualizarUI, 1500);
+        setTimeout(actualizarUI, 1000);
         setInterval(actualizarUI, 10000); 
     });
 })();
