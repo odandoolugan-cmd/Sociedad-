@@ -1,29 +1,6 @@
-<script>
-  const _ow = console.warn;
-  console.warn = function(...args){
-    if(args[0] && typeof args[0] === "string" && args[0].includes("deprecated")) return;
-    _ow.apply(console, args);
-  };
-</script>
-<script>
-(function() {
-  console.warn = function(...args) {
-    if (typeof args[0] === "string" && args[0].includes("deprecated parameters")) return;
-    origWarn.apply(console, args);
-  };
-})();
-</script>
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<script>
-(function(){
-  console.warn = function(...args){
-    if(args[0] && typeof args[0] === "string" && args[0].includes("deprecated parameters")) return;
-    origWarn.apply(console, args);
-  };
-})();
-</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
     <meta name="referrer" content="no-referrer-when-downgrade">
@@ -398,7 +375,36 @@
 
     <div class="analysis-card" id="resultsCard">
         <div class="analysis-header">
-            <div class="analysis-title"><i class="fas fa-comment-dots"></i><span>El Filósofo dice...</span></div>
+            <!-- PANEL AVANZADO SETUN / BITNET (Estilo Scouting Filosófico) -->
+<div id="panel-avanzado-setun" style="font-family: 'Inter', sans-serif; background: #0b1120; color: #e2e8f0; padding: 20px; border-radius: 12px; border: 1px solid #d97706; margin: 20px auto; max-width: 800px; text-align: left;">
+    <div style="background: #0f172a; border-left: 4px solid #10b981; padding: 15px; border-radius: 8px; margin-bottom: 15px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.5);">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+            <span style="font-size: 0.75rem; color: #94a3b8; letter-spacing: 1px;">🧬 NÚCLEO SETUN 1958</span>
+            <span style="font-size: 0.75rem; color: #10b981;">■ ONLINE</span>
+        </div>
+        <h2 style="font-size: 1.4rem; font-weight: 800; color: #10b981; margin: 0 0 8px 0;">POSITIVO (1) - Expansión</h2>
+        <div style="font-family: monospace; font-size: 0.85rem; color: #64748b;">[CAPA 1: 1 | 1 | 1 | 1] -> FILTRO ANALÓGICO</div>
+    </div>
+
+    <div style="background: #0f172a; border-left: 4px solid #3b82f6; padding: 15px; border-radius: 8px; margin-bottom: 15px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.5);">
+        <div style="font-size: 0.75rem; color: #94a3b8; margin-bottom: 8px;">📊 MATRIZ DE DECISIÓN</div>
+        <h2 style="font-size: 1.3rem; font-weight: 800; color: #3b82f6; margin: 0 0 10px 0;">FILÓSOFO DE EXPANSIÓN</h2>
+        <div style="border-top: 1px solid #1e293b; padding-top: 10px; font-size: 0.8rem; color: #cbd5e1; line-height: 1.5;">
+            SETUN CONTEXTUAL: Sinergia 83% | Riesgo: Bajo<br>
+            BITNET HEBBIANO: Puntaje 56/100 (Pesos: [1.0, 1.0, 1.0, 1.0])
+        </div>
+    </div>
+
+    <div style="background: #0f172a; border-left: 4px solid #8b5cf6; padding: 15px; border-radius: 8px; margin-bottom: 15px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.5);">
+        <div style="font-size: 0.75rem; color: #94a3b8; margin-bottom: 8px;">🧠 BITNET PROFUNDO (3 CAPAS)</div>
+        <h2 style="font-size: 1.3rem; font-weight: 800; color: #8b5cf6; margin: 0 0 10px 0;">ROTACIÓN / SABIO (Nivel 3)</h2>
+        <div style="border-top: 1px solid #1e293b; padding-top: 10px; font-size: 0.8rem; color: #cbd5e1;">
+            SETUN EMA: Estado 1 | Tendencia: Estable
+        </div>
+    </div>
+</div>
+
+<div class="analysis-title"><i class="fas fa-comment-dots"></i><span>El Filósofo dice...</span></div>
             <div class="analysis-badge" id="analysisBadge">Análisis Aristotélico · Multi-IA (9) · ♾️ Fallback IA</div>
         </div>
         <div class="analysis-content" id="analysisContent">
@@ -1874,44 +1880,5 @@ document.getElementById('closeVrBtn').addEventListener('click', () => { document
 <script src="nucleo_global.js"></script>
 <script>if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js"); }</script>
 <script src="poincare_vr.js"></script>
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-    const btn = document.getElementById('btnEvolucion');
-    if (!btn) return;
-
-    btn.addEventListener('click', async () => {
-        if (btn.disabled) return;
-        btn.disabled = true;
-        btn.innerHTML = "⏳ Evolucionando...";
-        
-        try {
-            // Simulamos una evolución: llamamos al WASM para humanizar/mejorar
-            if (window.WasmCore && window.WasmCore.humanizar) {
-                const textoOriginal = "Texto de prueba para evolución";
-                const evolucionado = window.WasmCore.humanizar(textoOriginal);
-                console.log("🧬 Evolución aplicada:", evolucionado);
-            } else {
-                console.log("🧬 No se encontró WASM, simulando evolución...");
-                await new Promise(r => setTimeout(r, 1500));
-            }
-            
-            // Actualizar contador en la UI
-            const evoEl = document.querySelector('.evo-counter') || document.getElementById('evolucionesCount');
-            if (evoEl) {
-                let num = parseInt(evoEl.innerText) || 0;
-                evoEl.innerText = num + 1;
-            }
-            
-            btn.innerHTML = "✅ Evolución Completada";
-            setTimeout(() => { btn.innerHTML = "🧬 Evolucionar"; btn.disabled = false; }, 3000);
-            
-        } catch (e) {
-            console.error("Error en evolución:", e);
-            btn.innerHTML = "❌ Error";
-            setTimeout(() => { btn.innerHTML = "🧬 Evolucionar"; btn.disabled = false; }, 3000);
-        }
-    });
-});
-</script>
 </body>
 </html>
