@@ -1,6 +1,12 @@
 <script>
+  const _ow = console.warn;
+  console.warn = function(...args){
+    if(args[0] && typeof args[0] === "string" && args[0].includes("deprecated")) return;
+    _ow.apply(console, args);
+  };
+</script>
+<script>
 (function() {
-  const origWarn = console.warn;
   console.warn = function(...args) {
     if (typeof args[0] === "string" && args[0].includes("deprecated parameters")) return;
     origWarn.apply(console, args);
@@ -12,7 +18,6 @@
 <head>
 <script>
 (function(){
-  const origWarn = console.warn;
   console.warn = function(...args){
     if(args[0] && typeof args[0] === "string" && args[0].includes("deprecated parameters")) return;
     origWarn.apply(console, args);

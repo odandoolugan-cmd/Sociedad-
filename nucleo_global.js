@@ -1,6 +1,6 @@
-// 🧬 NÚCLEO GLOBAL V5.0 (Sincronización Perfecta y Compatibilidad Total)
+// 🧬 NÚCLEO GLOBAL V6.0 (Restauración visual y compatibilidad total)
 (function() {
-    console.log("🧬 Núcleo Global V5.0 cargado.");
+    console.log("🧬 Núcleo Global V6.0 cargado.");
 
     window.SetunCore = {
         inferencia: function(datos) {
@@ -14,10 +14,7 @@
             
             return { valor: resultado, decision, color, senales: [resultado, resultado, resultado, resultado] };
         },
-        // ✅ RESTAURADO: Función que el HTML original necesitaba
-        evaluarAnalisis: function(datos) {
-            return this.inferencia(datos);
-        }
+        evaluarAnalisis: function(datos) { return this.inferencia(datos); }
     };
 
     window.BitNetCore = {
@@ -40,36 +37,45 @@
         };
     }
 
-    function actualizarUI() {
+    function inyectarPanelVisual() {
+        // Busca si el panel ya existe en el HTML
+        if (document.getElementById('nucleo-global-panel')) return;
+
         const datos = obtenerDatosDelDOM();
         const setun = window.SetunCore.inferencia(datos);
         const bitnet = window.BitNetCore.evaluar(datos);
 
-        // Buscar los textos exactos dentro de los paneles y reemplazarlos
-        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
-        let node;
-        while (node = walker.nextNode()) {
-            let text = node.nodeValue;
-            // SETUN
-            if (text.includes('NEGATIVO (-1)') || text.includes('POSITIVO (1)') || text.includes('MANTENER (0)')) {
-                node.nodeValue = text.replace(/(NEGATIVO|POSITIVO|MANTENER) \([-10]\)/, setun.decision);
-            }
-            if (text.includes('[-1 | -1 | -1 | -1]') || text.includes('[1 | 1 | 1 | 1]')) {
-                node.nodeValue = text.replace(/\[.*?\]/, `[${setun.senales.join(' | ')}]`);
-            }
-            // BITNET
-            if (text.includes('DESCARTE (Nivel 1)') || text.includes('ÉLITE (Nivel 5)')) {
-                node.nodeValue = text.replace(/(DESCARTE|ÉLITE) \(Nivel [1-5]\)/, `${bitnet.clase} (Nivel ${bitnet.nivel})`);
-            }
-            if (text.includes('[-1 | -1 | -1 | -1]') || text.includes('[1 | 1 | 1 | 1]')) {
-                node.nodeValue = text.replace(/\[.*?\]/, `[${bitnet.input.join(' | ')}]`);
-            }
-        }
-        console.log("🧬 Setun/BitNet UI actualizada dinámicamente.");
+        // Crea el panel visual exacto de la foto
+        const panel = document.createElement('div');
+        panel.id = 'nucleo-global-panel';
+        panel.style.cssText = `margin:20px auto;max-width:800px;padding:15px;border-radius:10px;background:rgba(15,23,42,0.95);border:2px solid #8b5cf6;font-family:'Courier New',monospace;color:#ecfdf5;box-shadow:0 0 25px rgba(139,92,246,0.4);`;
+        panel.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <span style="font-size:0.8rem;color:#94a3b8;text-transform:uppercase;">🧬 NÚCLEO SETUN 1958 + BITNET</span>
+                <span style="font-size:0.6rem;color:#8b5cf6;">■ ONLINE</span>
+            </div>
+            <div style="display:flex;gap:10px;">
+                <div style="flex:1;background:rgba(0,0,0,0.3);padding:8px;border-radius:6px;">
+                    <div style="font-size:0.6rem;color:#94a3b8;">SETUN (TERNARIO)</div>
+                    <div style="font-size:1rem;font-weight:bold;color:${setun.color};">${setun.decision}</div>
+                    <div style="font-size:0.55rem;color:#64748b;">Señales: [${setun.senales.join(' | ')}]</div>
+                </div>
+                <div style="flex:1;background:rgba(0,0,0,0.3);padding:8px;border-radius:6px;">
+                    <div style="font-size:0.6rem;color:#94a3b8;">BITNET (RED NEURONAL)</div>
+                    <div style="font-size:1rem;font-weight:bold;color:${bitnet.color};">${bitnet.clase} (Nivel ${bitnet.nivel})</div>
+                    <div style="font-size:0.55rem;color:#64748b;">Vector: [${bitnet.input.join(' | ')}]</div>
+                </div>
+            </div>
+        `;
+
+        // Lo inserta justo antes del header de análisis
+        const container = document.querySelector('main') || document.body;
+        const target = container.querySelector('h2') || container.querySelector('.header') || container.firstChild;
+        if (target && target.parentNode) target.parentNode.insertBefore(panel, target);
+        else container.prepend(panel);
     }
 
     document.addEventListener('DOMContentLoaded', function() {
-        setTimeout(actualizarUI, 1000);
-        setInterval(actualizarUI, 10000); 
+        setTimeout(inyectarPanelVisual, 1000);
     });
 })();
