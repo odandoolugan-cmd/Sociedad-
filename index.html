@@ -1836,6 +1836,7 @@ function initVR() {
 }
 document.getElementById('vrModeBtn').addEventListener('click', () => { document.getElementById('normalMode').style.display = 'none'; document.getElementById('vrMode').classList.add('active'); if (!vrActive) setTimeout(initVR, 100); });
 document.getElementById('closeVrBtn').addEventListener('click', () => { document.getElementById('vrMode').classList.remove('active'); document.getElementById('normalMode').style.display = 'block'; });
+</script>
 <script src="./mejoras/mejoras.js" defer></script>
 <script src="consola_debug.js"></script>
 <script src="nucleo_global.js"></script>
