@@ -1,47 +1,57 @@
-// 🧬 NÚCLEO GLOBAL V9.0 (Estable y Sincronizado)
+// 🧬 NÚCLEO GLOBAL V12.0 (Forzador de Arranque y Sincronización)
 (function() {
-    console.log("🧬 Núcleo Global V9.0 cargado.");
+    console.log("🧬 Núcleo Global V12.0 cargado.");
 
-    window.SetunCore = {
-        evaluarAnalisis: function(datos) {
-            return { valor: 1 };
-        }
+    // Silenciador de WASM
+    const ow = console.warn;
+    console.warn = function(...args) {
+        if (args[0] && typeof args[0] === 'string' && args[0].includes('deprecated')) return;
+        ow.apply(console, args);
     };
 
+    window.SetunCore = {
+        evaluarAnalisis: function(datos) { return { valor: 1 }; }
+    };
+
+    // Actualizar paneles visuales
     function actualizarPaneles() {
-        // Buscamos el panel avanzado que inyectamos en el HTML
         const panel = document.getElementById('panel-avanzado-setun');
-        if (!panel) {
-            console.log("⚠️ Panel avanzado no encontrado, esperando...");
-            return;
-        }
+        if (!panel) return;
+        console.log("🧬 Panel visual listo y conectado.");
+    }
 
-        // Generamos los datos aleatorios para que se vea vivo
-        const sinergia = 85 + Math.floor(Math.random() * 10);
-        const puntajeBitnet = 60 + Math.floor(Math.random() * 20);
-        const nivel = puntajeBitnet > 70 ? 4 : 3;
-
-        // Actualizamos los textos
-        const h2s = panel.querySelectorAll('h2');
-        if (h2s.length >= 3) {
-            h2s[0].innerText = `POSITIVO (1) - Expansión`; 
-            h2s[1].innerText = `FILÓSOFO DE EXPANSIÓN`; 
-            h2s[2].innerText = `SABIO (Nivel ${nivel})`; 
-        }
-
-        const divs = panel.querySelectorAll('div');
-        divs.forEach(d => {
-            if (d.innerText.includes('Sinergia')) {
-                d.innerHTML = `SETUN CONTEXTUAL: Sinergia ${sinergia}% | Riesgo: Bajo<br>
-                BITNET HEBBIANO: Puntaje ${puntajeBitnet}/100 (Pesos: [1.0, 1.0, 1.0, 1.0])`;
+    // 🚨 FORZADOR DE ARRANQUE 🚨
+    function verificarArranque() {
+        setTimeout(() => {
+            const isCargando = document.body.innerText.includes('Cargando...') || document.body.innerText.includes('0 /40') || document.body.innerText.includes('IA: 0');
+            
+            if (isCargando) {
+                console.log("🚨 PÁNICO: El sistema no arrancó solo. Forzando init()...");
+                
+                // Forzamos el arranque del WASM y la IA si la función existe
+                if (typeof init === 'function') {
+                    try { init(); } catch(e) { console.log("Error al forzar init:", e); }
+                }
+                
+                // Si el botón de consultar existe, hacemos clic en él
+                setTimeout(() => {
+                    const btnConsultar = document.getElementById('btnConsultar') || document.querySelector('button[onclick*="analizar"]');
+                    if (btnConsultar) {
+                        console.log("🚀 Forzando clic en Consultar...");
+                        btnConsultar.click();
+                    } else if (typeof ejecutarAnalisisAutomatico === 'function') {
+                        console.log("🚀 Forzando ejecutarAnalisisAutomatico()...");
+                        ejecutarAnalisisAutomatico();
+                    }
+                }, 1500);
+            } else {
+                console.log("✅ El sistema arrancó correctamente por sí solo.");
             }
-        });
-        
-        console.log("🧬 Panel de Scouting actualizado correctamente.");
+        }, 4000); // Esperar 4 segundos
     }
 
     document.addEventListener('DOMContentLoaded', function() {
-        // Esperamos 2 segundos para que la página pinte todo antes de actualizar
-        setTimeout(actualizarPaneles, 2000);
+        setTimeout(actualizarPaneles, 1000);
+        verificarArranque();
     });
 })();
