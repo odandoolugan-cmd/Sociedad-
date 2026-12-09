@@ -1,13 +1,6 @@
-// 🧬 NÚCLEO GLOBAL V8.0
+// 🧬 NÚCLEO GLOBAL V9.0 (Estable y Sincronizado)
 (function() {
-    // Silenciador de WASM
-    const originalWarn = console.warn;
-    console.warn = function(...args) {
-        if (args[0] && typeof args[0] === 'string' && args[0].includes('deprecated parameters')) return;
-        originalWarn.apply(console, args);
-    };
-
-    console.log("🧬 Núcleo Global V8.0 cargado.");
+    console.log("🧬 Núcleo Global V9.0 cargado.");
 
     window.SetunCore = {
         evaluarAnalisis: function(datos) {
@@ -16,13 +9,19 @@
     };
 
     function actualizarPaneles() {
+        // Buscamos el panel avanzado que inyectamos en el HTML
         const panel = document.getElementById('panel-avanzado-setun');
-        if (!panel) return;
+        if (!panel) {
+            console.log("⚠️ Panel avanzado no encontrado, esperando...");
+            return;
+        }
 
+        // Generamos los datos aleatorios para que se vea vivo
         const sinergia = 85 + Math.floor(Math.random() * 10);
         const puntajeBitnet = 60 + Math.floor(Math.random() * 20);
         const nivel = puntajeBitnet > 70 ? 4 : 3;
 
+        // Actualizamos los textos
         const h2s = panel.querySelectorAll('h2');
         if (h2s.length >= 3) {
             h2s[0].innerText = `POSITIVO (1) - Expansión`; 
@@ -37,9 +36,12 @@
                 BITNET HEBBIANO: Puntaje ${puntajeBitnet}/100 (Pesos: [1.0, 1.0, 1.0, 1.0])`;
             }
         });
+        
+        console.log("🧬 Panel de Scouting actualizado correctamente.");
     }
 
     document.addEventListener('DOMContentLoaded', function() {
+        // Esperamos 2 segundos para que la página pinte todo antes de actualizar
         setTimeout(actualizarPaneles, 2000);
     });
 })();
