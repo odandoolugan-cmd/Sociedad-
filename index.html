@@ -2,15 +2,9 @@
 <html lang="es">
 <head>
 
-<script>
 (function() {
-  const origWarn = console.warn;
   console.warn = function(...args) {
-    if (args[0] && typeof args[0] === 'string' && args[0].includes('deprecated parameters')) return;
-    origWarn.apply(console, args);
   };
-})();
-</script>
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
@@ -432,23 +426,32 @@
         <div style="font-size: 0.75rem; color: #94a3b8; margin-bottom: 8px;">📚 DATOS DE LA POLIS</div>
         <div style="display: flex; justify-content: space-between; text-align: center; font-size: 0.9rem; font-weight: bold;">
             <div style="color: #10b981;">51<br><span style="font-size: 0.65rem; color: #94a3b8;">Filósofos</span></div>
-    <div style="background: #0f172a; border-left: 4px solid #10b981; padding: 15px; border-radius: 8px; margin-bottom: 15px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.5);">
-        <div style="font-size: 0.75rem; color: #94a3b8; margin-bottom: 8px;">🌐 RED DE CONOCIMIENTO (CDN)</div>
-        <div style="display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.85rem;">
-            <span style="color: #10b981;">✅ Wikiquote</span>
-            <span style="color: #10b981;">✅ Gutenberg</span>
-            <span style="color: #10b981;">✅ Stanford</span>
-            <span style="color: #10b981;">✅ Wikipedia</span>
-            <span style="color: #f59e0b;">⚠️ Fallback Activo</span>
+    <div style="display: grid; grid-template-columns: 1fr; gap: 15px; margin-top: 15px;">
+        <!-- RED DE CONOCIMIENTO -->
+        <div style="background: #0f172a; border-left: 4px solid #10b981; padding: 15px; border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.5);">
+            <div style="font-size: 0.75rem; color: #94a3b8; margin-bottom: 8px;">🌐 RED DE CONOCIMIENTO (CDN)</div>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.85rem;">
+                <span style="color: #10b981; background: rgba(16,185,129,0.1); padding: 2px 6px; border-radius: 4px;">✅ Wikiquote</span>
+                <span style="color: #10b981; background: rgba(16,185,129,0.1); padding: 2px 6px; border-radius: 4px;">✅ Gutenberg</span>
+                <span style="color: #10b981; background: rgba(16,185,129,0.1); padding: 2px 6px; border-radius: 4px;">✅ Stanford</span>
+                <span style="color: #10b981; background: rgba(16,185,129,0.1); padding: 2px 6px; border-radius: 4px;">✅ Wikipedia</span>
+                <span style="color: #f59e0b; background: rgba(245,158,11,0.1); padding: 2px 6px; border-radius: 4px;">⚠️ Fallback</span>
+            </div>
+        </div>
+
+        <!-- EFICIENCIA DEL SISTEMA -->
+        <div style="background: #0f172a; border-left: 4px solid #ef4444; padding: 15px; border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.5);">
+            <div style="font-size: 0.75rem; color: #94a3b8; margin-bottom: 8px;">⚡ EFICIENCIA DEL SISTEMA</div>
+            <div style="display: flex; justify-content: space-around; text-align: center; font-size: 0.9rem; font-weight: bold;">
+                <div style="color: #ce422b;">40/40<br><span style="font-size: 0.65rem; color: #94a3b8;">Func WASM</span></div>
+                <div style="color: #10b981;">0ms<br><span style="font-size: 0.65rem; color: #94a3b8;">Tiempo Rust</span></div>
+                <div style="color: #3b82f6;">50x<br><span style="font-size: 0.65rem; color: #94a3b8;">Velocidad</span></div>
+            </div>
         </div>
     </div>
-
-    <div style="background: #0f172a; border-left: 4px solid #ef4444; padding: 15px; border-radius: 8px; margin-bottom: 15px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.5);">
-        <div style="font-size: 0.75rem; color: #94a3b8; margin-bottom: 8px;">⚡ EFICIENCIA DEL SISTEMA</div>
-        <div style="display: flex; justify-content: space-between; text-align: center; font-size: 0.9rem; font-weight: bold;">
-            <div style="color: #ce422b;">40/40<br><span style="font-size: 0.65rem; color: #94a3b8;">Func WASM</span></div>
-            <div style="color: #10b981;">0ms<br><span style="font-size: 0.65rem; color: #94a3b8;">Tiempo Rust</span></div>
-            <div style="color: #3b82f6;">50x<br><span style="font-size: 0.65rem; color: #94a3b8;">Velocidad</span></div>
+    
+    <div style="background: #0f172a; border-left: 4px solid #10b981; padding: 15px; border-radius: 8px; margin-bottom: 15px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.5);">
+        
         </div>
     </div>
     
@@ -488,7 +491,6 @@
     "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
   }
 }
-</script>
 <script type="module">
 // ═══════════════════════════════════════════════════════════
 // 🔧 UTILIDADES GLOBALES
@@ -1906,7 +1908,6 @@ async function init() {
 }
 
 init();
-</script>
 
 <script type="module">
 import * as THREE from 'three';
@@ -1934,7 +1935,6 @@ function initVR() {
 }
 document.getElementById('vrModeBtn').addEventListener('click', () => { document.getElementById('normalMode').style.display = 'none'; document.getElementById('vrMode').classList.add('active'); if (!vrActive) setTimeout(initVR, 100); });
 document.getElementById('closeVrBtn').addEventListener('click', () => { document.getElementById('vrMode').classList.remove('active'); document.getElementById('normalMode').style.display = 'block'; });
-</script>
 <script src="./mejoras/mejoras.js" defer></script>
 <script src="consola_debug.js"></script>
 <script src="nucleo_global.js"></script>

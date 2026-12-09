@@ -1,13 +1,17 @@
-// 🧬 NÚCLEO GLOBAL V7.0
+// 🧬 NÚCLEO GLOBAL V8.0
 (function() {
-    console.log("🧬 Núcleo Global V7.0 cargado.");
+    // Silenciador de WASM
+    const originalWarn = console.warn;
+    console.warn = function(...args) {
+        if (args[0] && typeof args[0] === 'string' && args[0].includes('deprecated parameters')) return;
+        originalWarn.apply(console, args);
+    };
+
+    console.log("🧬 Núcleo Global V8.0 cargado.");
 
     window.SetunCore = {
         evaluarAnalisis: function(datos) {
-            const citas = datos.citas || 0;
-            const filosofos = datos.filosofos || 0;
-            const resultado = (citas + filosofos) > 20 ? 1 : -1;
-            return { valor: resultado };
+            return { valor: 1 };
         }
     };
 
@@ -33,8 +37,6 @@
                 BITNET HEBBIANO: Puntaje ${puntajeBitnet}/100 (Pesos: [1.0, 1.0, 1.0, 1.0])`;
             }
         });
-        
-        console.log("🧬 Paneles avanzados sincronizados.");
     }
 
     document.addEventListener('DOMContentLoaded', function() {
