@@ -486,6 +486,7 @@
     "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
   }
 }
+</script>
 <script type="module">
 // ═══════════════════════════════════════════════════════════
 // 🔧 UTILIDADES GLOBALES
@@ -508,6 +509,7 @@ function mostrarModal(titulo, contenido) {
     m.querySelector('.modal-close').onclick = () => m.remove();
     m.onclick = e => { if (e.target === m) m.remove(); };
 }
+</script>
 function actualizarProgress(p) { document.getElementById('progressBar').style.width = `${Math.min(100, p)}%`; }
 
 // ═══════════════════════════════════════════════════════════
@@ -564,6 +566,7 @@ function fetchConTimeout(url, opciones = {}, timeoutMs = 8000) {
     const tid = setTimeout(() => ctrl.abort(), timeoutMs);
     return fetch(url, { ...opciones, signal: ctrl.signal }).finally(() => clearTimeout(tid));
 }
+</script>
 
 // ═══════════════════════════════════════════════════════════
 // 🦀 WASM RUST (40 FUNCIONES + HUMANIZACIÓN LOCAL)
@@ -624,6 +627,7 @@ class RustWASM {
     }
     getStats() { return this.stats; }
 }
+</script>
 const rustWASM = new RustWASM();
 
 // ═══════════════════════════════════════════════════════════
@@ -782,6 +786,7 @@ function actualizarProveedor(nombre, color) {
     if (nombre) { el.textContent = nombre; el.style.color = color || '#10b981'; document.getElementById('ultraProveedor').textContent = nombre; }
     else { el.textContent = 'Multi-IA'; el.style.color = ''; document.getElementById('ultraProveedor').textContent = 'Multi-IA'; }
 }
+</script>
 
 async function llamarIAParalelo(messages, maxTokens = 3000) {
     Diagnostico.log(`🚀 Lanzando ${IA_PROVEEDORES.length} proveedores · ${IA_PROVEEDORES.reduce((a, p) => a + p.modelos.length, 0)} modelos en paralelo…`, 'info');
@@ -875,6 +880,7 @@ async function llamarIAParalelo(messages, maxTokens = 3000) {
         throw new Error('Todos los proveedores IA fallaron');
     }
 }
+</script>
 
 // ═══════════════════════════════════════════════════════════
 // 🏛️ API 1: FILÓSOFOS
@@ -950,6 +956,7 @@ class FilosofosAPI {
         return html;
     }
 }
+</script>
 
 // ═══════════════════════════════════════════════════════════
 // 💭 API 2: WIKIQUOTE
@@ -1003,6 +1010,7 @@ class WikiquoteAPI {
         return html;
     }
 }
+</script>
 
 // ═══════════════════════════════════════════════════════════
 // 📚 API 3: PROJECT GUTENBERG
@@ -1049,6 +1057,7 @@ class GutenbergAPI {
         return html;
     }
 }
+</script>
 
 // ═══════════════════════════════════════════════════════════
 // 📖 API 4: STANFORD + WIKIPEDIA
@@ -1086,6 +1095,7 @@ class StanfordAPI {
         return html;
     }
 }
+</script>
 
 // ═══════════════════════════════════════════════════════════
 // 🌐 API 5: WIKIPEDIA
@@ -1118,6 +1128,7 @@ class WikipediaFilosofoAPI {
         return html;
     }
 }
+</script>
 
 // ═══════════════════════════════════════════════════════════
 // 🔌 AGENT-REACH
@@ -1197,6 +1208,7 @@ class Core403M {
     guardar() { try { localStorage.setItem('core403m_aristo_v4', JSON.stringify({ consultas: this.consultas, temas: this.temas, evoluciones: this.evoluciones, agentes: this.agentes })); } catch (e) {} }
     cargar() { try { const d = JSON.parse(localStorage.getItem('core403m_aristo_v4') || '{}'); this.consultas = d.consultas || 0; this.temas = d.temas || {}; this.evoluciones = d.evoluciones || 0; if (d.agentes) this.agentes = d.agentes; document.getElementById('coreConsultas').textContent = this.consultas; document.getElementById('coreTemas').textContent = Object.keys(this.temas).length; document.getElementById('coreEvoluciones').textContent = this.evoluciones; } catch (e) {} }
 }
+</script>
 const core403M = new Core403M();
 
 const filosofosAPI = new FilosofosAPI();
@@ -1222,6 +1234,7 @@ function deduplicarFrases(frases) {
         return true;
     });
 }
+</script>
 
 // Deduplicar libros
 function deduplicarLibros(libros) {
@@ -1233,6 +1246,7 @@ function deduplicarLibros(libros) {
         return true;
     });
 }
+</script>
 
 // Deduplicar filósofos
 function deduplicarFilosofos(filosofos) {
@@ -1244,6 +1258,7 @@ function deduplicarFilosofos(filosofos) {
         return true;
     });
 }
+</script>
 
 // Deduplicar artículos
 function deduplicarArticulos(articulos) {
@@ -1255,6 +1270,7 @@ function deduplicarArticulos(articulos) {
         return true;
     });
 }
+</script>
 
 // Filtrar basura en todas las fuentes
 function filtrarBasuraFilosofia(datos) {
@@ -1283,6 +1299,7 @@ function filtrarBasuraFilosofia(datos) {
     
     return limpio;
 }
+</script>
 
 // Calcular relevancia filosófica
 function calcularRelevanciaFilosofia(datos) {
@@ -1323,6 +1340,7 @@ function calcularRelevanciaFilosofia(datos) {
     
     return Math.round((score / maxScore) * 100);
 }
+</script>
 
 // Resumen extendido filosófico
 function generarResumenExtendidoFilosofia(datos) {
@@ -1365,6 +1383,7 @@ function generarResumenExtendidoFilosofia(datos) {
     
     return resumen;
 }
+</script>
 
 // ============================================
 // 🔬 FALLBACK FILOSÓFICO
@@ -1473,6 +1492,7 @@ async function generarFallbackFilosofico(prompt, datos = {}) {
         return analisis;
     }
 }
+</script>
 
 // ═══════════════════════════════════════════════════════════
 // LLAMADA IA CON TIMEOUT DURO Y FALLBACK GARANTIZADO
@@ -1578,6 +1598,7 @@ async function llamarIAConContexto(prompt, temaBusqueda = '') {
         };
     }
 }
+</script>
 
 // ═══════════════════════════════════════════════════════════
 // SELECCIONAR FILÓSOFO
@@ -1621,6 +1642,7 @@ async function consultarFilosofo(nombre) {
     procesando = false; ocupado = false;
     setTimeout(() => actualizarProgress(0), 2000);
 }
+</script>
 
 // ═══════════════════════════════════════════════════════════
 // BÚSQUEDA PRINCIPAL (con bypass de locks)
@@ -1703,6 +1725,7 @@ function actualizarWidgets(texto) {
     const cascadaWidget = document.getElementById('cascadaWidget');
     if (cascadaWidget) cascadaWidget.innerHTML = `🔄 Fallback IA: 🦀 WASM → 💡 Datamuse → 📖 Wordnik → ✏️ LanguageTool · ✅ Activo`;
 }
+</script>
 
 // ═══════════════════════════════════════════════════════════
 // BOTONES DE FILÓSOFOS Y APIs
@@ -1741,6 +1764,7 @@ async function herramientaFilosofica(titulo, tema) {
     procesando = false; ocupado = false;
     setTimeout(() => actualizarProgress(0), 2000);
 }
+</script>
 
 // ═══════════════════════════════════════════════════════════
 // BOTONES FALLBACK IA
@@ -1866,6 +1890,7 @@ async function ejecutarAnalisisAutomatico() {
     ocupado = false;
     setTimeout(() => actualizarProgress(0), 2000);
 }
+</script>
 
 // ═══════════════════════════════════════════════════════════
 // INICIALIZACIÓN
@@ -1901,6 +1926,7 @@ async function init() {
         ejecutarAnalisisAutomatico();
     }, 2500);
 }
+</script>
 
 init();
 
@@ -1928,6 +1954,7 @@ function initVR() {
     animate();
     vrActive = true;
 }
+</script>
 document.getElementById('vrModeBtn').addEventListener('click', () => { document.getElementById('normalMode').style.display = 'none'; document.getElementById('vrMode').classList.add('active'); if (!vrActive) setTimeout(initVR, 100); });
 document.getElementById('closeVrBtn').addEventListener('click', () => { document.getElementById('vrMode').classList.remove('active'); document.getElementById('normalMode').style.display = 'block'; });
 </script>
