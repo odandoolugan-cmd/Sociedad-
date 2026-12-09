@@ -797,7 +797,7 @@ async function llamarIAParalelo(messages, maxTokens = 3000) {
                 });
 
                 const pesoBitNet = (evaluacion.sumaPositiva * 10) - (evaluacion.sumaNegativa * 5);
-                const pesosStr = evaluacion.parametros.map(p => p.ternario === 1 ? '1.0' : (p.ternario === -1 ? '0.0' : '0.5')).join(', ');
+                const pesosStr = (evaluacion.parametros || []).map(p => p.ternario === 1 ? '1.0' : (p.ternario === -1 ? '0.0' : '0.5')).join(', ');
                 
                 let estadoSociedad = "En Crisis";
                 if (evaluacion.valorTernario >= 5) estadoSociedad = "Sociedad Virtuosa (Equilibrio)";
