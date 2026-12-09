@@ -48,10 +48,17 @@
             const metricas = calcularPoincare4D();
 
             // Buscar el panel del Núcleo Global para añadir el sub-panel
-            const panelNucleo = document.getElementById('nucleo-global-panel');
+            // 🧠 Buscamos el nuevo panel avanzado
+            const panelNucleo = document.getElementById('panel-avanzado-setun') || document.getElementById('nucleo-global-panel');
+            
+            // Si no existe, lo creamos temporalmente en el body para que no falle
             if (!panelNucleo) {
-                console.warn("⚠️ No se encontró el panel del Núcleo Global. ¿Está cargado nucleo_global.js?");
-                return;
+                console.log("🧠 Creando contenedor temporal para Poincaré 4D.");
+                const temp = document.createElement('div');
+                temp.id = 'nucleo-global-panel';
+                document.body.appendChild(temp);
+                // Redirigimos al temporal
+                window.panelTemporalPoincare = temp;
             }
 
             // Crear el sub-panel de Poincaré
@@ -75,7 +82,7 @@
                 </div>
             `;
 
-            panelNucleo.appendChild(panelPoincare);
+            (panelNucleo || window.panelTemporalPoincare).appendChild(panelPoincare);
             console.log("🧠 Panel Poincaré 4D añadido al Núcleo Global.");
 
         }, 2500); // Esperar a que el Núcleo Global se inyecte
