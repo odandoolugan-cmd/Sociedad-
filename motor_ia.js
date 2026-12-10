@@ -1027,8 +1027,14 @@ async function llamarIAConContexto(prompt, temaBusqueda = '') {
         console.warn('❌ IA falló o timeout:', e.message);
         Diagnostico.log(`🧠 Activando FALLBACK IA (motivo: ${e.message})`, 'warn');
         
-        const cd = document.getElementById('analysisContent');
-        cd.innerHTML = `<div style="text-align:center;padding:1rem;color:#c9a53b;"><span class="loading-spinner-small"></span> 🧠 Fallback IA: rehumanizando con Datamuse + LanguageTool…</div>`;
+        let cd = document.getElementById('analysisContent');
+    if (!cd) {
+        cd = document.createElement('div');
+        cd.id = 'analysisContent';
+        cd.style.display = 'block';
+        document.body.appendChild(cd);
+    }
+        if (cd) cd.innerHTML = `<div style="text-align:center;padding:1rem;color:#c9a53b;"><span class="loading-spinner-small"></span> 🧠 Fallback IA: rehumanizando con Datamuse + LanguageTool…</div>`;
         
         let datosFallback = { filosofos: [], frases: [], libros: [], articulos: [], bio: null };
         try {
@@ -1083,7 +1089,7 @@ async function consultarFilosofo(nombre) {
     procesando = false; ocupado = false;
     procesando = true; ocupado = true;
     
-    const cd = document.getElementById('analysisContent');
+    cd = document.getElementById('analysisContent');
     const badge = document.getElementById('analysisBadge');
     badge.innerHTML = `🏛️ ${nombre} · Multi-IA (9) · 🧠 Fallback IA`;
     cd.innerHTML = '<div class="loading-spinner"><div class="spinner"></div><p>🏛️ Consultando a ' + nombre + '...</p></div>';
@@ -1126,7 +1132,7 @@ document.getElementById('searchBtn').onclick = async () => {
     ocupado = true;
     
     const tipo = document.getElementById('analysisType').value;
-    const cd = document.getElementById('analysisContent');
+    cd = document.getElementById('analysisContent');
     const badge = document.getElementById('analysisBadge');
     
     let tema = '';
@@ -1191,7 +1197,7 @@ function actualizarWidgets(texto) {
     document.getElementById('ultraTiempo').textContent = Math.round(rustWASM.stats.tiempo) + 'ms';
     FallbackIA.actualizarUI();
     const cascadaWidget = document.getElementById('cascadaWidget');
-    cascadaWidget.innerHTML = `🔄 Fallback IA: 🦀 WASM → 💡 Datamuse → 📖 Wordnik → ✏️ LanguageTool · ✅ Activo`;
+    if (cascadaWidget) cascadaWidget.innerHTML = `🔄 Fallback IA: 🦀 WASM → 💡 Datamuse → 📖 Wordnik → ✏️ LanguageTool · ✅ Activo`;
 }
 
 // ═══════════════════════════════════════════════════════════
@@ -1317,7 +1323,7 @@ async function ejecutarAnalisisAutomatico() {
     procesando = true;
     ocupado = true;
     
-    const cd = document.getElementById('analysisContent');
+    cd = document.getElementById('analysisContent');
     const badge = document.getElementById('analysisBadge');
     
     badge.innerHTML = `🏛️ Análisis Aristotélico · Multi-IA (9) · 🧠 Fallback IA`;
@@ -1368,15 +1374,10 @@ async function init() {
     await rustWASM.cargar();
     actualizarProgress(20);
 
-    // 🛡️ Timeout para evitar que Gutenberg bloquee todo
-    const timeout = new Promise(resolve => setTimeout(resolve, 3000));
-    Promise.race([
-        Promise.allSettled([
-            gutenbergAPI.buscarLibros('philosophy').catch(() => null),
-            wikiquoteAPI.obtenerFrases('Aristóteles').catch(() => null),
-            agentReach.buscar('filosofía').catch(() => null)
-        ]),
-        timeout
+    Promise.allSettled([
+        gutenbergAPI.buscarLibros('philosophy'),
+        wikiquoteAPI.obtenerFrases('Aristóteles'),
+        agentReach.buscar('filosofía')
     ]).then(() => actualizarProgress(80));
 
     document.getElementById('metricSabios').textContent = filosofosAPI.totalFilosofos;

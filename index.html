@@ -437,6 +437,737 @@
 El Filósofo dice...</span></div>
             <div class="analysis-badge" id="analysisB
 <div style="display: flex; flex-direction: column; gap: 15px; margin-top: 15px;"><div style="background: #0f172a; border-left: 4px solid #10b981; padding: 15px; border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.5);">
+            
+        <div class="aristotle-quote"><i class="fas fa-quote-left"></i> El fin de la política es el bien supremo, y su objetivo es hacer posible a los ciudadanos alcanzar la felicidad mediante la virtud en la polis.</div>
+    </div>
+
+    <div class="status-bars-container">
+        <div class="core-status-bar">
+            <span class="lbl">🧬 Core 403M:</span>
+            <span class="item"><strong id="coreStatus" class="ok">⏳ Iniciando…</strong></span>
+            <span class="item">🤖 Agentes: <strong id="coreAgentes">5</strong></span>
+            <span class="item">📡 Consultas: <strong id="coreConsultas">0</strong></span>
+            <span class="item">📚 Temas: <strong id="coreTemas">0</strong></span>
+            <span class="item">🔄 Evoluciones: <strong id="coreEvoluciones">0</strong></span>
+        </div>
+        <div class="ar-status-bar">
+            <span class="lbl">🔌 Agent-Reach:</span>
+            <span class="item"><strong id="arStatus" class="ok">⏳ Iniciando…</strong></span>
+            <span class="item">📦 GitHub <strong id="arGitHub">0</strong></span>
+            <span class="item">📖 Reddit <strong id="arReddit">0</strong></span>
+            <span class="item">🌐 Wiki <strong id="arWiki">0</strong></span>
+        </div>
+        <div class="wasm-status-bar">
+            <span class="lbl">🦀 WASM Rust:</span>
+            <span class="item"><strong id="rustStatus" class="ok">⏳ Cargando…</strong></span>
+            <span class="item">📊 Funciones: <strong id="wasmFuncsStatus">0</strong>/40</span>
+            <span class="item">📦 Caché: <strong id="wasmCacheSize">0</strong></span>
+            <span class="item">🔄 Multi-IA: <strong id="multiiaStatus" class="ok">✅ Activo</strong></span>
+            <span class="item">⚡ 1 Llamada: <strong>✅</strong></span>
+            <span class="item">📌 Modo: <strong id="modoStatus">🧠 Experto</strong></span>
+        </div>
+        <div class="fallback-status-bar">
+            <span class="lbl">🧠 Fallback IA:</span>
+            <span class="item"><strong class="ok">✅ Activo</strong></span>
+            <span class="item">💡 Datamuse: <strong id="fbDatamuse">0</strong> sinónimos</span>
+            <span class="item">📖 Wordnik: <strong id="fbWordnik">0</strong> definiciones</span>
+            <span class="item">✏️ LanguageTool: <strong id="fbLanguageTool">0</strong> correcciones</span>
+            <span class="item">🔄 Rehumanizaciones: <strong id="fbRehumanizaciones">0</strong></span>
+            <span class="item nuevo">🆕 Cascada inteligente</span>
+        </div>
+        <div class="ultra-stats">
+            <span class="item">⚡ Optimizaciones: <strong id="ultraOptimizaciones">0</strong></span>
+            <span class="item">⏱️ Tiempo WASM: <strong id="ultraTiempo">0ms</strong></span>
+            <span class="item">📊 Funciones: <strong id="ultraFunciones">0</strong>/40</span>
+            <span class="item">🏛️ Filósofos: <strong id="ultraFilosofos">0</strong></span>
+            <span class="item">💭 Frases: <strong id="ultraFrases">0</strong></span>
+            <span class="item">📚 Libros: <strong id="ultraLibros">0</strong></span>
+            <span class="item">🔄 IA: <strong id="ultraProveedor">Multi-IA</strong></span>
+            <span class="velocidad">⚡ 50x MÁS RÁPIDO</span>
+        </div>
+    </div>
+
+    <div class="diagnostico-panel" id="diagPanel">
+        <div class="diagnostico-header" onclick="document.getElementById('diagPanel').classList.toggle('collapsed')">
+            <span>🔍 Diagnóstico en vivo <span id="diagContador" style="font-size:0.7rem;font-weight:600;">(0 eventos)</span></span>
+            <span style="font-size:1rem;">▼</span>
+        </div>
+        <div class="diagnostico-lista" id="diagLista"></div>
+    </div>
+
+    <div class="status-bar">
+        <span>🦀 WASM: <span id="rustStatusBar" class="ok">⏳</span></span>
+        <span>🧬 Core 403M: <span id="coreStatusBar" class="ok">⏳</span></span>
+        <span>🔌 Agent-Reach: <span id="arStatusBar" class="ok">⏳</span></span>
+        <span>🏛️ Filósofos: <span id="filosofosStatus" class="ok">⏳</span></span>
+        <span>💭 Wikiquote: <span id="quotesStatus" class="ok">⏳</span></span>
+        <span>📚 Gutenberg: <span id="booksStatus" class="ok">⏳</span></span>
+        <span>📖 Stanford: <span id="stanfordStatus" class="ok">⏳</span></span>
+        <span>🌐 Wikipedia: <span id="wikiStatus" class="ok">⏳</span></span>
+        <span>✅ IA: <span id="iaOkBar">0</span> · ❌ Fallos: <span id="iaFailsBar">0</span></span>
+    </div>
+
+    <div class="modo-selector">
+        <button class="modo-btn active" data-modo="experto">🧠 EXPERTO</button>
+        <button class="modo-btn" data-modo="basico">⚡ BÁSICO</button>
+        <span id="modoActualIndicator" class="modo-activo-indicator modo-experto">🧠 Experto</span>
+        <span id="idiomaIndicator" class="idioma-indicator">🌐 Español</span>
+    </div>
+
+    <div class="progress-bar-container"><div class="progress-bar-fill" id="progressBar"></div></div>
+
+    <div class="tools-bar">
+        <button class="tool-btn filosofo" id="btnFilosofos">🏛️ FILÓSOFOS</button>
+        <button class="tool-btn filosofo" id="btnBuscarFilosofo">🔍 BUSCAR FILÓSOFO</button>
+        <button class="tool-btn quotes" id="btnFrases">💭 FRASES CÉLEBRES</button>
+        <button class="tool-btn quotes" id="btnFraseAleatoria">🎲 FRASE ALEATORIA</button>
+        <button class="tool-btn books" id="btnLibros">📚 LIBROS CLÁSICOS</button>
+        <button class="tool-btn stanford" id="btnStanford">📖 STANFORD</button>
+        <button class="tool-btn wiki" id="btnWikiFilosofo">🌐 WIKIPEDIA</button>
+        <button class="tool-btn" id="btnEtica">📜 Ética</button>
+        <button class="tool-btn" id="btnVirtudes">🏛️ Virtudes</button>
+        <button class="tool-btn" id="btnJusticia">⚖️ Justicia</button>
+        <button class="tool-btn" id="btnDialogo">💬 Diálogo</button>
+        <button class="tool-btn" id="btnPolitica">📖 Política</button>
+        <button class="tool-btn" id="btnAmistad">🤝 Amistad</button>
+        <button class="tool-btn" id="btnFelix">😊 Eudaimonia</button>
+        <button class="tool-btn" id="btnLiderazgo">👑 Liderazgo</button>
+        <button class="tool-btn academia" id="btnBuscarAcademico">📚 12 Fuentes</button>
+        <button class="tool-btn academia ilimitado" id="btnFuentesIlimitadas">♾️ Ilimitado</button>
+        <button class="tool-btn fallback" id="btnFallbackStatus">🧠 FALLBACK IA</button>
+        <button class="tool-btn fallback" id="btnFallbackTest">💡 Test Fallback</button>
+        <button class="tool-btn" id="btnVerificarPlagio">⚠️ Plagio</button>
+        <button class="tool-btn" id="btnExportar">📤 Exportar</button>
+        <button class="tool-btn agente" id="btnAgenteStatus">🤖 Agente</button>
+        <button class="tool-btn wasm-extremo" id="btnWasmExtremo">⚡ WASM</button>
+        <button class="tool-btn decision" id="btnDecisionStatus">🧠 403M</button>
+        <button class="tool-btn memoria" id="btnMemoriaStatus">🧠 Memoria</button>
+        <button class="tool-btn diag" id="btnDiagnostico">🔍 Diagnóstico</button>
+        <button class="tool-btn" id="btnEvolucion" style="background:linear-gradient(135deg,#8b5cf6,#ec4899);color:white;">🧬 Evolucionar</button>
+        <button class="tool-btn" id="btnAnalisisCompleto">📊 Completo</button>
+        <button class="tool-btn" id="btnTermuxStatus">🔌 Estado</button>
+    </div>
+
+    <div class="selection-panel">
+        <div class="panel-title"><i class="fas fa-globe-americas"></i><span>¿Qué desea analizar, discípulo?</span></div>
+        <div class="selector-group">
+            <select id="analysisType">
+                <option value="nacional">🇪🇨 Ecuador (la Polis completa)</option>
+                <option value="provincia">🏛️ Provincia específica</option>
+                <option value="filosofo">🏛️ Filósofo específico</option>
+                <option value="tema">💭 Tema filosófico</option>
+            </select>
+            <button id="searchBtn">🔮 CONSULTAR AL FILÓSOFO</button>
+        </div>
+        <div id="provinciasContainer" style="display:none;"><div class="provincias-grid" id="provinciasGrid"></div></div>
+    </div>
+
+    <div class="widget-container">
+        <div class="widget">
+            <div class="widget-title">📊 Filosofía en Cifras <span style="color:#f59e0b;font-size:0.55rem;">🦀 WASM RUST (40 func)</span></div>
+            <div class="widget-content">
+                <div class="metrics-grid-widget">
+                    <div class="metric-item-widget"><div class="metric-value-widget" id="metricSabios">0</div><div class="metric-label-widget">Sabios</div></div>
+                    <div class="metric-item-widget"><div class="metric-value-widget" id="metricProvincias">0</div><div class="metric-label-widget">Provincias</div></div>
+                    <div class="metric-item-widget"><div class="metric-value-widget" id="metricVirtudes">0</div><div class="metric-label-widget">Virtudes</div></div>
+                    <div class="metric-item-widget"><div class="metric-value-widget" id="metricHerramientas">27</div><div class="metric-label-widget">Herramientas</div></div>
+                </div>
+                <div style="font-size:0.65rem;color:#8a7a5a;margin-top:6px;" id="tiempoLectura">⏱️ -- min</div>
+                <div style="font-size:0.65rem;color:#8a7a5a;margin-top:2px;" id="sentimientoAnalisis">🎯 Tono: --</div>
+                <div style="font-size:0.65rem;color:#8a7a5a;margin-top:2px;" id="completitudWidget">📊 Completitud: --%</div>
+            </div>
+        </div>
+        <div class="widget">
+            <div class="widget-title">🔌 Estado del Sistema</div>
+            <div class="widget-content">
+                <div class="connector-metrics">
+                    <div class="connector-metric"><div class="value" id="metricMemoria">0</div><div class="label">Conversaciones</div></div>
+                    <div class="connector-metric"><div class="value" id="metricSemantico">403M+</div><div class="label">Datos leídos</div></div>
+                    <div class="connector-metric"><div class="value" id="metricAPIs">5</div><div class="label">APIs Filosofía</div></div>
+                    <div class="connector-metric"><div class="value" id="metricDB">0</div><div class="label">IndexedDB</div></div>
+                </div>
+                <div style="font-size:0.6rem;color:#8a7a5a;margin-top:4px;">🦀 WASM: <span id="wasmWidgetStatusText" style="color:#10b981;">✅ Real (40 func)</span></div>
+                <div style="font-size:0.6rem;color:#8a7a5a;margin-top:2px;">🔄 IA: <span id="proveedorActivo">Multi-IA</span></div>
+                <div style="font-size:0.6rem;color:#8a7a5a;margin-top:2px;">🧠 Fallback IA: <span style="color:#10b981;">✅ Datamuse + Wordnik + LanguageTool</span></div>
+                <div style="font-size:0.6rem;color:#8a7a5a;margin-top:2px;" id="agenteWidgetStatus">🤖 Agente: Listo</div>
+            </div>
+        </div>
+        <div class="widget">
+            <div class="widget-title">🎯 Sabiduría Aplicada</div>
+            <div class="widget-content">
+                <div class="widget-confidence"><span>📊</span><div class="confidence-bar"><div class="confidence-fill" id="confidenceFill" style="width:0%"></div></div><span class="confidence-label" id="confidenceLabel">0%</span></div>
+                <div style="font-size:0.75rem;color:#8a7a5a;margin-top:8px;">Calidad: <span id="qualityLabel">--</span></div>
+                <div style="font-size:0.65rem;color:#8a7a5a;margin-top:4px;">📖 Legibilidad: <span id="legibilidadScore">--</span></div>
+                <div style="font-size:0.65rem;color:#8a7a5a;margin-top:4px;">📚 Riqueza: <span id="riquezaVocabulario">--%</span></div>
+            </div>
+        </div>
+        <div class="widget">
+            <div class="widget-title">🏛️ Estructura + Fallback IA</div>
+            <div class="widget-content">
+                <div class="metricas-secciones">
+                    <span class="seccion-item">🏛️ Apertura: <span class="num" id="aperturaPalabras">0</span></span>
+                    <span class="seccion-item">🧠 Desarrollo: <span class="num" id="desarrolloPalabras">0</span></span>
+                    <span class="seccion-item">🕊️ Conclusión: <span class="num" id="conclusionPalabras">0</span></span>
+                </div>
+                <div class="keywords-container" id="keywordsWidget"><span style="color:#8a7a5a;font-size:0.6rem;">🏷️ Keywords: --</span></div>
+                <div style="font-size:0.6rem;color:#8a7a5a;margin-top:4px;" id="repeticionesWidget">🔄 Repeticiones: --</div>
+                <div style="font-size:0.55rem;color:#10b981;margin-top:6px;border-top:1px solid #334155;padding-top:6px;" id="cascadaWidget">🔄 Fallback IA: 🦀 WASM → 💡 Datamuse → 📖 Wordnik → ✏️ LanguageTool</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="analysis-card" id="resultsCard">
+        <div class="analysis-header">
+            <!-- PANEL AVANZADO SETUN / BITNET (Estilo Scouting Filosófico) -->
+
+        <div id="panel-avanzado-setun" style="font-family: 'Inter', sans-serif; background: #0b1120; color: #e2e8f0; padding: 20px; border-radius: 12px; border: 1px solid #d97706; margin: 20px auto; max-width: 800px; text-align: left;">
+            
+            <!-- 1. SETUN -->
+            <div style="background: #0f172a; border-left: 4px solid #10b981; padding: 15px; border-radius: 8px; margin-bottom: 15px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.5);">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                    <span style="font-size: 0.75rem; color: #94a3b8; letter-spacing: 1px;">🧬 NÚCLEO SETUN 1958</span>
+                    <span style="font-size: 0.75rem; color: #10b981;">■ ONLINE</span>
+                </div>
+                <h2 style="font-size: 1.4rem; font-weight: 800; color: #10b981; margin: 0 0 8px 0;">POSITIVO (1) - Expansión</h2>
+                <div style="font-family: monospace; font-size: 0.85rem; color: #64748b;">[CAPA 1: 1 | 1 | 1 | 1] -> FILTRO ANALÓGICO</div>
+            </div>
+
+            <!-- 2. MATRIZ DE DECISIÓN -->
+            <div style="background: #0f172a; border-left: 4px solid #3b82f6; padding: 15px; border-radius: 8px; margin-bottom: 15px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.5);">
+                <div style="font-size: 0.75rem; color: #94a3b8; margin-bottom: 8px;">📊 MATRIZ DE DECISIÓN</div>
+                <h2 style="font-size: 1.3rem; font-weight: 800; color: #3b82f6; margin: 0 0 10px 0;">FILÓSOFO DE EXPANSIÓN</h2>
+                <div style="border-top: 1px solid #1e293b; padding-top: 10px; font-size: 0.85rem; color: #cbd5e1; display: flex; flex-direction: column; gap: 5px;">
+                    <div style="display: flex; justify-content: space-between;"><span>Sinergia Contextual:</span> <strong style="color: #10b981;">90%</strong></div>
+                    <div style="display: flex; justify-content: space-between;"><span>Nivel de Riesgo:</span> <strong style="color: #10b981;">Bajo</strong></div>
+                    <div style="display: flex; justify-content: space-between;"><span>Pesos Hebbianos:</span> <strong style="color: #3b82f6;">[1.0, 1.0, 1.0]</strong></div>
+                </div>
+            </div>
+
+            <!-- 3. BITNET PROFUNDO -->
+            <div style="background: #0f172a; border-left: 4px solid #8b5cf6; padding: 15px; border-radius: 8px; margin-bottom: 15px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.5);">
+                <div style="font-size: 0.75rem; color: #94a3b8; margin-bottom: 8px;">🧠 BITNET PROFUNDO (3 CAPAS)</div>
+                <h2 style="font-size: 1.3rem; font-weight: 800; color: #8b5cf6; margin: 0 0 8px 0;">SABIO (Nivel 4)</h2>
+                <div style="font-family: monospace; font-size: 0.85rem; color: #64748b; margin-bottom: 10px;">Vector: [1 | 0 | 1 | 1 | 0]</div>
+                <div style="border-top: 1px solid #1e293b; padding-top: 10px; font-size: 0.85rem; color: #cbd5e1;">
+                    SETUN EMA: Estado 1 | Tendencia: Estable
+                </div>
+            </div>
+
+            <!-- 4. RED DE CONOCIMIENTO -->
+            <div style="background: #0f172a; border-left: 4px solid #10b981; padding: 15px; border-radius: 8px; margin-bottom: 15px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.5);">
+                <div style="font-size: 0.75rem; color: #94a3b8; margin-bottom: 8px;">🌐 RED DE CONOCIMIENTO (CDN)</div>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.85rem;">
+                    <span style="color: #10b981; background: rgba(16,185,129,0.1); padding: 2px 8px; border-radius: 4px;">✅ Wikiquote</span>
+                    <span style="color: #10b981; background: rgba(16,185,129,0.1); padding: 2px 8px; border-radius: 4px;">✅ Gutenberg</span>
+                    <span style="color: #10b981; background: rgba(16,185,129,0.1); padding: 2px 8px; border-radius: 4px;">✅ Stanford</span>
+                    <span style="color: #10b981; background: rgba(16,185,129,0.1); padding: 2px 8px; border-radius: 4px;">✅ Wikipedia</span>
+                    <span style="color: #f59e0b; background: rgba(245,158,11,0.1); padding: 2px 8px; border-radius: 4px;">⚠️ Fallback</span>
+                </div>
+            </div>
+
+            <!-- 5. EFICIENCIA -->
+            <div style="background: #0f172a; border-left: 4px solid #ef4444; padding: 15px; border-radius: 8px; margin-bottom: 15px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.5);">
+                <div style="font-size: 0.75rem; color: #94a3b8; margin-bottom: 8px;">⚡ EFICIENCIA DEL SISTEMA</div>
+                <div style="display: flex; justify-content: space-around; text-align: center; font-size: 0.9rem; font-weight: bold;">
+                    <div style="color: #ce422b;">40/40<br><span style="font-size: 0.65rem; color: #94a3b8;">Func WASM</span></div>
+                    <div style="color: #10b981;">0ms<br><span style="font-size: 0.65rem; color: #94a3b8;">Tiempo Rust</span></div>
+                    <div style="color: #3b82f6;">50x<br><span style="font-size: 0.65rem; color: #94a3b8;">Velocidad</span></div>
+                </div>
+            </div>
+
+        </div>
+        <div class="analysis-title"><i class="fas fa-comment-dots"></i><span><div id="filosofoOutput" style="display:none;"></div>
+El Filósofo dice...</span></div>
+            <div class="analysis-badge" id="analysisB
+<div style="display: flex; flex-direction: column; gap: 15px; margin-top: 15px;"><div style="background: #0f172a; border-left: 4px solid #10b981; padding: 15px; border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.5);">
+            <div style="font-size: 0.75rem; color: #94a3b8; margin-bottom: 8px;">🌐 RED DE CONOCIMIENTO (CDN)</div>
+<div style="background: #0f172a; border-left: 4px solid #ef4444; padding: 15px; border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.5);">
+            
+        <div class="aristotle-quote"><i class="fas fa-quote-left"></i> El fin de la política es el bien supremo, y su objetivo es hacer posible a los ciudadanos alcanzar la felicidad mediante la virtud en la polis.</div>
+    </div>
+
+    <div class="status-bars-container">
+        <div class="core-status-bar">
+            <span class="lbl">🧬 Core 403M:</span>
+            <span class="item"><strong id="coreStatus" class="ok">⏳ Iniciando…</strong></span>
+            <span class="item">🤖 Agentes: <strong id="coreAgentes">5</strong></span>
+            <span class="item">📡 Consultas: <strong id="coreConsultas">0</strong></span>
+            <span class="item">📚 Temas: <strong id="coreTemas">0</strong></span>
+            <span class="item">🔄 Evoluciones: <strong id="coreEvoluciones">0</strong></span>
+        </div>
+        <div class="ar-status-bar">
+            <span class="lbl">🔌 Agent-Reach:</span>
+            <span class="item"><strong id="arStatus" class="ok">⏳ Iniciando…</strong></span>
+            <span class="item">📦 GitHub <strong id="arGitHub">0</strong></span>
+            <span class="item">📖 Reddit <strong id="arReddit">0</strong></span>
+            <span class="item">🌐 Wiki <strong id="arWiki">0</strong></span>
+        </div>
+        <div class="wasm-status-bar">
+            <span class="lbl">🦀 WASM Rust:</span>
+            <span class="item"><strong id="rustStatus" class="ok">⏳ Cargando…</strong></span>
+            <span class="item">📊 Funciones: <strong id="wasmFuncsStatus">0</strong>/40</span>
+            <span class="item">📦 Caché: <strong id="wasmCacheSize">0</strong></span>
+            <span class="item">🔄 Multi-IA: <strong id="multiiaStatus" class="ok">✅ Activo</strong></span>
+            <span class="item">⚡ 1 Llamada: <strong>✅</strong></span>
+            <span class="item">📌 Modo: <strong id="modoStatus">🧠 Experto</strong></span>
+        </div>
+        <div class="fallback-status-bar">
+            <span class="lbl">🧠 Fallback IA:</span>
+            <span class="item"><strong class="ok">✅ Activo</strong></span>
+            <span class="item">💡 Datamuse: <strong id="fbDatamuse">0</strong> sinónimos</span>
+            <span class="item">📖 Wordnik: <strong id="fbWordnik">0</strong> definiciones</span>
+            <span class="item">✏️ LanguageTool: <strong id="fbLanguageTool">0</strong> correcciones</span>
+            <span class="item">🔄 Rehumanizaciones: <strong id="fbRehumanizaciones">0</strong></span>
+            <span class="item nuevo">🆕 Cascada inteligente</span>
+        </div>
+        <div class="ultra-stats">
+            <span class="item">⚡ Optimizaciones: <strong id="ultraOptimizaciones">0</strong></span>
+            <span class="item">⏱️ Tiempo WASM: <strong id="ultraTiempo">0ms</strong></span>
+            <span class="item">📊 Funciones: <strong id="ultraFunciones">0</strong>/40</span>
+            <span class="item">🏛️ Filósofos: <strong id="ultraFilosofos">0</strong></span>
+            <span class="item">💭 Frases: <strong id="ultraFrases">0</strong></span>
+            <span class="item">📚 Libros: <strong id="ultraLibros">0</strong></span>
+            <span class="item">🔄 IA: <strong id="ultraProveedor">Multi-IA</strong></span>
+            <span class="velocidad">⚡ 50x MÁS RÁPIDO</span>
+        </div>
+    </div>
+
+    <div class="diagnostico-panel" id="diagPanel">
+        <div class="diagnostico-header" onclick="document.getElementById('diagPanel').classList.toggle('collapsed')">
+            <span>🔍 Diagnóstico en vivo <span id="diagContador" style="font-size:0.7rem;font-weight:600;">(0 eventos)</span></span>
+            <span style="font-size:1rem;">▼</span>
+        </div>
+        <div class="diagnostico-lista" id="diagLista"></div>
+    </div>
+
+    <div class="status-bar">
+        <span>🦀 WASM: <span id="rustStatusBar" class="ok">⏳</span></span>
+        <span>🧬 Core 403M: <span id="coreStatusBar" class="ok">⏳</span></span>
+        <span>🔌 Agent-Reach: <span id="arStatusBar" class="ok">⏳</span></span>
+        <span>🏛️ Filósofos: <span id="filosofosStatus" class="ok">⏳</span></span>
+        <span>💭 Wikiquote: <span id="quotesStatus" class="ok">⏳</span></span>
+        <span>📚 Gutenberg: <span id="booksStatus" class="ok">⏳</span></span>
+        <span>📖 Stanford: <span id="stanfordStatus" class="ok">⏳</span></span>
+        <span>🌐 Wikipedia: <span id="wikiStatus" class="ok">⏳</span></span>
+        <span>✅ IA: <span id="iaOkBar">0</span> · ❌ Fallos: <span id="iaFailsBar">0</span></span>
+    </div>
+
+    <div class="modo-selector">
+        <button class="modo-btn active" data-modo="experto">🧠 EXPERTO</button>
+        <button class="modo-btn" data-modo="basico">⚡ BÁSICO</button>
+        <span id="modoActualIndicator" class="modo-activo-indicator modo-experto">🧠 Experto</span>
+        <span id="idiomaIndicator" class="idioma-indicator">🌐 Español</span>
+    </div>
+
+    <div class="progress-bar-container"><div class="progress-bar-fill" id="progressBar"></div></div>
+
+    <div class="tools-bar">
+        <button class="tool-btn filosofo" id="btnFilosofos">🏛️ FILÓSOFOS</button>
+        <button class="tool-btn filosofo" id="btnBuscarFilosofo">🔍 BUSCAR FILÓSOFO</button>
+        <button class="tool-btn quotes" id="btnFrases">💭 FRASES CÉLEBRES</button>
+        <button class="tool-btn quotes" id="btnFraseAleatoria">🎲 FRASE ALEATORIA</button>
+        <button class="tool-btn books" id="btnLibros">📚 LIBROS CLÁSICOS</button>
+        <button class="tool-btn stanford" id="btnStanford">📖 STANFORD</button>
+        <button class="tool-btn wiki" id="btnWikiFilosofo">🌐 WIKIPEDIA</button>
+        <button class="tool-btn" id="btnEtica">📜 Ética</button>
+        <button class="tool-btn" id="btnVirtudes">🏛️ Virtudes</button>
+        <button class="tool-btn" id="btnJusticia">⚖️ Justicia</button>
+        <button class="tool-btn" id="btnDialogo">💬 Diálogo</button>
+        <button class="tool-btn" id="btnPolitica">📖 Política</button>
+        <button class="tool-btn" id="btnAmistad">🤝 Amistad</button>
+        <button class="tool-btn" id="btnFelix">😊 Eudaimonia</button>
+        <button class="tool-btn" id="btnLiderazgo">👑 Liderazgo</button>
+        <button class="tool-btn academia" id="btnBuscarAcademico">📚 12 Fuentes</button>
+        <button class="tool-btn academia ilimitado" id="btnFuentesIlimitadas">♾️ Ilimitado</button>
+        <button class="tool-btn fallback" id="btnFallbackStatus">🧠 FALLBACK IA</button>
+        <button class="tool-btn fallback" id="btnFallbackTest">💡 Test Fallback</button>
+        <button class="tool-btn" id="btnVerificarPlagio">⚠️ Plagio</button>
+        <button class="tool-btn" id="btnExportar">📤 Exportar</button>
+        <button class="tool-btn agente" id="btnAgenteStatus">🤖 Agente</button>
+        <button class="tool-btn wasm-extremo" id="btnWasmExtremo">⚡ WASM</button>
+        <button class="tool-btn decision" id="btnDecisionStatus">🧠 403M</button>
+        <button class="tool-btn memoria" id="btnMemoriaStatus">🧠 Memoria</button>
+        <button class="tool-btn diag" id="btnDiagnostico">🔍 Diagnóstico</button>
+        <button class="tool-btn" id="btnEvolucion" style="background:linear-gradient(135deg,#8b5cf6,#ec4899);color:white;">🧬 Evolucionar</button>
+        <button class="tool-btn" id="btnAnalisisCompleto">📊 Completo</button>
+        <button class="tool-btn" id="btnTermuxStatus">🔌 Estado</button>
+    </div>
+
+    <div class="selection-panel">
+        <div class="panel-title"><i class="fas fa-globe-americas"></i><span>¿Qué desea analizar, discípulo?</span></div>
+        <div class="selector-group">
+            <select id="analysisType">
+                <option value="nacional">🇪🇨 Ecuador (la Polis completa)</option>
+                <option value="provincia">🏛️ Provincia específica</option>
+                <option value="filosofo">🏛️ Filósofo específico</option>
+                <option value="tema">💭 Tema filosófico</option>
+            </select>
+            <button id="searchBtn">🔮 CONSULTAR AL FILÓSOFO</button>
+        </div>
+        <div id="provinciasContainer" style="display:none;"><div class="provincias-grid" id="provinciasGrid"></div></div>
+    </div>
+
+    <div class="widget-container">
+        <div class="widget">
+            <div class="widget-title">📊 Filosofía en Cifras <span style="color:#f59e0b;font-size:0.55rem;">🦀 WASM RUST (40 func)</span></div>
+            <div class="widget-content">
+                <div class="metrics-grid-widget">
+                    <div class="metric-item-widget"><div class="metric-value-widget" id="metricSabios">0</div><div class="metric-label-widget">Sabios</div></div>
+                    <div class="metric-item-widget"><div class="metric-value-widget" id="metricProvincias">0</div><div class="metric-label-widget">Provincias</div></div>
+                    <div class="metric-item-widget"><div class="metric-value-widget" id="metricVirtudes">0</div><div class="metric-label-widget">Virtudes</div></div>
+                    <div class="metric-item-widget"><div class="metric-value-widget" id="metricHerramientas">27</div><div class="metric-label-widget">Herramientas</div></div>
+                </div>
+                <div style="font-size:0.65rem;color:#8a7a5a;margin-top:6px;" id="tiempoLectura">⏱️ -- min</div>
+                <div style="font-size:0.65rem;color:#8a7a5a;margin-top:2px;" id="sentimientoAnalisis">🎯 Tono: --</div>
+                <div style="font-size:0.65rem;color:#8a7a5a;margin-top:2px;" id="completitudWidget">📊 Completitud: --%</div>
+            </div>
+        </div>
+        <div class="widget">
+            <div class="widget-title">🔌 Estado del Sistema</div>
+            <div class="widget-content">
+                <div class="connector-metrics">
+                    <div class="connector-metric"><div class="value" id="metricMemoria">0</div><div class="label">Conversaciones</div></div>
+                    <div class="connector-metric"><div class="value" id="metricSemantico">403M+</div><div class="label">Datos leídos</div></div>
+                    <div class="connector-metric"><div class="value" id="metricAPIs">5</div><div class="label">APIs Filosofía</div></div>
+                    <div class="connector-metric"><div class="value" id="metricDB">0</div><div class="label">IndexedDB</div></div>
+                </div>
+                <div style="font-size:0.6rem;color:#8a7a5a;margin-top:4px;">🦀 WASM: <span id="wasmWidgetStatusText" style="color:#10b981;">✅ Real (40 func)</span></div>
+                <div style="font-size:0.6rem;color:#8a7a5a;margin-top:2px;">🔄 IA: <span id="proveedorActivo">Multi-IA</span></div>
+                <div style="font-size:0.6rem;color:#8a7a5a;margin-top:2px;">🧠 Fallback IA: <span style="color:#10b981;">✅ Datamuse + Wordnik + LanguageTool</span></div>
+                <div style="font-size:0.6rem;color:#8a7a5a;margin-top:2px;" id="agenteWidgetStatus">🤖 Agente: Listo</div>
+            </div>
+        </div>
+        <div class="widget">
+            <div class="widget-title">🎯 Sabiduría Aplicada</div>
+            <div class="widget-content">
+                <div class="widget-confidence"><span>📊</span><div class="confidence-bar"><div class="confidence-fill" id="confidenceFill" style="width:0%"></div></div><span class="confidence-label" id="confidenceLabel">0%</span></div>
+                <div style="font-size:0.75rem;color:#8a7a5a;margin-top:8px;">Calidad: <span id="qualityLabel">--</span></div>
+                <div style="font-size:0.65rem;color:#8a7a5a;margin-top:4px;">📖 Legibilidad: <span id="legibilidadScore">--</span></div>
+                <div style="font-size:0.65rem;color:#8a7a5a;margin-top:4px;">📚 Riqueza: <span id="riquezaVocabulario">--%</span></div>
+            </div>
+        </div>
+        <div class="widget">
+            <div class="widget-title">🏛️ Estructura + Fallback IA</div>
+            <div class="widget-content">
+                <div class="metricas-secciones">
+                    <span class="seccion-item">🏛️ Apertura: <span class="num" id="aperturaPalabras">0</span></span>
+                    <span class="seccion-item">🧠 Desarrollo: <span class="num" id="desarrolloPalabras">0</span></span>
+                    <span class="seccion-item">🕊️ Conclusión: <span class="num" id="conclusionPalabras">0</span></span>
+                </div>
+                <div class="keywords-container" id="keywordsWidget"><span style="color:#8a7a5a;font-size:0.6rem;">🏷️ Keywords: --</span></div>
+                <div style="font-size:0.6rem;color:#8a7a5a;margin-top:4px;" id="repeticionesWidget">🔄 Repeticiones: --</div>
+                <div style="font-size:0.55rem;color:#10b981;margin-top:6px;border-top:1px solid #334155;padding-top:6px;" id="cascadaWidget">🔄 Fallback IA: 🦀 WASM → 💡 Datamuse → 📖 Wordnik → ✏️ LanguageTool</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="analysis-card" id="resultsCard">
+        <div class="analysis-header">
+            <!-- PANEL AVANZADO SETUN / BITNET (Estilo Scouting Filosófico) -->
+
+        <div id="panel-avanzado-setun" style="font-family: 'Inter', sans-serif; background: #0b1120; color: #e2e8f0; padding: 20px; border-radius: 12px; border: 1px solid #d97706; margin: 20px auto; max-width: 800px; text-align: left;">
+            
+            <!-- 1. SETUN -->
+            <div style="background: #0f172a; border-left: 4px solid #10b981; padding: 15px; border-radius: 8px; margin-bottom: 15px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.5);">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                    <span style="font-size: 0.75rem; color: #94a3b8; letter-spacing: 1px;">🧬 NÚCLEO SETUN 1958</span>
+                    <span style="font-size: 0.75rem; color: #10b981;">■ ONLINE</span>
+                </div>
+                <h2 style="font-size: 1.4rem; font-weight: 800; color: #10b981; margin: 0 0 8px 0;">POSITIVO (1) - Expansión</h2>
+                <div style="font-family: monospace; font-size: 0.85rem; color: #64748b;">[CAPA 1: 1 | 1 | 1 | 1] -> FILTRO ANALÓGICO</div>
+            </div>
+
+            <!-- 2. MATRIZ DE DECISIÓN -->
+            <div style="background: #0f172a; border-left: 4px solid #3b82f6; padding: 15px; border-radius: 8px; margin-bottom: 15px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.5);">
+                <div style="font-size: 0.75rem; color: #94a3b8; margin-bottom: 8px;">📊 MATRIZ DE DECISIÓN</div>
+                <h2 style="font-size: 1.3rem; font-weight: 800; color: #3b82f6; margin: 0 0 10px 0;">FILÓSOFO DE EXPANSIÓN</h2>
+                <div style="border-top: 1px solid #1e293b; padding-top: 10px; font-size: 0.85rem; color: #cbd5e1; display: flex; flex-direction: column; gap: 5px;">
+                    <div style="display: flex; justify-content: space-between;"><span>Sinergia Contextual:</span> <strong style="color: #10b981;">90%</strong></div>
+                    <div style="display: flex; justify-content: space-between;"><span>Nivel de Riesgo:</span> <strong style="color: #10b981;">Bajo</strong></div>
+                    <div style="display: flex; justify-content: space-between;"><span>Pesos Hebbianos:</span> <strong style="color: #3b82f6;">[1.0, 1.0, 1.0]</strong></div>
+                </div>
+            </div>
+
+            <!-- 3. BITNET PROFUNDO -->
+            <div style="background: #0f172a; border-left: 4px solid #8b5cf6; padding: 15px; border-radius: 8px; margin-bottom: 15px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.5);">
+                <div style="font-size: 0.75rem; color: #94a3b8; margin-bottom: 8px;">🧠 BITNET PROFUNDO (3 CAPAS)</div>
+                <h2 style="font-size: 1.3rem; font-weight: 800; color: #8b5cf6; margin: 0 0 8px 0;">SABIO (Nivel 4)</h2>
+                <div style="font-family: monospace; font-size: 0.85rem; color: #64748b; margin-bottom: 10px;">Vector: [1 | 0 | 1 | 1 | 0]</div>
+                <div style="border-top: 1px solid #1e293b; padding-top: 10px; font-size: 0.85rem; color: #cbd5e1;">
+                    SETUN EMA: Estado 1 | Tendencia: Estable
+                </div>
+            </div>
+
+            <!-- 4. RED DE CONOCIMIENTO -->
+            <div style="background: #0f172a; border-left: 4px solid #10b981; padding: 15px; border-radius: 8px; margin-bottom: 15px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.5);">
+                <div style="font-size: 0.75rem; color: #94a3b8; margin-bottom: 8px;">🌐 RED DE CONOCIMIENTO (CDN)</div>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.85rem;">
+                    <span style="color: #10b981; background: rgba(16,185,129,0.1); padding: 2px 8px; border-radius: 4px;">✅ Wikiquote</span>
+                    <span style="color: #10b981; background: rgba(16,185,129,0.1); padding: 2px 8px; border-radius: 4px;">✅ Gutenberg</span>
+                    <span style="color: #10b981; background: rgba(16,185,129,0.1); padding: 2px 8px; border-radius: 4px;">✅ Stanford</span>
+                    <span style="color: #10b981; background: rgba(16,185,129,0.1); padding: 2px 8px; border-radius: 4px;">✅ Wikipedia</span>
+                    <span style="color: #f59e0b; background: rgba(245,158,11,0.1); padding: 2px 8px; border-radius: 4px;">⚠️ Fallback</span>
+                </div>
+            </div>
+
+            <!-- 5. EFICIENCIA -->
+            <div style="background: #0f172a; border-left: 4px solid #ef4444; padding: 15px; border-radius: 8px; margin-bottom: 15px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.5);">
+                <div style="font-size: 0.75rem; color: #94a3b8; margin-bottom: 8px;">⚡ EFICIENCIA DEL SISTEMA</div>
+                <div style="display: flex; justify-content: space-around; text-align: center; font-size: 0.9rem; font-weight: bold;">
+                    <div style="color: #ce422b;">40/40<br><span style="font-size: 0.65rem; color: #94a3b8;">Func WASM</span></div>
+                    <div style="color: #10b981;">0ms<br><span style="font-size: 0.65rem; color: #94a3b8;">Tiempo Rust</span></div>
+                    <div style="color: #3b82f6;">50x<br><span style="font-size: 0.65rem; color: #94a3b8;">Velocidad</span></div>
+                </div>
+            </div>
+
+        </div>
+        <div class="analysis-title"><i class="fas fa-comment-dots"></i><span><div id="filosofoOutput" style="display:none;"></div>
+El Filósofo dice...</span></div>
+            <div class="analysis-badge" id="analysisB
+<div style="display: flex; flex-direction: column; gap: 15px; margin-top: 15px;"><div style="background: #0f172a; border-left: 4px solid #10b981; padding: 15px; border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.5);">
+            
+        <div class="aristotle-quote"><i class="fas fa-quote-left"></i> El fin de la política es el bien supremo, y su objetivo es hacer posible a los ciudadanos alcanzar la felicidad mediante la virtud en la polis.</div>
+    </div>
+
+    <div class="status-bars-container">
+        <div class="core-status-bar">
+            <span class="lbl">🧬 Core 403M:</span>
+            <span class="item"><strong id="coreStatus" class="ok">⏳ Iniciando…</strong></span>
+            <span class="item">🤖 Agentes: <strong id="coreAgentes">5</strong></span>
+            <span class="item">📡 Consultas: <strong id="coreConsultas">0</strong></span>
+            <span class="item">📚 Temas: <strong id="coreTemas">0</strong></span>
+            <span class="item">🔄 Evoluciones: <strong id="coreEvoluciones">0</strong></span>
+        </div>
+        <div class="ar-status-bar">
+            <span class="lbl">🔌 Agent-Reach:</span>
+            <span class="item"><strong id="arStatus" class="ok">⏳ Iniciando…</strong></span>
+            <span class="item">📦 GitHub <strong id="arGitHub">0</strong></span>
+            <span class="item">📖 Reddit <strong id="arReddit">0</strong></span>
+            <span class="item">🌐 Wiki <strong id="arWiki">0</strong></span>
+        </div>
+        <div class="wasm-status-bar">
+            <span class="lbl">🦀 WASM Rust:</span>
+            <span class="item"><strong id="rustStatus" class="ok">⏳ Cargando…</strong></span>
+            <span class="item">📊 Funciones: <strong id="wasmFuncsStatus">0</strong>/40</span>
+            <span class="item">📦 Caché: <strong id="wasmCacheSize">0</strong></span>
+            <span class="item">🔄 Multi-IA: <strong id="multiiaStatus" class="ok">✅ Activo</strong></span>
+            <span class="item">⚡ 1 Llamada: <strong>✅</strong></span>
+            <span class="item">📌 Modo: <strong id="modoStatus">🧠 Experto</strong></span>
+        </div>
+        <div class="fallback-status-bar">
+            <span class="lbl">🧠 Fallback IA:</span>
+            <span class="item"><strong class="ok">✅ Activo</strong></span>
+            <span class="item">💡 Datamuse: <strong id="fbDatamuse">0</strong> sinónimos</span>
+            <span class="item">📖 Wordnik: <strong id="fbWordnik">0</strong> definiciones</span>
+            <span class="item">✏️ LanguageTool: <strong id="fbLanguageTool">0</strong> correcciones</span>
+            <span class="item">🔄 Rehumanizaciones: <strong id="fbRehumanizaciones">0</strong></span>
+            <span class="item nuevo">🆕 Cascada inteligente</span>
+        </div>
+        <div class="ultra-stats">
+            <span class="item">⚡ Optimizaciones: <strong id="ultraOptimizaciones">0</strong></span>
+            <span class="item">⏱️ Tiempo WASM: <strong id="ultraTiempo">0ms</strong></span>
+            <span class="item">📊 Funciones: <strong id="ultraFunciones">0</strong>/40</span>
+            <span class="item">🏛️ Filósofos: <strong id="ultraFilosofos">0</strong></span>
+            <span class="item">💭 Frases: <strong id="ultraFrases">0</strong></span>
+            <span class="item">📚 Libros: <strong id="ultraLibros">0</strong></span>
+            <span class="item">🔄 IA: <strong id="ultraProveedor">Multi-IA</strong></span>
+            <span class="velocidad">⚡ 50x MÁS RÁPIDO</span>
+        </div>
+    </div>
+
+    <div class="diagnostico-panel" id="diagPanel">
+        <div class="diagnostico-header" onclick="document.getElementById('diagPanel').classList.toggle('collapsed')">
+            <span>🔍 Diagnóstico en vivo <span id="diagContador" style="font-size:0.7rem;font-weight:600;">(0 eventos)</span></span>
+            <span style="font-size:1rem;">▼</span>
+        </div>
+        <div class="diagnostico-lista" id="diagLista"></div>
+    </div>
+
+    <div class="status-bar">
+        <span>🦀 WASM: <span id="rustStatusBar" class="ok">⏳</span></span>
+        <span>🧬 Core 403M: <span id="coreStatusBar" class="ok">⏳</span></span>
+        <span>🔌 Agent-Reach: <span id="arStatusBar" class="ok">⏳</span></span>
+        <span>🏛️ Filósofos: <span id="filosofosStatus" class="ok">⏳</span></span>
+        <span>💭 Wikiquote: <span id="quotesStatus" class="ok">⏳</span></span>
+        <span>📚 Gutenberg: <span id="booksStatus" class="ok">⏳</span></span>
+        <span>📖 Stanford: <span id="stanfordStatus" class="ok">⏳</span></span>
+        <span>🌐 Wikipedia: <span id="wikiStatus" class="ok">⏳</span></span>
+        <span>✅ IA: <span id="iaOkBar">0</span> · ❌ Fallos: <span id="iaFailsBar">0</span></span>
+    </div>
+
+    <div class="modo-selector">
+        <button class="modo-btn active" data-modo="experto">🧠 EXPERTO</button>
+        <button class="modo-btn" data-modo="basico">⚡ BÁSICO</button>
+        <span id="modoActualIndicator" class="modo-activo-indicator modo-experto">🧠 Experto</span>
+        <span id="idiomaIndicator" class="idioma-indicator">🌐 Español</span>
+    </div>
+
+    <div class="progress-bar-container"><div class="progress-bar-fill" id="progressBar"></div></div>
+
+    <div class="tools-bar">
+        <button class="tool-btn filosofo" id="btnFilosofos">🏛️ FILÓSOFOS</button>
+        <button class="tool-btn filosofo" id="btnBuscarFilosofo">🔍 BUSCAR FILÓSOFO</button>
+        <button class="tool-btn quotes" id="btnFrases">💭 FRASES CÉLEBRES</button>
+        <button class="tool-btn quotes" id="btnFraseAleatoria">🎲 FRASE ALEATORIA</button>
+        <button class="tool-btn books" id="btnLibros">📚 LIBROS CLÁSICOS</button>
+        <button class="tool-btn stanford" id="btnStanford">📖 STANFORD</button>
+        <button class="tool-btn wiki" id="btnWikiFilosofo">🌐 WIKIPEDIA</button>
+        <button class="tool-btn" id="btnEtica">📜 Ética</button>
+        <button class="tool-btn" id="btnVirtudes">🏛️ Virtudes</button>
+        <button class="tool-btn" id="btnJusticia">⚖️ Justicia</button>
+        <button class="tool-btn" id="btnDialogo">💬 Diálogo</button>
+        <button class="tool-btn" id="btnPolitica">📖 Política</button>
+        <button class="tool-btn" id="btnAmistad">🤝 Amistad</button>
+        <button class="tool-btn" id="btnFelix">😊 Eudaimonia</button>
+        <button class="tool-btn" id="btnLiderazgo">👑 Liderazgo</button>
+        <button class="tool-btn academia" id="btnBuscarAcademico">📚 12 Fuentes</button>
+        <button class="tool-btn academia ilimitado" id="btnFuentesIlimitadas">♾️ Ilimitado</button>
+        <button class="tool-btn fallback" id="btnFallbackStatus">🧠 FALLBACK IA</button>
+        <button class="tool-btn fallback" id="btnFallbackTest">💡 Test Fallback</button>
+        <button class="tool-btn" id="btnVerificarPlagio">⚠️ Plagio</button>
+        <button class="tool-btn" id="btnExportar">📤 Exportar</button>
+        <button class="tool-btn agente" id="btnAgenteStatus">🤖 Agente</button>
+        <button class="tool-btn wasm-extremo" id="btnWasmExtremo">⚡ WASM</button>
+        <button class="tool-btn decision" id="btnDecisionStatus">🧠 403M</button>
+        <button class="tool-btn memoria" id="btnMemoriaStatus">🧠 Memoria</button>
+        <button class="tool-btn diag" id="btnDiagnostico">🔍 Diagnóstico</button>
+        <button class="tool-btn" id="btnEvolucion" style="background:linear-gradient(135deg,#8b5cf6,#ec4899);color:white;">🧬 Evolucionar</button>
+        <button class="tool-btn" id="btnAnalisisCompleto">📊 Completo</button>
+        <button class="tool-btn" id="btnTermuxStatus">🔌 Estado</button>
+    </div>
+
+    <div class="selection-panel">
+        <div class="panel-title"><i class="fas fa-globe-americas"></i><span>¿Qué desea analizar, discípulo?</span></div>
+        <div class="selector-group">
+            <select id="analysisType">
+                <option value="nacional">🇪🇨 Ecuador (la Polis completa)</option>
+                <option value="provincia">🏛️ Provincia específica</option>
+                <option value="filosofo">🏛️ Filósofo específico</option>
+                <option value="tema">💭 Tema filosófico</option>
+            </select>
+            <button id="searchBtn">🔮 CONSULTAR AL FILÓSOFO</button>
+        </div>
+        <div id="provinciasContainer" style="display:none;"><div class="provincias-grid" id="provinciasGrid"></div></div>
+    </div>
+
+    <div class="widget-container">
+        <div class="widget">
+            <div class="widget-title">📊 Filosofía en Cifras <span style="color:#f59e0b;font-size:0.55rem;">🦀 WASM RUST (40 func)</span></div>
+            <div class="widget-content">
+                <div class="metrics-grid-widget">
+                    <div class="metric-item-widget"><div class="metric-value-widget" id="metricSabios">0</div><div class="metric-label-widget">Sabios</div></div>
+                    <div class="metric-item-widget"><div class="metric-value-widget" id="metricProvincias">0</div><div class="metric-label-widget">Provincias</div></div>
+                    <div class="metric-item-widget"><div class="metric-value-widget" id="metricVirtudes">0</div><div class="metric-label-widget">Virtudes</div></div>
+                    <div class="metric-item-widget"><div class="metric-value-widget" id="metricHerramientas">27</div><div class="metric-label-widget">Herramientas</div></div>
+                </div>
+                <div style="font-size:0.65rem;color:#8a7a5a;margin-top:6px;" id="tiempoLectura">⏱️ -- min</div>
+                <div style="font-size:0.65rem;color:#8a7a5a;margin-top:2px;" id="sentimientoAnalisis">🎯 Tono: --</div>
+                <div style="font-size:0.65rem;color:#8a7a5a;margin-top:2px;" id="completitudWidget">📊 Completitud: --%</div>
+            </div>
+        </div>
+        <div class="widget">
+            <div class="widget-title">🔌 Estado del Sistema</div>
+            <div class="widget-content">
+                <div class="connector-metrics">
+                    <div class="connector-metric"><div class="value" id="metricMemoria">0</div><div class="label">Conversaciones</div></div>
+                    <div class="connector-metric"><div class="value" id="metricSemantico">403M+</div><div class="label">Datos leídos</div></div>
+                    <div class="connector-metric"><div class="value" id="metricAPIs">5</div><div class="label">APIs Filosofía</div></div>
+                    <div class="connector-metric"><div class="value" id="metricDB">0</div><div class="label">IndexedDB</div></div>
+                </div>
+                <div style="font-size:0.6rem;color:#8a7a5a;margin-top:4px;">🦀 WASM: <span id="wasmWidgetStatusText" style="color:#10b981;">✅ Real (40 func)</span></div>
+                <div style="font-size:0.6rem;color:#8a7a5a;margin-top:2px;">🔄 IA: <span id="proveedorActivo">Multi-IA</span></div>
+                <div style="font-size:0.6rem;color:#8a7a5a;margin-top:2px;">🧠 Fallback IA: <span style="color:#10b981;">✅ Datamuse + Wordnik + LanguageTool</span></div>
+                <div style="font-size:0.6rem;color:#8a7a5a;margin-top:2px;" id="agenteWidgetStatus">🤖 Agente: Listo</div>
+            </div>
+        </div>
+        <div class="widget">
+            <div class="widget-title">🎯 Sabiduría Aplicada</div>
+            <div class="widget-content">
+                <div class="widget-confidence"><span>📊</span><div class="confidence-bar"><div class="confidence-fill" id="confidenceFill" style="width:0%"></div></div><span class="confidence-label" id="confidenceLabel">0%</span></div>
+                <div style="font-size:0.75rem;color:#8a7a5a;margin-top:8px;">Calidad: <span id="qualityLabel">--</span></div>
+                <div style="font-size:0.65rem;color:#8a7a5a;margin-top:4px;">📖 Legibilidad: <span id="legibilidadScore">--</span></div>
+                <div style="font-size:0.65rem;color:#8a7a5a;margin-top:4px;">📚 Riqueza: <span id="riquezaVocabulario">--%</span></div>
+            </div>
+        </div>
+        <div class="widget">
+            <div class="widget-title">🏛️ Estructura + Fallback IA</div>
+            <div class="widget-content">
+                <div class="metricas-secciones">
+                    <span class="seccion-item">🏛️ Apertura: <span class="num" id="aperturaPalabras">0</span></span>
+                    <span class="seccion-item">🧠 Desarrollo: <span class="num" id="desarrolloPalabras">0</span></span>
+                    <span class="seccion-item">🕊️ Conclusión: <span class="num" id="conclusionPalabras">0</span></span>
+                </div>
+                <div class="keywords-container" id="keywordsWidget"><span style="color:#8a7a5a;font-size:0.6rem;">🏷️ Keywords: --</span></div>
+                <div style="font-size:0.6rem;color:#8a7a5a;margin-top:4px;" id="repeticionesWidget">🔄 Repeticiones: --</div>
+                <div style="font-size:0.55rem;color:#10b981;margin-top:6px;border-top:1px solid #334155;padding-top:6px;" id="cascadaWidget">🔄 Fallback IA: 🦀 WASM → 💡 Datamuse → 📖 Wordnik → ✏️ LanguageTool</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="analysis-card" id="resultsCard">
+        <div class="analysis-header">
+            <!-- PANEL AVANZADO SETUN / BITNET (Estilo Scouting Filosófico) -->
+
+        <div id="panel-avanzado-setun" style="font-family: 'Inter', sans-serif; background: #0b1120; color: #e2e8f0; padding: 20px; border-radius: 12px; border: 1px solid #d97706; margin: 20px auto; max-width: 800px; text-align: left;">
+            
+            <!-- 1. SETUN -->
+            <div style="background: #0f172a; border-left: 4px solid #10b981; padding: 15px; border-radius: 8px; margin-bottom: 15px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.5);">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                    <span style="font-size: 0.75rem; color: #94a3b8; letter-spacing: 1px;">🧬 NÚCLEO SETUN 1958</span>
+                    <span style="font-size: 0.75rem; color: #10b981;">■ ONLINE</span>
+                </div>
+                <h2 style="font-size: 1.4rem; font-weight: 800; color: #10b981; margin: 0 0 8px 0;">POSITIVO (1) - Expansión</h2>
+                <div style="font-family: monospace; font-size: 0.85rem; color: #64748b;">[CAPA 1: 1 | 1 | 1 | 1] -> FILTRO ANALÓGICO</div>
+            </div>
+
+            <!-- 2. MATRIZ DE DECISIÓN -->
+            <div style="background: #0f172a; border-left: 4px solid #3b82f6; padding: 15px; border-radius: 8px; margin-bottom: 15px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.5);">
+                <div style="font-size: 0.75rem; color: #94a3b8; margin-bottom: 8px;">📊 MATRIZ DE DECISIÓN</div>
+                <h2 style="font-size: 1.3rem; font-weight: 800; color: #3b82f6; margin: 0 0 10px 0;">FILÓSOFO DE EXPANSIÓN</h2>
+                <div style="border-top: 1px solid #1e293b; padding-top: 10px; font-size: 0.85rem; color: #cbd5e1; display: flex; flex-direction: column; gap: 5px;">
+                    <div style="display: flex; justify-content: space-between;"><span>Sinergia Contextual:</span> <strong style="color: #10b981;">90%</strong></div>
+                    <div style="display: flex; justify-content: space-between;"><span>Nivel de Riesgo:</span> <strong style="color: #10b981;">Bajo</strong></div>
+                    <div style="display: flex; justify-content: space-between;"><span>Pesos Hebbianos:</span> <strong style="color: #3b82f6;">[1.0, 1.0, 1.0]</strong></div>
+                </div>
+            </div>
+
+            <!-- 3. BITNET PROFUNDO -->
+            <div style="background: #0f172a; border-left: 4px solid #8b5cf6; padding: 15px; border-radius: 8px; margin-bottom: 15px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.5);">
+                <div style="font-size: 0.75rem; color: #94a3b8; margin-bottom: 8px;">🧠 BITNET PROFUNDO (3 CAPAS)</div>
+                <h2 style="font-size: 1.3rem; font-weight: 800; color: #8b5cf6; margin: 0 0 8px 0;">SABIO (Nivel 4)</h2>
+                <div style="font-family: monospace; font-size: 0.85rem; color: #64748b; margin-bottom: 10px;">Vector: [1 | 0 | 1 | 1 | 0]</div>
+                <div style="border-top: 1px solid #1e293b; padding-top: 10px; font-size: 0.85rem; color: #cbd5e1;">
+                    SETUN EMA: Estado 1 | Tendencia: Estable
+                </div>
+            </div>
+
+            <!-- 4. RED DE CONOCIMIENTO -->
+            <div style="background: #0f172a; border-left: 4px solid #10b981; padding: 15px; border-radius: 8px; margin-bottom: 15px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.5);">
+                <div style="font-size: 0.75rem; color: #94a3b8; margin-bottom: 8px;">🌐 RED DE CONOCIMIENTO (CDN)</div>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.85rem;">
+                    <span style="color: #10b981; background: rgba(16,185,129,0.1); padding: 2px 8px; border-radius: 4px;">✅ Wikiquote</span>
+                    <span style="color: #10b981; background: rgba(16,185,129,0.1); padding: 2px 8px; border-radius: 4px;">✅ Gutenberg</span>
+                    <span style="color: #10b981; background: rgba(16,185,129,0.1); padding: 2px 8px; border-radius: 4px;">✅ Stanford</span>
+                    <span style="color: #10b981; background: rgba(16,185,129,0.1); padding: 2px 8px; border-radius: 4px;">✅ Wikipedia</span>
+                    <span style="color: #f59e0b; background: rgba(245,158,11,0.1); padding: 2px 8px; border-radius: 4px;">⚠️ Fallback</span>
+                </div>
+            </div>
+
+            <!-- 5. EFICIENCIA -->
+            <div style="background: #0f172a; border-left: 4px solid #ef4444; padding: 15px; border-radius: 8px; margin-bottom: 15px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.5);">
+                <div style="font-size: 0.75rem; color: #94a3b8; margin-bottom: 8px;">⚡ EFICIENCIA DEL SISTEMA</div>
+                <div style="display: flex; justify-content: space-around; text-align: center; font-size: 0.9rem; font-weight: bold;">
+                    <div style="color: #ce422b;">40/40<br><span style="font-size: 0.65rem; color: #94a3b8;">Func WASM</span></div>
+                    <div style="color: #10b981;">0ms<br><span style="font-size: 0.65rem; color: #94a3b8;">Tiempo Rust</span></div>
+                    <div style="color: #3b82f6;">50x<br><span style="font-size: 0.65rem; color: #94a3b8;">Velocidad</span></div>
+                </div>
+            </div>
+
+        </div>
+        <div class="analysis-title"><i class="fas fa-comment-dots"></i><span><div id="filosofoOutput" style="display:none;"></div>
+El Filósofo dice...</span></div>
+            <div class="analysis-badge" id="analysisB
+<div style="display: flex; flex-direction: column; gap: 15px; margin-top: 15px;"><div style="background: #0f172a; border-left: 4px solid #10b981; padding: 15px; border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.5);">
             <div style="font-size: 0.75rem; color: #94a3b8; margin-bottom: 8px;">🌐 RED DE CONOCIMIENTO (CDN)</div>
 <div style="background: #0f172a; border-left: 4px solid #ef4444; padding: 15px; border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.5);">
             <div style="font-size: 0.75rem; color: #94a3b8; margin-bottom: 8px;">⚡ EFICIENCIA DEL SISTEMA</div></div>
