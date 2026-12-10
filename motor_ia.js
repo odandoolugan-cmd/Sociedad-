@@ -1028,7 +1028,7 @@ async function llamarIAConContexto(prompt, temaBusqueda = '') {
         Diagnostico.log(`🧠 Activando FALLBACK IA (motivo: ${e.message})`, 'warn');
         
         const cd = document.getElementById('analysisContent');
-        if (cd) cd.innerHTML = `<div style="text-align:center;padding:1rem;color:#c9a53b;"><span class="loading-spinner-small"></span> 🧠 Fallback IA: rehumanizando con Datamuse + LanguageTool…</div>`;
+        cd.innerHTML = `<div style="text-align:center;padding:1rem;color:#c9a53b;"><span class="loading-spinner-small"></span> 🧠 Fallback IA: rehumanizando con Datamuse + LanguageTool…</div>`;
         
         let datosFallback = { filosofos: [], frases: [], libros: [], articulos: [], bio: null };
         try {
@@ -1191,7 +1191,7 @@ function actualizarWidgets(texto) {
     document.getElementById('ultraTiempo').textContent = Math.round(rustWASM.stats.tiempo) + 'ms';
     FallbackIA.actualizarUI();
     const cascadaWidget = document.getElementById('cascadaWidget');
-    if (cascadaWidget) cascadaWidget.innerHTML = `🔄 Fallback IA: 🦀 WASM → 💡 Datamuse → 📖 Wordnik → ✏️ LanguageTool · ✅ Activo`;
+    cascadaWidget.innerHTML = `🔄 Fallback IA: 🦀 WASM → 💡 Datamuse → 📖 Wordnik → ✏️ LanguageTool · ✅ Activo`;
 }
 
 // ═══════════════════════════════════════════════════════════
