@@ -1087,7 +1087,7 @@ window.seleccionarFilosofoIA = async function(nombre) {
 
 async function consultarFilosofo(nombre) {
     procesando = false; ocupado = false;
-    procesando = true; ocupado = true;
+    procesando = false; // Desactivado temporalmente para forzar arranque ocupado = true;
     
     cd = document.getElementById('analysisContent');
     const badge = document.getElementById('analysisBadge');
@@ -1128,7 +1128,7 @@ document.getElementById('searchBtn').onclick = async () => {
         ocupado = false;
     }
     
-    procesando = true;
+    procesando = false; // Desactivado temporalmente para forzar arranque
     ocupado = true;
     
     const tipo = document.getElementById('analysisType').value;
@@ -1222,7 +1222,7 @@ document.getElementById('btnLiderazgo').onclick = () => herramientaFilosofica('L
 
 async function herramientaFilosofica(titulo, tema) {
     procesando = false; ocupado = false;
-    procesando = true; ocupado = true;
+    procesando = false; // Desactivado temporalmente para forzar arranque ocupado = true;
     showToast(`⏳ ${titulo}...`);
     actualizarProgress(10);
     const resultado = await llamarIAConContexto(`Análisis filosófico sobre ${tema}`, tema);
@@ -1320,7 +1320,7 @@ async function ejecutarAnalisisAutomatico() {
         return;
     }
     
-    procesando = true;
+    procesando = false; // Desactivado temporalmente para forzar arranque
     ocupado = true;
     
     cd = document.getElementById('analysisContent');
