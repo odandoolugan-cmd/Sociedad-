@@ -1368,10 +1368,15 @@ async function init() {
     await rustWASM.cargar();
     actualizarProgress(20);
 
-    Promise.allSettled([
-        gutenbergAPI.buscarLibros('philosophy'),
-        wikiquoteAPI.obtenerFrases('Aristóteles'),
-        agentReach.buscar('filosofía')
+    // 🛡️ Timeout para evitar que Gutenberg bloquee todo
+    const timeout = new Promise(resolve => setTimeout(resolve, 3000));
+    Promise.race([
+        Promise.allSettled([
+            gutenbergAPI.buscarLibros('philosophy').catch(() => null),
+            wikiquoteAPI.obtenerFrases('Aristóteles').catch(() => null),
+            agentReach.buscar('filosofía').catch(() => null)
+        ]),
+        timeout
     ]).then(() => actualizarProgress(80));
 
     document.getElementById('metricSabios').textContent = filosofosAPI.totalFilosofos;
