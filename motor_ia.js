@@ -1394,29 +1394,3 @@ async function init() {
 
 init();
 
-<script type="module">
-import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { VRButton } from 'three/addons/webxr/VRButton.js';
-let vrScene, vrCamera, vrRenderer, vrControls, vrActive = false;
-const container = document.getElementById('vrContainer');
-function initVR() {
-    if (!container) return; container.innerHTML = '';
-    vrScene = new THREE.Scene(); vrScene.background = new THREE.Color(0x1a2a1f);
-    vrCamera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 1000); vrCamera.position.set(6, 2.5, 8);
-    vrRenderer = new THREE.WebGLRenderer({ antialias: true }); vrRenderer.setSize(container.clientWidth, container.clientHeight); vrRenderer.xr.enabled = true;
-    container.appendChild(vrRenderer.domElement); container.appendChild(VRButton.createButton(vrRenderer));
-    vrControls = new OrbitControls(vrCamera, vrRenderer.domElement); vrControls.enableDamping = true;
-    vrScene.add(new THREE.AmbientLight(0x404030));
-    const dl = new THREE.DirectionalLight(0xfff0c0, 1.2); dl.position.set(5, 10, 7); vrScene.add(dl);
-    const floor = new THREE.Mesh(new THREE.PlaneGeometry(18, 18), new THREE.MeshStandardMaterial({ color: 0x2a3a2a })); floor.rotation.x = -Math.PI / 2; floor.position.y = -1; vrScene.add(floor);
-    for (let a = 0; a < Math.PI * 2; a += Math.PI / 6) {
-        const col = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.45, 2.5, 12), new THREE.MeshStandardMaterial({ color: 0xc9a53b }));
-        col.position.set(Math.cos(a) * 5.5, 0.2, Math.sin(a) * 5.5); vrScene.add(col);
-    }
-    function animate() { requestAnimationFrame(animate); vrControls.update(); vrRenderer.render(vrScene, vrCamera); }
-    animate();
-    vrActive = true;
-}
-document.getElementById('vrModeBtn').addEventListener('click', () => { document.getElementById('normalMode').style.display = 'none'; document.getElementById('vrMode').classList.add('active'); if (!vrActive) setTimeout(initVR, 100); });
-document.getElementById('closeVrBtn').addEventListener('click', () => { document.getElementById('vrMode').classList.remove('active'); document.getElementById('normalMode').style.display = 'block'; });
