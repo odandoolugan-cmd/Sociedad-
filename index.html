@@ -434,7 +434,30 @@
 
         </div>
         <div class="analysis-title"><i class="fas fa-comment-dots"></i><span><div id="filosofoOutput" style="display:none;"></div>
-El Filósofo dice...</span></div>
+
+    <div style="text-align: center; margin: 20px;">
+        <button id="btnForzarAnalisis" style="background: #ef4444; color: white; padding: 15px 30px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 1rem; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
+            🚨 FORZAR ANÁLISIS MANUAL
+        </button>
+    </div>
+    <script>
+        document.getElementById('btnForzarAnalisis').addEventListener('click', async () => {
+            console.log('🚨 Forzando análisis manual...');
+            try {
+                if (typeof ejecutarAnalisisAutomatico === 'function') {
+                    await ejecutarAnalisisAutomatico();
+                    console.log('✅ Análisis completado');
+                } else {
+                    console.error('❌ La función ejecutarAnalisisAutomatico no existe');
+                    alert('La función de análisis no está disponible');
+                }
+            } catch (e) {
+                console.error('❌ Error al forzar análisis:', e);
+                alert('Error: ' + e.message);
+            }
+        });
+    </script>
+    El Filósofo dice...</span></div>
             <div class="analysis-badge" id="analysisB
 <div style="display: flex; flex-direction: column; gap: 15px; margin-top: 15px;"><div style="background: #0f172a; border-left: 4px solid #10b981; padding: 15px; border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.5);">
             <div style="font-size: 0.75rem; color: #94a3b8; margin-bottom: 8px;">🌐 RED DE CONOCIMIENTO (CDN)</div>
