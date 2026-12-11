@@ -23,11 +23,11 @@
     // 2. Quotable API (citas de filósofos)
     async function obtenerCitaAleatoria() {
         try {
-            const response = await fetch('https://api.quotable.io/random?tags=philosophy');
+            const response = await fetch('https://zenquotes.io/api/random');
             const data = await response.json();
-            return { texto: data.content, autor: data.author };
+            return { texto: data[0].q, autor: data[0].a };
         } catch (e) {
-            console.warn("Quotable no disponible:", e.message);
+            console.warn("ZenQuotes no disponible:", e.message);
             return null;
         }
     }
