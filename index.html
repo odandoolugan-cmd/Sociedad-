@@ -214,14 +214,27 @@
     </div>
 
     <div class="status-bars-container">
-        <div class="core-status-bar">
-            <span class="lbl">🧬 Core 403M:</span>
-            <span class="item"><strong id="coreStatus" class="ok">⏳ Iniciando…</strong></span>
-            <span class="item">🤖 Agentes: <strong id="coreAgentes">5</strong></span>
-            <span class="item">📡 Consultas: <strong id="coreConsultas">0</strong></span>
-            <span class="item">📚 Temas: <strong id="coreTemas">0</strong></span>
-            <span class="item">🔄 Evoluciones: <strong id="coreEvoluciones">0</strong></span>
+        
+        <div class="core-status-bar" style="display: flex; flex-direction: column; gap: 8px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; width: 100%;">
+                <span class="lbl">🧬 Core 403M:</span>
+                <span class="item"><strong id="coreStatus" class="ok"> ⏳ Iniciando…</strong></span>
+                <span class="item">🤖 Agentes: <strong id="coreAgentes">5</strong></span>
+                <span class="item">📡 Consultas: <strong id="coreConsultas">0</strong></span>
+                <span class="item">📚 Temas: <strong id="coreTemas">0</strong></span>
+                <span class="item">🔄 Evoluciones: <strong id="coreEvoluciones">0</strong></span>
+            </div>
+            
+            <!-- NUEVA FILA DE CDNs -->
+            <div style="padding-top: 8px; border-top: 1px solid #334155; display: flex; gap: 6px; flex-wrap: wrap; font-size: 0.65rem; justify-content: center; width: 100%;">
+                <span style="color: #10b981; background: rgba(16,185,129,0.1); padding: 2px 6px; border-radius: 4px;">🌐 OpenLib</span>
+                <span style="color: #10b981; background: rgba(16,185,129,0.1); padding: 2px 6px; border-radius: 4px;">📖 WikiQ</span>
+                <span style="color: #10b981; background: rgba(16,185,129,0.1); padding: 2px 6px; border-radius: 4px;">🔬 Stanford</span>
+                <span style="color: #10b981; background: rgba(16,185,129,0.1); padding: 2px 6px; border-radius: 4px;">🧠 Semantic</span>
+                <span style="color: #10b981; background: rgba(16,185,129,0.1); padding: 2px 6px; border-radius: 4px;">🌐 Wikipedia</span>
+            </div>
         </div>
+        
         <div class="ar-status-bar">
             <span class="lbl">🔌 Agent-Reach:</span>
             <span class="item"><strong id="arStatus" class="ok">⏳ Iniciando…</strong></span>
