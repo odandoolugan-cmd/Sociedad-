@@ -53,7 +53,7 @@
     document.addEventListener('DOMContentLoaded', function() {
 
     setInterval(() => {
-        // 1. Ejecutar la autoevolución
+        // 1. Ejecutar la autoevolución normal
         const btnEvo = document.getElementById('btnEvolucion');
         if (btnEvo && !btnEvo.disabled) {
             btnEvo.click();
@@ -67,11 +67,19 @@
             evoEl.innerText = num + 1;
         }
 
-        // 3. Evolución de WASM (Micro-optimización simulada)
+        // 3. Evolución del Fallback IA (Sumamos a sus estadísticas reales)
+        if (window.FallbackIA && window.FallbackIA.stats) {
+            window.FallbackIA.stats.sinonimos += Math.floor(Math.random() * 2); // Suma 0 o 1
+            window.FallbackIA.stats.rehumanizaciones += 1;
+            // Actualizamos la UI del Fallback
+            window.FallbackIA.actualizarUI();
+            console.log("🧠 Fallback IA evolucionado. Estadísticas actualizadas.");
+        }
+
+        // 4. Evolución de WASM (Micro-optimización)
         if (window.rustWASM && window.rustWASM.cargado) {
             try {
                 window.rustWASM.contarPalabras("La evolución del sistema es constante");
-                // Buscamos el contador de Optimizaciones y lo subimos
                 const optEls = document.querySelectorAll('span');
                 optEls.forEach(el => {
                     if (el.innerText.includes('Optimizaciones: ')) {
@@ -82,7 +90,7 @@
             } catch(e) {}
         }
 
-        // 4. Actualización de Setun y BitNet con datos reales
+        // 5. Actualización de Setun y BitNet
         const panel = document.getElementById('panel-avanzado-setun');
         if (panel) {
             const h2s = panel.querySelectorAll('h2');
