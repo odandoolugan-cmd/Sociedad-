@@ -185,6 +185,28 @@
         .loading-spinner-small { display: inline-block; width: 12px; height: 12px; border: 2px solid rgba(255,255,255,0.3); border-top-color: #c9a53b; border-radius: 50%; animation: spin 0.6s linear infinite; margin-right: 6px; vertical-align: middle; }
         @media (max-width: 700px) { .container { padding: 1rem; } .header h1 { font-size: 1.8rem; } .widget-container { grid-template-columns: 1fr; } .connector-metrics { grid-template-columns: 1fr 1fr; } }
     </style>
+
+<style>
+    /* Forzar que el contenedor principal no tenga límites de ancho */
+    .analysis-container, #analysisContent {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        overflow-x: hidden !important;
+    }
+    /* Ajustar los márgenes para que no se salga de la pantalla */
+    body, html {
+        overflow-x: hidden !important;
+        margin: 0;
+        padding: 0;
+    }
+    /* Asegurar que el texto se rompa correctamente */
+    #analysisContent * {
+        word-wrap: break-word !important;
+        overflow-wrap: break-word !important;
+        white-space: normal !important;
+    }
+</style>
 </head>
 <body>
 
