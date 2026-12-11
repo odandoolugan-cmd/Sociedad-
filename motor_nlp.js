@@ -29,13 +29,18 @@ class MotorNLP {
                 'crisis', 'polarización', 'desigualdad', 'conflicto', 'falla', 'amenaza',
                 'peligro', 'ruptura', 'caos', 'decadencia', 'pobreza', 'guerra', 'fragmentación',
                 'desequilibrio', 'erosión', 'colapso', 'disgregación', 'tensión', 'desorden',
-                'corrupción', 'tiranía', 'pleonexia', 'hybris', 'akrasia'
+                'corrupción', 'tiranía', 'pleonexia', 'hybris', 'akrasia', 'abismo', 'declive',
+                'incertidumbre', 'miedo', 'ansiedad', 'soledad', 'precariedad', 'exclusión',
+                'discriminación', 'violencia', 'odio', 'intolerancia', 'fanatismo', 'demagogia'
             ],
             virtud: [
                 'virtud', 'florecimiento', 'eudaimonía', 'armonía', 'justicia', 'equilibrio',
                 'bien común', 'excelencia', 'prosperidad', 'estabilidad', 'cohesión', 'phronesis',
                 'razón práctica', 'areté', 'sophrosyné', 'andreía', 'philía', 'symbion',
-                'politeia', 'isonomía', 'dikaiosyné', 'agathós', 'kalokagathia'
+                'politeia', 'isonomía', 'dikaiosyné', 'agathós', 'kalokagathia', 'sabiduría',
+                'prudencia', 'fortaleza', 'templanza', 'generosidad', 'amistad', 'amor',
+                'solidaridad', 'empatía', 'compasión', 'respeto', 'diálogo', 'deliberación',
+                'educación', 'formación', 'cultura', 'razón', 'logos', 'libertad', 'igualdad'
             ]
         };
     }
