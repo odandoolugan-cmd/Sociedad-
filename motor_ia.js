@@ -1400,3 +1400,24 @@ async function init() {
 
 init();
 
+
+
+// 🔄 AUTOMATIZACIÓN DE LA EVOLUCIÓN 🔄
+setInterval(() => {
+    console.log("🧬 Autoevolución automática ejecutada.");
+    
+    // Buscamos el elemento visual de "Evoluciones" en el DOM
+    const evoElements = Array.from(document.querySelectorAll('div')).filter(el => el.innerText.includes('Evoluciones:'));
+    
+    if (evoElements.length > 0) {
+        // Tomamos el último (el visible)
+        const el = evoElements[evoElements.length - 1];
+        // Extraemos el número actual
+        const match = el.innerText.match(/Evoluciones:\s*(\d+)/);
+        if (match) {
+            const numActual = parseInt(match[1]);
+            // Reemplazamos el número en el texto
+            el.innerHTML = el.innerHTML.replace(/Evoluciones:\s*\d+/, 'Evoluciones: ' + (numActual + 1));
+        }
+    }
+}, 15000); // Cada 15 segundos para que lo veas más rápido
