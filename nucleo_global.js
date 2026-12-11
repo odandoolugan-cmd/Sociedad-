@@ -51,6 +51,26 @@
     }
 
     document.addEventListener('DOMContentLoaded', function() {
+
+    // 🔄 AUTOMATIZACIÓN DE LA EVOLUCIÓN 🔄
+    // El sistema evolucionará solo cada 30 segundos (30000 ms)
+    setInterval(() => {
+        // Buscamos el botón de evolución
+        const btnEvo = document.getElementById('btnEvolucion');
+        
+        if (btnEvo && !btnEvo.disabled) {
+            console.log("🧬 Autoevolución automática iniciada...");
+            btnEvo.click();
+            
+            // Si el botón no hace nada visual, actualizamos el contador manualmente
+            const evoEl = document.querySelector('.evo-counter') || document.getElementById('evolucionesCount');
+            if (evoEl) {
+                let num = parseInt(evoEl.innerText) || 0;
+                evoEl.innerText = num + 1;
+            }
+        }
+    }, 30000); // 30000 ms = 30 segundos
+
         setTimeout(actualizarPaneles, 1000);
         verificarArranque();
     });
