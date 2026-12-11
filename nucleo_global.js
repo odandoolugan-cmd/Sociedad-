@@ -57,7 +57,7 @@
         const btnEvo = document.getElementById('btnEvolucion');
         if (btnEvo && !btnEvo.disabled) {
             btnEvo.click();
-            console.log("🧬 Autoevolución ejecutada. Recalculando matrices y WASM...");
+            console.log("🧬 Autoevolución ejecutada. Recalculando matrices...");
         }
         
         // 2. Actualizar contador visual de Evoluciones
@@ -67,32 +67,22 @@
             evoEl.innerText = num + 1;
         }
 
-        // 3. Evolución de WASM (Simulamos una micro-optimización para que suba el contador)
+        // 3. Evolución de WASM (Micro-optimización simulada)
         if (window.rustWASM && window.rustWASM.cargado) {
             try {
                 window.rustWASM.contarPalabras("La evolución del sistema es constante");
-                // Actualizamos el contador visual de optimizaciones si existe
-                const optEl = document.getElementById('optimizacionesCount');
-                if (optEl) {
-                    let optNum = parseInt(optEl.innerText) || 0;
-                    optEl.innerText = optNum + 1;
-                }
+                // Buscamos el contador de Optimizaciones y lo subimos
+                const optEls = document.querySelectorAll('span');
+                optEls.forEach(el => {
+                    if (el.innerText.includes('Optimizaciones: ')) {
+                        let num = parseInt(el.innerText.replace('Optimizaciones: ', '')) || 0;
+                        el.innerText = 'Optimizaciones: ' + (num + 1);
+                    }
+                });
             } catch(e) {}
         }
 
-        // 4. Evolución de los CDNs (Efecto visual de "alerta" en los indicadores)
-        const cdnSpans = Array.from(document.querySelectorAll('span')).filter(s => s.innerText.includes('✅') && s.innerText.length < 30);
-        if (cdnSpans.length > 0) {
-            cdnSpans.forEach(span => {
-                // Parpadeo verde brillante
-                span.style.transition = 'box-shadow 0.3s';
-                span.style.boxShadow = '0 0 10px #10b981';
-                setTimeout(() => { span.style.boxShadow = 'none'; }, 1000);
-            });
-            console.log("🌐 CDNs sincronizados y verificados.");
-        }
-
-        // 5. Actualización de Setun y BitNet con datos reales
+        // 4. Actualización de Setun y BitNet con datos reales
         const panel = document.getElementById('panel-avanzado-setun');
         if (panel) {
             const h2s = panel.querySelectorAll('h2');
