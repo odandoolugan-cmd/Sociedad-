@@ -234,6 +234,30 @@
         padding-right: 0 !important;
     }
 </style>
+
+<style id="anti-cortes-css">
+    /* Forzar que TODOS los divs principales respeten el ancho */
+    body, html {
+        overflow-x: hidden !important;
+        max-width: 100vw !important;
+    }
+    .container, .main-container, .analysis-container, #analysisContent {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+        box-sizing: border-box !important;
+        overflow-x: hidden !important;
+    }
+    #analysisContent p, #analysisContent div {
+        word-wrap: break-word !important;
+        overflow-wrap: break-word !important;
+        word-break: break-word !important;
+        hyphens: auto !important;
+    }
+</style>
 </head>
 <body>
 
