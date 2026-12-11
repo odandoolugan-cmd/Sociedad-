@@ -1,0 +1,9 @@
+{
+  "wikiquote": true,
+  "gutenberg": true,
+  "stanford": true,
+  "wikipedia": true,
+  "semantic": true,
+  "fallback": true,
+  "ultima_actualizacion": "2026-12-11T15:00:00Z"
+}

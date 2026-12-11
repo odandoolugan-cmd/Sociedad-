@@ -1,0 +1,8 @@
+{
+  "intervalo_ms": 15000,
+  "consenso_base": 50,
+  "virtud_peso": 3,
+  "crisis_peso": 3,
+  "nivel_minimo": 2,
+  "nivel_maximo": 5
+}
