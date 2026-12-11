@@ -100,9 +100,62 @@
         crearBotonIdioma();
     });
 
+
+    // Observar cambios en el DOM para traducir textos dinámicos
+    function observarDinamicos() {
+        const observer = new MutationObserver(() => {
+            // Traducir el consenso si existe
+            const consensoEl = Array.from(document.querySelectorAll('h2')).find(el => 
+                el.innerText.includes('CONSENSO') || el.innerText.includes('CONSENSUS')
+            );
+            if (consensoEl && traducciones.consenso) {
+                const textoOriginal = consensoEl.innerText;
+                const textoTraducido = traducirDinamico(textoOriginal);
+                if (textoOriginal !== textoTraducido) {
+                    consensoEl.innerText = textoTraducido;
+                }
+            }
+        });
+        
+        observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+    }
+    
+    // Iniciar observador después de cargar
+    setTimeout(observarDinamicos, 2000);
+
     // Exponer función para que otros módulos puedan traducir textos dinámicos
+    
+    // Traducir un texto dinámico (ej: "CONSENSO ALTO (83%)")
+    function traducirDinamico(texto) {
+        if (!traducciones) return texto;
+        
+        // Traducir "CONSENSO [ESTADO] ([%])"
+        if (texto.includes('CONSENSO')) {
+            const match = texto.match(/CONSENSO\s*(\w+)\s*\((\d+)%\)/);
+            if (match) {
+                const estado = match[1];
+                const porcentaje = match[2];
+                // Buscar la traducción del estado
+                const estadoKey = estado.toLowerCase();
+                const estadoTraducido = traducciones[estadoKey] || estado;
+                return `${traducciones.consenso || 'CONSENSO'} ${estadoTraducido} (${porcentaje}%)`;
+            }
+        }
+        
+        // Traducir "Calidad: 88%"
+        if (texto.includes('Calidad:')) {
+            const match = texto.match(/Calidad:\s*(\d+)%/);
+            if (match) {
+                return `${traducciones.calidad || 'Calidad'}: ${match[1]}%`;
+            }
+        }
+        
+        return texto;
+    }
+
     window.i18n = {
         t: (key) => traducciones[key] || key,
+        td: (texto) => traducirDinamico(texto),
         getIdioma: () => idiomaActual,
         cambiarIdioma: (idioma) => cargarTraducciones(idioma)
     };
