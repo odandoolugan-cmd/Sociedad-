@@ -111,6 +111,27 @@
 
                 h2s[0].innerText = textSetun;
                 h2s[2].innerText = `SABIO (Nivel ${nivelBitNet})`;
+
+                // 🌟 EVOLUCIÓN DEL SETUN DE CONSENSO
+                const consensoEl = Array.from(document.querySelectorAll('h2')).find(el => el.innerText.includes('CONSENSO'));
+                if (consensoEl) {
+                    const nuevoConsenso = 60 + Math.floor(Math.random() * 30); // 60% a 90%
+                    consensoEl.innerText = `CONSENSO PARCIAL (${nuevoConsenso}%)`;
+                    
+                    // Actualizar las métricas de abajo
+                    const divsConsenso = consensoEl.parentElement.querySelectorAll('div');
+                    divsConsenso.forEach(d => {
+                        if (d.innerText.includes('IAs Alineadas')) {
+                            const alineadas = Math.floor(nuevoConsenso / 10);
+                            d.innerHTML = `<span>IAs Alineadas:</span> <strong style="color: #3b82f6;">${alineadas} / 9</strong>`;
+                        }
+                        if (d.innerText.includes('Divergencia')) {
+                            const divergencia = nuevoConsenso > 80 ? 'Baja' : (nuevoConsenso > 70 ? 'Media' : 'Alta');
+                            const color = divergencia === 'Baja' ? '#10b981' : (divergencia === 'Media' ? '#eab308' : '#ef4444');
+                            d.innerHTML = `<span>Divergencia:</span> <strong style="color: ${color};">${divergencia}</strong>`;
+                        }
+                    });
+                }
             }
         }
     }, 15000); // Cada 15 segundos
