@@ -1,51 +1,38 @@
-// 🤝 CONEXIÓN FILOSÓFICA DEL SETUN DE CONSENSO
+// 🤝 CONEXIÓN FILOSÓFICA DEL SETUN DE CONSENSO (Usando MotorNLP)
 (function() {
-    console.log("🤝 Módulo de Consenso Filosófico cargado.");
+    console.log("🤝 Módulo de Consenso Filosófico (con MotorNLP) cargado.");
 
     function actualizarConsenso() {
-        // 1. Buscamos el contenedor del Consenso
         const consensoEl = Array.from(document.querySelectorAll('h2')).find(el => el.innerText.includes('CONSENSO'));
         if (!consensoEl) return;
 
-        // 2. Leemos el texto del Filósofo
         const textoFilosofo = document.getElementById('analysisContent')?.innerText || "";
-        if (textoFilosofo.length < 100) return; // Si no hay texto suficiente, no hacemos nada
+        if (textoFilosofo.length < 100) return;
 
-        // 3. Diccionarios de palabras
-        const palabrasCrisis = ['crisis', 'polarización', 'desigualdad', 'conflicto', 'falla', 'amenaza', 'peligro', 'ruptura', 'caos', 'decadencia', 'pobreza', 'guerra', 'fragmentación', 'desequilibrio'];
-        const palabrasVirtud = ['virtud', 'florecimiento', 'eudaimonía', 'armonía', 'justicia', 'equilibrio', 'bien común', 'excelencia', 'prosperidad', 'estabilidad', 'cohesión', 'phronesis', 'razón práctica', 'excelencia'];
+        // Si el MotorNLP está disponible, lo usamos
+        if (!window.MotorNLP) {
+            console.warn("⚠️ MotorNLP no disponible todavía.");
+            return;
+        }
 
-        // 4. Contamos
-        let countCrisis = 0;
-        let countVirtud = 0;
-        const textoLower = textoFilosofo.toLowerCase();
+        const desglose = window.MotorNLP.analizar(textoFilosofo);
         
-        palabrasCrisis.forEach(p => { if (textoLower.includes(p)) countCrisis++; });
-        palabrasVirtud.forEach(p => { if (textoLower.includes(p)) countVirtud++; });
-
-        // 5. Calculamos el Consenso
-        let consenso = 50; // Base
-        consenso += (countVirtud * 4); // Cada virtud suma 4%
-        consenso -= (countCrisis * 4); // Cada crisis resta 4%
-        
-        consenso = Math.max(10, Math.min(99, consenso));
-
-        // 6. Actualizamos la UI
-        const estado = consenso > 65 ? 'ALTO' : (consenso > 40 ? 'PARCIAL' : 'CRÍTICO');
-        const color = consenso > 65 ? '#10b981' : (consenso > 40 ? '#eab308' : '#ef4444');
+        // Actualizar UI
+        const estado = desglose.sentimiento.veredicto;
+        const consenso = desglose.sentimiento.consenso;
+        const color = estado === 'ALTO' ? '#10b981' : (estado === 'PARCIAL' ? '#eab308' : '#ef4444');
         
         consensoEl.innerText = `CONSENSO ${estado} (${consenso}%)`;
         consensoEl.style.color = color;
 
-        // 7. Actualizamos las métricas de abajo
         const divsConsenso = consensoEl.parentElement.querySelectorAll('div');
         divsConsenso.forEach(d => {
             if (d.innerText.includes('Acuerdo')) {
-                const acuerdo = consenso > 65 ? 'Alto' : (consenso > 40 ? 'Medio' : 'Bajo');
+                const acuerdo = estado === 'ALTO' ? 'Alto' : (estado === 'PARCIAL' ? 'Medio' : 'Bajo');
                 d.innerHTML = `<span>Acuerdo Semántico:</span> <strong style="color: ${color};">${acuerdo}</strong>`;
             }
             if (d.innerText.includes('Divergencia')) {
-                const divergencia = consenso > 65 ? 'Baja' : (consenso > 40 ? 'Media' : 'Alta');
+                const divergencia = estado === 'ALTO' ? 'Baja' : (estado === 'PARCIAL' ? 'Media' : 'Alta');
                 d.innerHTML = `<span>Divergencia:</span> <strong style="color: ${color};">${divergencia}</strong>`;
             }
             if (d.innerText.includes('IAs Alineadas')) {
@@ -54,9 +41,11 @@
             }
         });
 
-        console.log(`🤝 Consenso Filosófico actualizado: ${estado} (${consenso}%) | Virtudes: ${countVirtud}, Crisis: ${countCrisis}`);
+        // Mostrar en consola los datos extraídos
+        console.log(`🧠 NLP: Filósofos [${desglose.filosofos.join(', ')}] | Libros [${desglose.libros.slice(0, 3).join(', ')}] | Virtudes ${desglose.sentimiento.virtud} vs Crisis ${desglose.sentimiento.crisis}`);
+        console.log(`🤝 Consenso Filosófico: ${estado} (${consenso}%) en ${desglose.metadatos.tiempo_proceso_ms}ms`);
     }
 
-    // Ejecutamos la actualización cada 5 segundos para mantenerlo en vivo
+    // Ejecutar cada 5 segundos para mantener el consenso vivo
     setInterval(actualizarConsenso, 5000);
 })();
