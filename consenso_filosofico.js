@@ -44,6 +44,30 @@
         // Mostrar en consola los datos extraídos
         console.log(`🧠 NLP: Filósofos [${desglose.filosofos.join(', ')}] | Libros [${desglose.libros.slice(0, 3).join(', ')}] | Virtudes ${desglose.sentimiento.virtud} vs Crisis ${desglose.sentimiento.crisis}`);
         console.log(`🤝 Consenso Filosófico: ${estado} (${consenso}%) en ${desglose.metadatos.tiempo_proceso_ms}ms`);
+
+        // 🎨 Colorear los CDNs de la cabecera del Filósofo
+        const header = document.querySelector('.analysis-header');
+        if (header) {
+            const cdnSpans = Array.from(header.querySelectorAll('span')).filter(s => 
+                s.innerText.includes('OpenLib') || s.innerText.includes('WikiQ') || s.innerText.includes('Stanford') || s.innerText.includes('Semantic') || s.innerText.includes('Wikipedia')
+            );
+            
+            cdnSpans.forEach(span => {
+                if (estado === 'ALTO') {
+                    span.style.color = '#10b981';
+                    span.style.background = 'rgba(16,185,129,0.1)';
+                    span.style.boxShadow = '0 0 5px #10b981';
+                } else if (estado === 'CRÍTICO') {
+                    span.style.color = '#ef4444';
+                    span.style.background = 'rgba(239,68,68,0.1)';
+                    span.style.boxShadow = '0 0 5px #ef4444';
+                } else {
+                    span.style.color = '#eab308';
+                    span.style.background = 'rgba(234,179,8,0.1)';
+                    span.style.boxShadow = '0 0 5px #eab308';
+                }
+            });
+        }
     }
 
     // Ejecutar cada 5 segundos para mantener el consenso vivo
