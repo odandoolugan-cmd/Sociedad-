@@ -23,11 +23,26 @@
     // 2. Quotable API (citas de filósofos)
     async function obtenerCitaAleatoria() {
         try {
-            const response = await fetch('https://zenquotes.io/api/random');
+            // Usamos la API de Wikiquote (CORS abierto)
+            const url = 'https://es.wikiquote.org/w/api.php?action=query&list=random&rnnamespace=0&rnlimit=1&format=json&origin=*';
+            const response = await fetch(url);
             const data = await response.json();
-            return { texto: data[0].q, autor: data[0].a };
+            const titulo = data.query.random[0].title;
+            
+            // Ahora obtenemos el extracto de esa página
+            const url2 = `https://es.wikiquote.org/w/api.php?action=query&prop=extracts&titles=${encodeURIComponent(titulo)}&format=json&origin=*&explaintext=1`;
+            const response2 = await fetch(url2);
+            const data2 = await response2.json();
+            const pages = data2.query.pages;
+            const extracto = pages[Object.keys(pages)[0]].extract || '';
+            
+            // Buscamos una cita en el extracto
+            const lineas = extracto.split('\n').filter(l => l.includes('«') || l.includes('"'));
+            const cita = lineas[0] || 'La sabiduría comienza con el asombro.';
+            
+            return { texto: cita.substring(0, 200), autor: titulo };
         } catch (e) {
-            console.warn("ZenQuotes no disponible:", e.message);
+            console.warn("Wikiquote no disponible:", e.message);
             return null;
         }
     }
