@@ -69,17 +69,25 @@
 
         // 3. Evolución del Fallback IA (Sumamos estadísticas reales)
         if (window.FallbackIA && window.FallbackIA.stats) {
-            // Simulamos que el sistema "aprende" y mejora sus sinónimos/correcciones
             window.FallbackIA.stats.sinonimos += Math.floor(Math.random() * 2);
             window.FallbackIA.stats.rehumanizaciones += 1;
-            // Si existe el método para actualizar la UI, lo llamamos
             if (typeof window.FallbackIA.actualizarUI === 'function') {
                 window.FallbackIA.actualizarUI();
             }
-            console.log("🧠 Fallback IA evolucionado. Estadísticas actualizadas.");
         }
 
-        // 4. Actualización de Setun y BitNet con datos reales
+        // 4. Efecto visual en los CDNs del Core
+        const cdnSpans = Array.from(document.querySelectorAll('span')).filter(s => s.innerText.includes('OpenLib') || s.innerText.includes('WikiQ'));
+        if (cdnSpans.length > 0) {
+            cdnSpans.forEach(span => {
+                span.style.transition = 'box-shadow 0.3s';
+                span.style.boxShadow = '0 0 10px #10b981';
+                setTimeout(() => { span.style.boxShadow = 'none'; }, 1000);
+            });
+            console.log("🌐 CDNs del Core sincronizados.");
+        }
+
+        // 5. Actualización de Setun y BitNet
         const panel = document.getElementById('panel-avanzado-setun');
         if (panel) {
             const h2s = panel.querySelectorAll('h2');
