@@ -1,6 +1,21 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+
+    <script>
+    // 🔇 SILENCIADOR_WASM (Oculta advertencias de Rust y Gutenberg)
+    (function() {
+        const originalWarn = console.warn;
+        console.warn = function(...args) {
+            if (args[0] && typeof args[0] === 'string') {
+                if (args[0].includes('deprecated parameters')) return;
+                if (args[0].includes('Gutenberg error')) return;
+            }
+            originalWarn.apply(console, args);
+        };
+    })();
+    </script>
+    
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
     <meta name="referrer" content="no-referrer-when-downgrade">
