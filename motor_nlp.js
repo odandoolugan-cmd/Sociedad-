@@ -2,6 +2,17 @@
 // No depende de APIs externas, todo el procesamiento es local
 
 class MotorNLP {
+    async cargarDiccionarioExtendido() {
+        try {
+            const resp = await fetch('./data/diccionario_nlp_extendido.json');
+            const dicc = await resp.json();
+            this.diccionario = dicc;
+            console.log("📚 Diccionario NLP extendido cargado:", Object.keys(dicc).length, "categorías.");
+        } catch (e) {
+            console.warn("⚠️ No se pudo cargar el diccionario extendido, usando el interno.");
+        }
+    }
+
     constructor() {
         // Diccionarios base
         this.diccionario = {
@@ -101,4 +112,5 @@ class MotorNLP {
 
 // Instancia global
 window.MotorNLP = new MotorNLP();
+window.MotorNLP.cargarDiccionarioExtendido();
 console.log('🧠 Motor NLP local cargado. Listo para analizar textos.');

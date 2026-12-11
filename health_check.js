@@ -6,7 +6,18 @@
         'WikiQ': 'https://es.wikiquote.org/w/api.php?action=query&format=json&meta=siteinfo',
         'OpenLib': 'https://openlibrary.org/search.json?q=philosophy&limit=1',
         'Stanford': 'https://es.wikipedia.org/w/api.php?action=query&format=json&meta=siteinfo',
-        'Semantic': 'https://api.semanticscholar.org/graph/v1/paper/search?query=philosophy&limit=1'
+        'Semantic': 'https://api.semanticscholar.org/graph/v1/paper/search?query=philosophy&limit=1',
+        'Wikipedia': 'https://es.wikipedia.org/w/api.php?action=query&format=json&meta=siteinfo',
+        'Wikidata': 'https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q42&format=json',
+        'Gutendex': 'https://gutendex.com/books?search=philosophy',
+        'OpenAlex': 'https://api.openalex.org/works?search=philosophy&per-page=1',
+        'Crossref': 'https://api.crossref.org/works?query=philosophy&rows=1',
+        'PhilPapers': 'https://philpapers.org/',
+        'SEP': 'https://plato.stanford.edu/',
+        'IEP': 'https://iep.utm.edu/',
+        'Archive': 'https://archive.org/advancedsearch.php?q=philosophy&output=json&rows=1',
+        'PubMed': 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=philosophy&retmode=json',
+        'ArXiv': 'https://export.arxiv.org/api/query?search_query=all:philosophy&max_results=1'
     };
 
     async function checkHealth() {
