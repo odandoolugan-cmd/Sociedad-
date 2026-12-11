@@ -500,44 +500,44 @@ class WikiquoteAPI {
 class GutenbergAPI {
     constructor() { this.totalLibros = 0; }
     async buscarLibros(tema = 'philosophy') {
-        try {
-            document.getElementById('booksStatus').textContent = '⏳';
-            const url = `https://gutendex.com/books?search=${encodeURIComponent(tema)}`;
-            const r = await fetchConTimeout(url, {}, 15000);
-            if (!r.ok) throw new Error(`HTTP ${r.status}`);
-            const data = await r.json();
-            const libros = (data.results || []).slice(0, 10).map(l => ({
-                id: l.id, titulo: l.title, autores: l.authors?.map(a => a.name).join(', ') || 'Anónimo',
-                idioma: l.languages?.join(', '), url: `https://www.gutenberg.org/ebooks/${l.id}`
-            }));
-            this.totalLibros += libros.length;
-            document.getElementById('ultraLibros').textContent = this.totalLibros;
-            document.getElementById('booksStatus').textContent = `✅ ${this.totalLibros}`;
-            Diagnostico.log(`Gutenberg: ${libros.length} libros`, 'ok');
-            return { libros, total: libros.length };
-        } catch (e) {
-            Diagnostico.log(`Gutenberg error: ${e.message}`, 'warn');
-            const fb = [
-                { titulo: 'Ética a Nicómaco', autores: 'Aristóteles', idioma: 'es', url: 'https://www.gutenberg.org/ebooks/8438' },
-                { titulo: 'La República', autores: 'Platón', idioma: 'es', url: 'https://www.gutenberg.org/ebooks/1497' },
-                { titulo: 'Meditaciones', autores: 'Marco Aurelio', idioma: 'es', url: 'https://www.gutenberg.org/ebooks/2680' },
-                { titulo: 'Crítica de la razón pura', autores: 'Kant', idioma: 'es', url: 'https://www.gutenberg.org/ebooks/4280' },
-                { titulo: 'Así habló Zaratustra', autores: 'Nietzsche', idioma: 'es', url: 'https://www.gutenberg.org/ebooks/7205' }
-            ];
-            this.totalLibros += fb.length;
-            document.getElementById('ultraLibros').textContent = this.totalLibros;
-            document.getElementById('booksStatus').textContent = `✅ ${this.totalLibros} (fb)`;
-            return { libros: fb, total: fb.length };
-        }
-    }
-    formatear(resultado) {
-        let html = `<h3 style="color:#34d399;">📚 LIBROS CLÁSICOS (${resultado.total})</h3><div style="max-height:60vh;overflow-y:auto;margin-top:10px;">`;
-        resultado.libros.forEach((l, i) => {
-            html += `<div class="book-item"><div class="titulo">${i + 1}. ${l.titulo}</div><div class="meta">✍️ ${l.autores} · 🌐 ${l.idioma}</div>${l.url ? `<a href="${l.url}" target="_blank" style="font-size:0.65rem;color:#34d399;margin-top:4px;display:inline-block;">📖 Leer gratis</a>` : ''}</div>`;
-        });
-        html += `</div>`;
-        return html;
-    }
+        try { 
+            document.getElementById('booksStatus').textContent = '⏳'; 
+            // Usamos Open Library API
+            const url = `https://openlibrary.org/search.json?q=${encodeURIComponent(tema)}&limit=10`;
+            const r = await fetchConTimeout(url, {}, 8000); 
+            if (!r.ok) throw new Error(`HTTP ${r.status}`); 
+            const data = await r.json(); 
+            const libros = (data.docs || []).slice(0, 10).map(l => ({ 
+                id: l.key.replace('/works/', ''), 
+                titulo: l.title, 
+                autores: l.author_name?.join(', ') || 'Anónimo', 
+                idioma: l.language?.join(', ') || 'en', 
+                url: `https://openlibrary.org${l.key}` 
+            })); 
+            this.totalLibros += libros.length; 
+            document.getElementById('ultraLibros').textContent = this.totalLibros; 
+            document.getElementById('booksStatus').textContent = `✅ ${this.totalLibros}`; 
+            Diagnostico.log(`Open Library: ${libros.length} libros`, 'ok'); 
+            return { libros, total: libros.length }; 
+        } catch (e) { 
+            Diagnostico.log(`Open Library error: ${e.message}`, 'warn'); 
+            const fb = [ 
+                { titulo: 'Ética a Nicómaco', autores: 'Aristóteles', idioma: 'es', url: 'https://openlibrary.org/works/OL151878W' }, 
+                { titulo: 'La República', autores: 'Platón', idioma: 'es', url: 'https://openlibrary.org/works/OL151881W' }
+            ]; 
+            this.totalLibros += fb.length; 
+            document.getElementById('ultraLibros').textContent = this.totalLibros; 
+            document.getElementById('booksStatus').textContent = `✅ ${this.totalLibros} (fb)`; 
+            return { libros: fb, total: fb.length }; 
+        } 
+    } 
+    formatear(resultado) { 
+        let html = `\n📚 LIBROS CLÁSICOS (${resultado.total})\n`; 
+        resultado.libros.forEach((l, i) => { 
+            html += `\n${i + 1}. ${l.titulo}\n✍️ ${l.autores} · 🌐 ${l.idioma}\n${l.url ? `📖 Leer gratis` : ''}\n`; 
+        }); 
+        return html; 
+    } 
 }
 
 // ═══════════════════════════════════════════════════════════
