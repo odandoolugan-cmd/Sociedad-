@@ -31,7 +31,11 @@
                     if (crisis > virtud) tipo = 'crisis';
                     else if (virtud > crisis) tipo = 'virtud';
                     
-                    const dict = window.DICCIONARIO_FALLBACK[tipo];
+                    // Obtener el idioma actual
+                    const idiomaActual = window.i18n ? window.i18n.getIdioma() : 'es';
+                    // Seleccionar el diccionario por idioma
+                    const diccIdioma = window.DICCIONARIO_FALLBACK[idiomaActual] || window.DICCIONARIO_FALLBACK;
+                    const dict = diccIdioma[tipo] || diccIdioma.equilibrio;
                     if (dict) {
                         const nuevoTexto = `
                             <div style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.6;">

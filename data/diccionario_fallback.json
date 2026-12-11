@@ -1,0 +1,51 @@
+{
+  "crisis": {
+    "apertura": "Saludos, discípulo. El análisis revela una polis en tensión: las sombras de la crisis se ciernen sobre la comunidad.",
+    "desarrollo": "La fragmentación y la polarización amenazan el bien común. Es necesario recuperar la phronesis para evitar el colapso.",
+    "conclusion": "La virtud exige coraje para enfrentar la decadencia. Solo mediante la acción prudente podremos superar este estado de crisis."
+  },
+  "virtud": {
+    "apertura": "Saludos, discípulo. La polis florece: el análisis destaca la armonía y la excelencia en la comunidad.",
+    "desarrollo": "La eudaimonía se manifiesta en la justicia y la cooperación. La phronesis guía las decisiones hacia el bien común.",
+    "conclusion": "La sabiduría nos invita a perseverar en la virtud. Este es un camino hacia el florecimiento colectivo."
+  },
+  "equilibrio": {
+    "apertura": "Saludos, discípulo. El análisis muestra una polis en equilibrio: luces y sombras se entrelazan.",
+    "desarrollo": "La comunidad oscila entre la crisis y la virtud. Es necesario discernir el justo medio en cada decisión.",
+    "conclusion": "La sabiduría práctica nos llama a buscar la armonía. Ni el exceso ni la carencia, sino el equilibrio."
+  },
+  "en": {
+    "crisis": {
+      "apertura": "Greetings, disciple. The analysis reveals a polis in tension: the shadows of crisis loom over the community.",
+      "desarrollo": "Fragmentation and polarization threaten the common good. It is necessary to recover phronesis to avoid collapse.",
+      "conclusion": "Virtue demands courage to face decadence. Only through prudent action can we overcome this state of crisis."
+    },
+    "virtud": {
+      "apertura": "Greetings, disciple. The polis flourishes: the analysis highlights harmony and excellence in the community.",
+      "desarrollo": "Eudaimonia manifests in justice and cooperation. Phronesis guides decisions toward the common good.",
+      "conclusion": "Wisdom invites us to persevere in virtue. This is a path toward collective flourishing."
+    },
+    "equilibrio": {
+      "apertura": "Greetings, disciple. The analysis shows a polis in balance: lights and shadows intertwine.",
+      "desarrollo": "The community oscillates between crisis and virtue. It is necessary to discern the golden mean in each decision.",
+      "conclusion": "Practical wisdom calls us to seek harmony. Neither excess nor deficiency, but balance."
+    }
+  },
+  "pt": {
+    "crisis": {
+      "apertura": "Saudações, discípulo. A análise revela uma polis em tensão: as sombras da crise pairam sobre a comunidade.",
+      "desarrollo": "A fragmentação e a polarização ameaçam o bem comum. É necessário recuperar a phronesis para evitar o colapso.",
+      "conclusion": "A virtude exige coragem para enfrentar a decadência. Somente através da ação prudente poderemos superar este estado de crise."
+    },
+    "virtud": {
+      "apertura": "Saudações, discípulo. A polis floresce: a análise destaca a harmonia e a excelência na comunidade.",
+      "desarrollo": "A eudaimonia se manifesta na justiça e na cooperação. A phronesis guia as decisões em direção ao bem comum.",
+      "conclusion": "A sabedoria nos convida a perseverar na virtude. Este é um caminho para o florescimento coletivo."
+    },
+    "equilibrio": {
+      "apertura": "Saudações, discípulo. A análise mostra uma polis em equilíbrio: luzes e sombras se entrelaçam.",
+      "desarrollo": "A comunidade oscila entre a crise e a virtude. É necessário discernir o justo meio em cada decisão.",
+      "conclusion": "A sabedoria prática nos chama a buscar a harmonia. Nem excesso nem carência, mas equilíbrio."
+    }
+  }
+}
