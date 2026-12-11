@@ -207,6 +207,33 @@
         white-space: normal !important;
     }
 </style>
+
+<style>
+    /* Forzar ancho total sin importar qué */
+    .analysis-container, #analysisContent, .analysis-header {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        box-sizing: border-box !important;
+    }
+    #analysisContent {
+        padding: 10px 5px !important;
+        word-wrap: break-word !important;
+        overflow-wrap: break-word !important;
+        white-space: normal !important;
+        text-align: justify !important;
+    }
+    /* Evitar que la página se desplace a los lados */
+    body, html {
+        overflow-x: hidden !important;
+    }
+    /* Quitar margen extra de la tarjeta principal */
+    .main-container, .container {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+</style>
 </head>
 <body>
 
