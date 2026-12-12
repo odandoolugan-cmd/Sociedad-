@@ -15,7 +15,7 @@
             return;
         }
 
-        const observer = new MutationObserver(() => {
+        const observer = new MutationObserver(async () => {
             const textoActual = target.innerText;
             
             // Si el texto contiene la advertencia de Fallback
@@ -35,6 +35,36 @@
                     const idiomaActual = window.i18n ? window.i18n.getIdioma() : 'es';
                     // Seleccionar el diccionario por idioma
                     const diccIdioma = window.DICCIONARIO_FALLBACK[idiomaActual] || window.DICCIONARIO_FALLBACK;
+                    
+                    // 🧠 Intentar generar texto con el modelo local de Hugging Face
+                    if (window.generarTextoLocal) {
+                        try {
+                            console.log('🧠 Intentando generar texto con el modelo local...');
+                            const textoLocal = await window.generarTextoLocal(
+                                'Genera un análisis filosófico sobre ' + (document.getElementById('paisSeleccionado')?.value || 'la sociedad') + ' en el estilo de Aristóteles, mencionando virtudes y crisis.'
+                            );
+                            
+                            if (textoLocal && textoLocal.length > 50) {
+                                const nuevoTexto = `
+                                    <div style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.6;">
+                                        ${textoLocal}
+                                        <hr style="border-color: #334155; margin: 15px 0;">
+                                        <p style="font-size: 0.8rem; color: #94a3b8;">
+                                            🧠 Generado por el modelo local (Qwen 0.5B desde Hugging Face)
+                                            <br>📊 Análisis basado en ${desglose.filosofos.length} filósofos, ${desglose.libros.length} libros y ${desglose.articulos.length} artículos.
+                                        </p>
+                                    </div>
+                                `;
+                                target.innerHTML = nuevoTexto;
+                                console.log('✅ Texto generado por el modelo local.');
+                                return; // No usar el diccionario si el modelo funcionó
+                            }
+                        } catch (e) {
+                            console.warn('⚠️ Error con el modelo local, usando diccionario:', e.message);
+                        }
+                    }
+                    
+                    // Si el modelo local falla, usar el diccionario JSON
                     const dict = diccIdioma[tipo] || diccIdioma.equilibrio;
                     if (dict) {
                         const nuevoTexto = `

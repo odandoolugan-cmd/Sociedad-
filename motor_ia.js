@@ -967,6 +967,67 @@ async function generarFallbackFilosofico(prompt, datos = {}) {
 // ═══════════════════════════════════════════════════════════
 // LLAMADA IA CON TIMEOUT DURO Y FALLBACK GARANTIZADO
 // ═══════════════════════════════════════════════════════════
+
+// 🧠 Cargar el modelo local desde Hugging Face (odando/qwen-0.5b-onnx)
+let modeloLocalCargado = null;
+let modeloLocalPromise = null;
+
+async function cargarModeloLocal() {
+    if (modeloLocalCargado) return modeloLocalCargado;
+    if (modeloLocalPromise) return modeloLocalPromise;
+    
+    modeloLocalPromise = (async () => {
+        try {
+            console.log('📥 Cargando modelo desde Hugging Face (odando/qwen-0.5b-onnx)...');
+            const { pipeline } = await import('https://cdn.jsdelivr.net/npm/@xenova/transformers@2.15.0');
+            
+            const generator = await pipeline(
+                'text-generation',
+                'odando/qwen-0.5b-onnx',
+                {
+                    quantized: true,
+                    progress_callback: (progress) => {
+                        if (progress.status === 'progress') {
+                            console.log('📥 Descargando modelo:', Math.round(progress.progress) + '%');
+                        }
+                    }
+                }
+            );
+            
+            console.log('✅ Modelo local cargado desde Hugging Face');
+            modeloLocalCargado = generator;
+            return generator;
+        } catch (e) {
+            console.warn('⚠️ No se pudo cargar el modelo local:', e.message);
+            return null;
+        }
+    })();
+    
+    return modeloLocalPromise;
+}
+
+async function generarTextoLocal(prompt) {
+    const generator = await cargarModeloLocal();
+    if (!generator) return null;
+    
+    try {
+        console.log('🧠 Generando texto con el modelo local...');
+        const result = await generator(prompt, {
+            max_new_tokens: 200,
+            temperature: 0.7,
+            do_sample: true
+        });
+        return result[0].generated_text;
+    } catch (e) {
+        console.warn('⚠️ Error generando texto local:', e.message);
+        return null;
+    }
+}
+
+window.generarTextoLocal = generarTextoLocal;
+window.cargarModeloLocal = cargarModeloLocal;
+
+
 async function llamarIAConContexto(prompt, temaBusqueda = '') {
     console.log('🎯 llamarIAConContexto iniciado:', temaBusqueda);
     
