@@ -5,11 +5,27 @@
     // 1. Wikipedia API (definiciones y biografías)
     async function buscarWikipedia(tema) {
         try {
-            const url = `https://es.wikipedia.org/w/api.php?action=query&prop=extracts&titles=${encodeURIComponent(tema)}&format=json&origin=*&explaintext=1`;
-            const resp = await fetch(url);
-            const data = await resp.json();
-            const pages = data.query.pages;
-            return pages[Object.keys(pages)[0]].extract || '';
+            // 1. Primero buscamos el ID de la página
+            const searchUrl = `https://es.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(tema)}&format=json&origin=*`;
+            const searchResp = await fetch(searchUrl);
+            const searchData = await searchResp.json();
+            
+            if (!searchData.query?.search?.length) {
+                throw new Error('No se encontraron resultados');
+            }
+            
+            const pageId = searchData.query.search[0].pageid;
+            
+            // 2. Ahora obtenemos el extracto con el ID
+            const extractUrl = `https://es.wikipedia.org/w/api.php?action=query&prop=extracts&pageids=${pageId}&format=json&origin=*&explaintext=1`;
+            const extractResp = await fetch(extractUrl);
+            const extractData = await extractResp.json();
+            
+            const pages = extractData.query.pages;
+            const extracto = pages[pageId]?.extract || '';
+            
+            // 3. Limitar el extracto a 1000 caracteres
+            return extracto.substring(0, 1000) + (extracto.length > 1000 ? '...' : '');
         } catch (e) {
             console.warn("Wikipedia no disponible:", e.message);
             return '';
