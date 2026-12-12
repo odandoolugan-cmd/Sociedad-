@@ -73,12 +73,31 @@ class MotorNLP {
     }
 
     // 🎭 Calcular sentimiento
+    
+    // 🔌 Calcular bonus basado en los datos de la Polis
+    calcularBonusPolis() {
+        let bonus = 0;
+        if (window.DATOS_POLIS) {
+            const d = window.DATOS_POLIS;
+            if (d.clima && d.clima !== 'N/A') {
+                const temp = parseFloat(d.clima);
+                if (temp >= 10 && temp <= 25) bonus += 5;
+            }
+            if (d.repos && d.repos > 0) bonus += 3;
+            if (d.cripto && d.cripto !== 'N/A') {
+                const precio = parseFloat(d.cripto.replace(/[^0-9.]/g, ''));
+                if (precio > 40000) bonus += 2;
+            }
+        }
+        return bonus;
+    }
+
     calcularSentimiento(texto) {
         const textoLower = texto.toLowerCase();
         const countCrisis = this.diccionario.crisis.filter(p => textoLower.includes(p)).length;
         const countVirtud = this.diccionario.virtud.filter(p => textoLower.includes(p)).length;
         
-        let consenso = 50 + (countVirtud * 3) - (countCrisis * 3);
+        let consenso = 50 + (countVirtud * 3) - (countCrisis * 3) + this.calcularBonusPolis();
         consenso = Math.max(10, Math.min(99, consenso));
         
         const veredicto = consenso > 65 ? 'ALTO' : (consenso > 40 ? 'PARCIAL' : 'CRÍTICO');

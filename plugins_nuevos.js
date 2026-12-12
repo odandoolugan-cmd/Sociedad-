@@ -104,6 +104,19 @@
         };
 
         console.log('📊 Datos de la Polis:', window.DATOS_POLIS);
+        
+        // Actualizar el DOM si el panel existe
+        const climaEl = document.getElementById('polisClima');
+        const criptoEl = document.getElementById('polisCripto');
+        const recetaEl = document.getElementById('polisReceta');
+        const reposEl = document.getElementById('polisRepos');
+        
+        if (climaEl) climaEl.textContent = window.DATOS_POLIS.clima;
+        if (criptoEl) criptoEl.textContent = window.DATOS_POLIS.cripto;
+        if (recetaEl) recetaEl.textContent = window.DATOS_POLIS.receta;
+        if (reposEl) reposEl.textContent = window.DATOS_POLIS.repos;
+        
+        console.log('✅ Panel de datos de la Polis actualizado.');
     }
 
     // Exponer globalmente
