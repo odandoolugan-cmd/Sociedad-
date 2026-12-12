@@ -5,33 +5,21 @@
     // 1. OpenLibrary API (libros y autores)
     async function buscarLibrosOpenLibrary(query) {
         try {
-            // 1. Buscamos libros con más campos
-            const url = `https://openlibrary.org/search.json?q=${encodeURIComponent(query)}&limit=5&fields=key,title,author_name,first_publish_year,cover_i,edition_count,subject,ia,ebook_access`;
+            const url = `https://openlibrary.org/search.json?q=${encodeURIComponent(query)}&limit=5&fields=key,title,author_name,first_publish_year,cover_i,edition_count,subject,ia`;
             const resp = await fetch(url);
             const data = await resp.json();
             
-            if (!data.docs || data.docs.length === 0) {
-                throw new Error('No se encontraron libros');
-            }
+            if (!data.docs || data.docs.length === 0) throw new Error('No se encontraron libros');
 
-            // 2. Mapeamos los resultados con datos enriquecidos
-            const libros = data.docs.map(l => ({
+            return data.docs.map(l => ({
                 titulo: l.title || 'Sin título',
                 autores: l.author_name?.join(', ') || 'Anónimo',
                 año: l.first_publish_year || 'N/A',
-                // Portada (si existe)
                 portada: l.cover_i ? `https://covers.openlibrary.org/b/id/${l.cover_i}-M.jpg` : null,
-                // Número de ediciones
-                ediciones: l.edition_count || 0,
-                // Temas principales
                 temas: (l.subject || []).slice(0, 3),
-                // Acceso al libro (si está en Internet Archive)
                 urlLectura: l.ia?.[0] ? `https://archive.org/details/${l.ia[0]}` : null,
-                // Clave de OpenLibrary para más info
                 key: l.key
             }));
-
-            return libros;
         } catch (e) {
             console.warn("OpenLibrary no disponible:", e.message);
             return [];

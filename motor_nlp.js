@@ -87,6 +87,15 @@ class MotorNLP {
     }
 
     // 🚀 Analizar un texto completo
+    
+    // Enriquecer el análisis con datos externos
+    enriquecerConDatosPolis(desglose) {
+        if (window.DATOS_POLIS) {
+            desglose.datosPolis = window.DATOS_POLIS;
+        }
+        return desglose;
+    }
+
     analizar(textoBruto) {
         const inicio = performance.now();
         const texto = this.limpiar(textoBruto);
