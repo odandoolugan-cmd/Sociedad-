@@ -1,0 +1,58 @@
+name: Convertir Qwen 3B a ONNX
+
+on:
+  workflow_dispatch:
+
+jobs:
+  convertir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout del repo
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Instalar dependencias
+        run: |
+          pip install --upgrade pip
+          pip install optimum[onnxruntime] transformers onnxruntime huggingface_hub
+
+      - name: Descargar y convertir el modelo
+        run: |
+          python -c "
+          from optimum.onnxruntime import ORTModelForCausalLM
+          from transformers import AutoTokenizer
+
+          print('📥 Cargando el modelo...')
+          model = ORTModelForCausalLM.from_pretrained('Qwen/Qwen2.5-3B-Instruct', export=True)
+          print('✅ Modelo convertido a ONNX')
+          model.save_pretrained('./ia/qwen-3b/onnx')
+
+          tokenizer = AutoTokenizer.from_pretrained('Qwen/Qwen2.5-3B-Instruct')
+          tokenizer.save_pretrained('./ia/qwen-3b/onnx')
+          print('✅ Tokenizer guardado')
+          "
+
+      - name: Cuantizar el modelo (Q4)
+        run: |
+          python -c "
+          from optimum.onnxruntime import ORTQuantizer
+          from optimum.onnxruntime.configuration import AutoQuantizationConfig
+
+          quantizer = ORTQuantizer.from_pretrained('./ia/qwen-3b/onnx')
+          qconfig = AutoQuantizationConfig.avx2(is_static=False, per_channel=True)
+          quantizer.quantize(save_dir='./ia/qwen-3b/onnx-q4', quantization_config=qconfig)
+          print('✅ Modelo cuantizado a Q4')
+          "
+
+      - name: Subir el modelo a un Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: qwen-3b-onnx
+          path: ./ia/qwen-3b/onnx-q4/
+          retention-days: 7
