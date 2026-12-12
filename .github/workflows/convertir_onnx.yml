@@ -2,6 +2,8 @@ name: Convertir Qwen 3B a ONNX
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
 
 jobs:
   convertir:
