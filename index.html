@@ -655,5 +655,32 @@ function mostrarModal(titulo, contenido) {
 <script src="i18n.js"></script>
 <script src="plugins_extra.js"></script>
 <script src="plugins_avanzados.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    setTimeout(() => {
+        // Buscar el botón de libros
+        const btnLibros = Array.from(document.querySelectorAll('button')).find(b => 
+            b.innerText.includes('LIBROS CLÁSICOS')
+        );
+        
+        if (btnLibros) {
+            btnLibros.addEventListener('click', async () => {
+                console.log("📚 Buscando libros en Open Library...");
+                if (window.PluginsAvanzados && window.PluginsAvanzados.buscarLibrosOpenLibrary) {
+                    const libros = await window.PluginsAvanzados.buscarLibrosOpenLibrary('filosofía clásica');
+                    if (libros.length > 0) {
+                        window.PluginsAvanzados.mostrarLibrosEnPanel(libros);
+                        console.log(`📚 Se encontraron ${libros.length} libros.`);
+                    } else {
+                        alert('No se encontraron libros. Intenta de nuevo.');
+                    }
+                }
+            });
+        }
+    }, 3000);
+});
+</script>
+
 </body>
 </html>
