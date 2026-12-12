@@ -130,6 +130,11 @@
     };
 
     // Ejecutar enriquecimiento cada 5 minutos
+    // Ejecutar al inicio (después de 3 segundos)
     setTimeout(enriquecerNLP, 3000);
+    
+    // Actualizar cada 5 minutos (300000 ms)
     setInterval(enriquecerNLP, 300000);
+    
+    console.log("🔄 Datos de la Polis se actualizarán cada 5 minutos.");
 })();
