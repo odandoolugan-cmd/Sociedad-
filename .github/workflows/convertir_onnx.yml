@@ -31,11 +31,11 @@ jobs:
           from transformers import AutoTokenizer
 
           print('📥 Cargando el modelo...')
-          model = ORTModelForCausalLM.from_pretrained('Qwen/Qwen2.5-3B-Instruct', export=True)
+          model = ORTModelForCausalLM.from_pretrained('Qwen/Qwen2.5-1.5B-Instruct', export=True)
           print('✅ Modelo convertido a ONNX')
           model.save_pretrained('./ia/qwen-3b/onnx')
 
-          tokenizer = AutoTokenizer.from_pretrained('Qwen/Qwen2.5-3B-Instruct')
+          tokenizer = AutoTokenizer.from_pretrained('Qwen/Qwen2.5-1.5B-Instruct')
           tokenizer.save_pretrained('./ia/qwen-3b/onnx')
           print('✅ Tokenizer guardado')
           "
