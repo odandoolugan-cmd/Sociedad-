@@ -1002,8 +1002,9 @@ async function cargarModeloLocal() {
 
             const generator = await pipeline(
                 "text-generation",
-                "onnx-community/Qwen2.5-0.5B-Instruct",
+                "MagmaStudios/VERO-Mini-V3-ONNX",
                 {
+                    device: "wasm",
                     dtype: "q4",
                     progress_callback: (progress) => {
                         if (progress.status === "progress") {
