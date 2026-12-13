@@ -984,7 +984,7 @@ async function generarFallbackFilosofico(prompt, datos = {}) {
 // LLAMADA IA CON TIMEOUT DURO Y FALLBACK GARANTIZADO
 // ═══════════════════════════════════════════════════════════
 
-// 🧠 Cargar el modelo local desde Hugging Face (odando/qwen-0.5b-onnx)
+// 🧠 Cargar el modelo local desde Hugging Face (onnx-community/Qwen2.5-0.5B-Instruct)
 let modeloLocalCargado = null;
 let modeloLocalPromise = null;
 
@@ -995,22 +995,24 @@ async function cargarModeloLocal() {
     modeloLocalPromise = (async () => {
         try {
             console.log('📥 Cargando modelo desde Hugging Face (odando/qwen-0.5b-onnx)...');
-            const { pipeline } = await import('https://cdn.jsdelivr.net/npm/@xenova/transformers@2.15.0');
-            
+            // Transformers.js v3 (soporta Qwen2.5)
+            const { pipeline, env } = await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2");
+            env.allowLocalModels = false;
+            env.useBrowserCache = true;
+
             const generator = await pipeline(
-                'text-generation',
-                'odando/qwen-0.5b-onnx',
+                "text-generation",
+                "onnx-community/Qwen2.5-0.5B-Instruct",
                 {
-                    quantized: true,
+                    dtype: "q4",
                     progress_callback: (progress) => {
-                        if (progress.status === 'progress') {
-                            console.log('📥 Descargando modelo:', Math.round(progress.progress) + '%');
+                        if (progress.status === "progress") {
+                            console.log("📥 Descargando modelo:", Math.round(progress.progress) + "%");
                         }
                     }
                 }
             );
-            
-            console.log('✅ Modelo local cargado desde Hugging Face');
+            console.log("✅ Modelo local cargado desde Hugging Face");
             modeloLocalCargado = generator;
             return generator;
         } catch (e) {
