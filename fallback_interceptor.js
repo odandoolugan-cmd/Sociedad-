@@ -24,7 +24,7 @@
             const textoActual = target.innerText;
             
             // Si el texto contiene la advertencia de Fallback
-            if ((textoActual.includes('MODO FALLBACK IA INTELIGENTE') || textoActual.includes('WASM Rust') || textoActual.includes('Fallback IA')) && !window.fallbackYaProcesado) {
+            if (((textoActual.includes('MODO FALLBACK IA INTELIGENTE') || textoActual.includes('WASM Rust') || textoActual.includes('Fallback IA')) || textoActual.includes('WASM Rust') || textoActual.includes('Fallback IA')) && !window.fallbackYaProcesado) {
                 window.fallbackYaProcesado = true;
                 console.log("🤖 Fallback detectado. Intentando usar el modelo local...");
                 
