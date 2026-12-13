@@ -861,6 +861,22 @@ function generarResumenExtendidoFilosofia(datos) {
 // ============================================
 
 async function generarFallbackFilosofico(prompt, datos = {}) {
+
+    // 🧠 Intentar generar texto con el modelo local de Hugging Face
+    if (window.generarTextoLocal) {
+        try {
+            console.log('🧠 Intentando generar texto con el modelo local...');
+            const textoLocal = await window.generarTextoLocal(
+                'Genera un análisis filosófico sobre ' + (document.getElementById('paisSeleccionado')?.value || 'la sociedad') + ' en el estilo de Aristóteles, mencionando virtudes y crisis.'
+            );
+            if (textoLocal && textoLocal.length > 50) {
+                return textoLocal;
+            }
+        } catch (e) {
+            console.warn('⚠️ Error con el modelo local:', e.message);
+        }
+    }
+    
     // 🔥 APLICAR FALLBACK INTELIGENTE
     console.log('🧹 Aplicando fallback inteligente a Filosofía...');
     
