@@ -1,30 +1,33 @@
-// 🤖 INTERCEPTOR DE FALLBACK (Sin tocar motor_ia.js)
+// 🤖 INTERCEPTOR DE FALLBACK (Versión corregida sin observer)
 (function() {
     console.log("🤖 Interceptor de Fallback IA cargado.");
-
+    
     function interceptar() {
-        // Esperamos a que el diccionario esté disponible
+        // Esperar a que el diccionario esté disponible
         if (!window.DICCIONARIO_FALLBACK) {
             setTimeout(interceptar, 1000);
             return;
         }
-
+        
         const target = document.getElementById('analysisContent');
         if (!target) {
             setTimeout(interceptar, 1000);
             return;
         }
-
         
-        // Usar setInterval para detectar el fallback (más robusto que MutationObserver)
+        // Usar setInterval para detectar el fallback
         setInterval(async () => {
             const target = document.getElementById('analysisContent');
             if (!target) return;
             
             const textoActual = target.innerText;
             
-            // Si el texto contiene la advertencia de Fallback
-            if (((textoActual.includes('MODO FALLBACK IA INTELIGENTE') || textoActual.includes('WASM Rust') || textoActual.includes('Fallback IA')) || textoActual.includes('WASM Rust') || textoActual.includes('Fallback IA')) && !window.fallbackYaProcesado) {
+            // Detectar fallback por múltiples indicadores
+            const esFallback = textoActual.includes('MODO FALLBACK IA INTELIGENTE') || 
+                              textoActual.includes('WASM Rust') || 
+                              textoActual.includes('Fallback IA');
+            
+            if (esFallback && !window.fallbackYaProcesado) {
                 window.fallbackYaProcesado = true;
                 console.log("🤖 Fallback detectado. Intentando usar el modelo local...");
                 
@@ -48,6 +51,7 @@
                             `;
                             target.innerHTML = nuevoTexto;
                             console.log('✅ Texto generado por el modelo local.');
+                            setTimeout(() => { window.fallbackYaProcesado = false; }, 10000);
                             return;
                         }
                     } catch (e) {
@@ -90,11 +94,8 @@
                 setTimeout(() => { window.fallbackYaProcesado = false; }, 10000);
             }
         }, 2000);
-
-
-        observer.observe(target, { childList: true, subtree: true });
     }
-
+    
     document.addEventListener('DOMContentLoaded', () => {
         setTimeout(interceptar, 3000);
     });
