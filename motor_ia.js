@@ -35,10 +35,8 @@ const IA_PROVEEDORES = [
     { nombre: 'Google Gemini', url: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent', key: 'AQ.Ab8RN6Ly5QrNa2RWh65DS_PRM_AMDE7E_52VaHe1FcdJcurvgw', modelos: ['gemini-2.0-flash'], color: '#4285F4', tipo: 'google' },
 
     // ── Proveedores sin Key (ecosistema global) ──
-    { nombre: 'Kilo Code', url: 'https://api.kilo.ai/api/gateway/chat/completions', key: 'unused', modelos: ['kilo-auto/free', 'nvidia/nemotron-3-ultra-550b-a55b:free', 'nvidia/nemotron-3.5-lightning:free'], color: '#10B981' },
-    { nombre: 'ch.at', url: 'https://ch.at/v1/chat/completions', key: 'unused', modelos: ['gpt-4o'], color: '#F59E0B' },
-    { nombre: 'BlockRun', url: 'https://blockrun.ai/api/v1/chat/completions', key: 'unused', modelos: ['nvidia/gpt-oss-120b', 'nvidia/deepseek-v4-flash', 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning'], color: '#EC4899' },
-    { nombre: 'OVH', url: 'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions', key: 'unused', modelos: ['Meta-Llama-3_3-70B-Instruct'], color: '#3B82F6' },
+    // ── KeylessAI (sin key, sin registro, failover automático) ──
+    { nombre: 'KeylessAI', url: 'https://keylessai.thryx.workers.dev/v1/chat/completions', key: 'not-needed', modelos: ['gpt-4o', 'gpt-4o-mini'], color: '#10B981' }
 ];
 
 const PAIS_FIJO = 'Alemania';
