@@ -1,5 +1,24 @@
 // 🤖 INTERCEPTOR DE FALLBACK (Versión corregida sin observer)
 (function() {
+    // 🌐 Cargar diccionario desde CDN con fallback local
+    const DICCIONARIO_CDN_URL = 'https://cdn.jsdelivr.net/gh/odandoolugan-cmd/Sociedad-@main/data/diccionario_fallback.json';
+    let diccionarioCargado = null;
+    
+    async function cargarDiccionario() {
+        if (diccionarioCargado) return diccionarioCargado;
+        try {
+            const res = await fetch(DICCIONARIO_CDN_URL);
+            if (!res.ok) throw new Error('CDN ' + res.status);
+            diccionarioCargado = await res.json();
+            console.log('✅ Diccionario cargado desde CDN');
+            return diccionarioCargado;
+        } catch (e) {
+            console.warn('⚠️ CDN falló, usando diccionario local:', e.message);
+            diccionarioCargado = window.DICCIONARIO_FALLBACK || {};
+            return diccionarioCargado;
+        }
+    }
+
     console.log("🤖 Interceptor de Fallback IA cargado.");
     
     function interceptar() {
@@ -70,7 +89,8 @@
                     else if (virtud > crisis) tipo = 'virtud';
                     
                     const idiomaActual = window.i18n ? window.i18n.getIdioma() : 'es';
-                    const diccIdioma = window.DICCIONARIO_FALLBACK[idiomaActual] || window.DICCIONARIO_FALLBACK;
+                    const dicc = await cargarDiccionario();
+                    const diccIdioma = dicc[idiomaActual] || dicc;
                     const dict = diccIdioma[tipo] || diccIdioma.equilibrio;
                     
                     if (dict) {
