@@ -989,6 +989,10 @@ let modeloLocalCargado = null;
 let modeloLocalPromise = null;
 
 async function cargarModeloLocal() {
+    // ⚠️ Modelo local deshabilitado: RAM insuficiente en el dispositivo
+    console.log("⚠️ Modelo local deshabilitado (RAM insuficiente). Usando fallback JSON.");
+    return null;
+
     if (modeloLocalCargado) return modeloLocalCargado;
     if (modeloLocalPromise) return modeloLocalPromise;
     
