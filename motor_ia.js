@@ -35,8 +35,8 @@ const IA_PROVEEDORES = [
     { nombre: 'Google Gemini', url: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent', key: 'AQ.Ab8RN6Ly5QrNa2RWh65DS_PRM_AMDE7E_52VaHe1FcdJcurvgw', modelos: ['gemini-2.0-flash'], color: '#4285F4', tipo: 'google' },
 
     // ── Proveedores sin Key (ecosistema global) ──
-    // ── KeylessAI (sin key, sin registro, failover automático) ──
-    { nombre: 'KeylessAI', url: 'https://keylessai.thryx.workers.dev/v1/chat/completions', key: 'not-needed', modelos: ['gpt-4o', 'gpt-4o-mini'], color: '#10B981' }
+    // ── Pollinations (sin key, sin registro) ──
+    { nombre: 'Pollinations', url: 'https://text.pollinations.ai/openai/chat/completions', key: 'unused', modelos: ['openai'], color: '#8B5CF6' }
 ];
 
 const PAIS_FIJO = 'Alemania';
