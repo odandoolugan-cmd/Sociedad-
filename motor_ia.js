@@ -1002,10 +1002,10 @@ async function cargarModeloLocal() {
 
             const generator = await pipeline(
                 "text-generation",
-                "MagmaStudios/VERO-Mini-V3-ONNX",
+                "onnx-community/Qwen2.5-0.5B-Instruct",
                 {
-                    device: "wasm",
-                    dtype: "q4",
+                    device: "webgpu",
+                    dtype: "q4f16",
                     progress_callback: (progress) => {
                         if (progress.status === "progress") {
                             console.log("📥 Descargando modelo:", Math.round(progress.progress) + "%");
