@@ -35,10 +35,6 @@ const IA_PROVEEDORES = [
     { nombre: 'Google Gemini', url: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent', key: 'AQ.Ab8RN6Ly5QrNa2RWh65DS_PRM_AMDE7E_52VaHe1FcdJcurvgw', modelos: ['gemini-2.0-flash'], color: '#4285F4', tipo: 'google' },
 
     // ── Proveedores sin Key (ecosistema global) ──
-    // ── ch.at (sin key, 100 req/min, GPT-4o) ──
-    { nombre: 'ch.at', url: 'https://ch.at/v1/chat/completions', key: 'unused', modelos: ['gpt-4o-mini', 'gpt-4o'], color: '#F59E0B' },
-    // ── OVHcloud (sin key, 2 req/min/IP/modelo, Llama-3.3-70B) ──
-    { nombre: 'OVH', url: 'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions', key: 'unused', modelos: ['Meta-Llama-3_3-70B-Instruct', 'gpt-oss-120b', 'Qwen3.5-397B-A17B'], color: '#3B82F6' },
     { nombre: 'Pollinations', url: 'https://text.pollinations.ai/openai/chat/completions', key: 'unused', modelos: ['openai'], color: '#8B5CF6' }
 ];
 
