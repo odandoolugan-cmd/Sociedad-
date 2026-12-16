@@ -696,5 +696,18 @@ document.addEventListener('DOMContentLoaded', () => {
 <script src="plugins_nuevos.js"></script>
 <script src="plugins_ciencia_deportes.js"></script>
 <script src="autoevolucion_real.js"></script>
+
+<script>
+if (window.EvoGlobal) {
+  const last = localStorage.getItem('evo_last');
+  if (!last || Date.now() - parseInt(last) > 3600000) {
+    EvoGlobal.evolucionar().then(e => {
+      console.log('🧬 Evolución global gen', e.generacion);
+      localStorage.setItem('evo_last', Date.now());
+    }).catch(console.warn);
+  }
+}
+</script>
+
 </body>
 </html>
