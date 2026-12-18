@@ -760,5 +760,13 @@ if (window.EvoGlobal && !window.agentReachGlobal) {
 })();
 </script>
 
+
+<script>
+if (window.EvoGlobal && typeof EvoGlobal.iniciarAutoMonitor === 'function') {
+  EvoGlobal.iniciarAutoMonitor();
+  console.log('🤖 Auto-monitor iniciado (cada 5 min)');
+}
+</script>
+
 </body>
 </html>
